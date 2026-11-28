@@ -197,7 +197,7 @@ References:
 - Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
 - What verification evidence and acceptance authority are required for each As-Built workflow/profile?
 
-**Required evidence:** branching route, parallel and loop paths, shared pathway, geometry crossing without connection, disconnected endpoint, construction deviation, rejected As-Built evidence, and accepted As-Built reroute scenarios.
+**Required evidence:** branching route, parallel and loop paths, shared pathway with multiple cables, slack-loop location and cable-length allowance, geometry crossing without connection, disconnected endpoint, construction deviation, rejected As-Built evidence, and accepted As-Built reroute scenarios.
 
 ### ADR-003 — Cable construction, fiber endpoints and connectivity
 
