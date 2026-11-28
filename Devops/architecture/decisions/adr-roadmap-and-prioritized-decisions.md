@@ -233,8 +233,8 @@ References:
 This is an AVERGEO product-governance decision informed by information-management and fibre-installation practice. ISO 19650's information-management workflow distinguishes information production, review/authorization, and acceptance by the appointing party; it does not dictate AVERGEO's exact roles or workflow implementation. FOA installation guidance informs the need for installation records, service-loop documentation, and appropriate test evidence. Applicable optical test methods and acceptance limits must be selected from the governing project specification and relevant standards for the deployed technology; they must not be generalized into one universal rule.
 
 References:
-- ISO 19650-2:2018, Delivery phase of the assets: https://www.iso.org/standard/68080.html
-- FOA Fiber Optic Installation Standard and technical resources: https://www.foa.org/
+- ISO 19650-2:2018, *Information management using BIM — Part 2: Delivery phase of the assets*: information-management process reference, not a telecom-specific acceptance standard. ISO/DIS 19650-2 is under development; recheck the edition before any future compliance mapping: https://www.iso.org/standard/68080.html
+- The Fiber Optic Association (FOA), *Standard for Installing Fiber Optic Cable Plants*, Version 1.0 (October 2025): industry installation guidance, not an ITU-T or IEC standard: https://www.foa.org/tech/ref/1pstandards/FOA%20Installation%20Standard%202025%20V1.pdf
 - ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
 - ITU-T L.100 (2024): https://www.itu.int/epublications/publication/itu-t-l-100-2024-01-optical-fibre-cables-for-duct-and-tunnel-application
 
@@ -318,13 +318,13 @@ References:
 **Standards alignment and scope**
 The following references inform the engineering concepts and interoperability direction. They do not prescribe AVERGEO's internal entity schema, universal endpoint taxonomy, or exact relationship implementation; those remain explicit product architecture decisions:
 - ITU-T L.100 (01/2024), *Optical fibre cables for duct and tunnel application*: cable core make-up and construction forms, including tubes, ribbons, bundles, and other structures: https://www.itu.int/rec/T-REC-L.100
-- IEC 60794-1-1:2023, *Optical fibre cables — Generic specification — General*: general cable elements and performance characteristics: https://webstore.iec.ch/
-- ITU-T L.400 / L.12 (02/2022), *Optical fibre splices*: splice technologies and characteristics, including single-fiber and ribbon splicing: https://www.itu.int/rec/T-REC-L.12
-- ITU-T G.671 (11/2025), *Transmission characteristics of optical components and subsystems*: optical connectors, splices, branching components, and related optical components: https://www.itu.int/rec/T-REC-G.671
-- ITU-T G.657 (08/2024), *Characteristics of a bending-loss insensitive single-mode optical fibre and cable*: fiber-specific bending performance: https://www.itu.int/rec/T-REC-G.657
-- IEC 61280-4-2:2024, *Fibre-optic communication subsystem test procedures — Installed cabling plant — Single-mode attenuation and optical return loss measurement*: installed single-mode cabling measurement: https://webstore.iec.ch/
-- ITU-T L.402 / L.36, *Optical fibre cable connectors*: connector characteristics and applications: https://www.itu.int/rec/T-REC-L.36
-- IEC 61300-1, *Fibre optic interconnecting devices and passive components — Basic test and measurement procedures*: general test and measurement framework: https://webstore.iec.ch/
+- IEC 60794-1-1:2023, *Optical fibre cables — Part 1-1: Generic specification — General*: generic geometrical, transmission, material, mechanical, ageing, climatic, and electrical requirements for optical fibre cables: https://webstore.iec.ch/en/publication/68873
+- ITU-T L.400/L.12 (02/2022), *Optical fibre splices*: procedures and characteristics for single-mode/multimode fibre splicing, including ribbon mass splicing: https://www.itu.int/rec/T-REC-L.400-202202-I/en
+- ITU-T G.671 (11/2025), *Transmission characteristics of optical components and subsystems*: transmission characteristics of optical components including connectors, splices, and branching components; it does not define AVERGEO's endpoint or connection schema: https://www.itu.int/rec/T-REC-G.671-202511-I/en
+- ITU-T G.657 (08/2024), *Characteristics of a bending-loss insensitive single-mode optical fibre and cable*: fibre-specific bending performance: https://www.itu.int/rec/T-REC-G.657-202408-I
+- IEC 61280-4-2:2024, *Fibre-optic communication subsystem test procedures — Part 4-2: Installed cabling plant — Single-mode attenuation and optical return loss measurements*: measurement of installed single-mode fibre cabling, including connectors, adapters, splices, and passive devices: https://webstore.iec.ch/en/publication/77134
+- ITU-T L.402/L.36 (01/2015), *Single-mode fibre optic connectors*: connector types, applications, configurations, and optical/mechanical/environmental characteristics: https://www.itu.int/rec/T-REC-L.402-201501-I/en
+- IEC 61300-1:2022+AMD1:2024+AMD2:2025 (consolidated Edition 5.2), *Fibre optic interconnecting devices and passive components — Basic test and measurement procedures — Part 1: General and guidance*: general guidance for tests and measurements on interconnecting devices, passive components, and splices: https://webstore.iec.ch/en/publication/110736
 
 **Approved domain-model refinements (product-owner approval)**
 - A FiberEnd cannot simultaneously participate in an active Splice and an active FiberTermination. Re-splicing/re-termination closes or supersedes the prior relationship and preserves temporal history. Connector mating occurs through the resulting ConnectorInterface and is a separate relationship.
