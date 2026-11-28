@@ -148,8 +148,11 @@ This capability owns explicit physical connection semantics and optical continui
 
 - **ConnectionPoint:** the canonical conceptual abstraction for an identifiable physical connection endpoint. It must be backed by an explicit, referentially enforceable endpoint identity/type mechanism; unconstrained polymorphic references are not permitted.
 - **FiberEnd:** a ConnectionPoint subtype/role identifying one end of one Fiber.
-- **EquipmentPort:** a ConnectionPoint exposed by identifiable active equipment or a passive equipment interface such as an ODF/patch panel where appropriate.
-- **PassiveComponentPort:** a ConnectionPoint exposed by a separately identified passive optical component.
+- **EquipmentPort:** a ConnectionPoint exposed by identifiable active equipment, such as an OLT or other active transmission device.
+- **PassivePanelPort:** a ConnectionPoint exposed by an independently identified passive termination/distribution panel, such as an ODF or patch panel.
+- **PassiveComponentPort:** a ConnectionPoint exposed by a separately identified passive optical component, such as a splitter, coupler, or WDM device.
+
+These endpoint kinds are distinct: an ODF/patch-panel port is not an active EquipmentPort and is not a splitter/component port. Each is owned by its corresponding identified asset/component and governed by its own interface and compatibility rules.
 - Additional endpoint kinds may be introduced where a real technology requires them, through governed domain extension and compatibility rules.
 
 A ConnectionPoint's identity is distinct from its connector/interface specification. Connector family, form factor, polish, optical mode, wavelength range, and other technical characteristics are typed attributes or catalogue references, not endpoint identities.
@@ -158,12 +161,12 @@ A ConnectionPoint's identity is distinct from its connector/interface specificat
 
 - **Splice:** one explicit physical optical join between exactly two compatible FiberEnds. It is a pairwise relationship, not an unrestricted multi-endpoint operation.
 - **SpliceOperation:** a separately identified field operation grouping one or more individual Splice relationships performed as one work activity. Ribbon mass-splicing is represented as one operation containing multiple pairwise splices.
-- **Termination:** an explicit relationship recording that a supported resource endpoint (normally a FiberEnd) is terminated at a defined compatible equipment/interface port or termination point. It is distinct in meaning from a fusion/mechanical splice.
-- **ConnectorInterface:** the connectorized interface associated with a FiberEnd, EquipmentPort, PassiveComponentPort, or patch-cord end, described by a governed connector specification.
-- **MatedConnection:** an explicit physical mating of two compatible connector interfaces/ports, potentially through an adapter or coupler. It is not a splice and is not inferred from shared panel, rack, enclosure, or location.
+- **FiberTermination:** an explicit relationship recording that a FiberEnd is prepared/terminated with a defined connector or termination interface. It does not itself assert that the connector is mated to another interface; that physical continuity is represented separately.
+- **ConnectorInterface:** the connectorized interface associated with a FiberEnd, EquipmentPort, PassivePanelPort, PassiveComponentPort, or patch-cord end, described by a governed connector specification.
+- **MatedConnection:** an explicit physical mating between two compatible ConnectorInterfaces, directly or through an identified adapter/coupler where applicable. It is not a splice and is not inferred from shared panel, rack, enclosure, or location.
 - **Patch Cord:** a Cable specialization intended for patching, with its own identity, construction, constituent fiber resource(s), and connectorized ends.
-- **Patch Connection:** an explicit, traceable patching arrangement linking compatible equipment/interface ports through an identified Patch Cord and its two end connections. The patch cord is not reduced to a label or an untraceable direct port-to-port edge.
-- **Cross-Connection:** an explicitly recorded physical cross-connect between identified compatible interfaces/endpoints. It may be realized through patch cords, adapters, or other governed connection elements; it is not inferred from co-location.
+- **Patch Connection:** an identifiable patching arrangement/work record that groups the two explicit end-to-end MatedConnections made by an identified Patch Cord. It is not a third physical connection edge and must not duplicate either endpoint mating in continuity tracing.
+- **Cross-Connection:** an explicitly recorded logical/operational grouping of the physical connection elements that realize a cross-connect between identified compatible interfaces/endpoints. It does not replace or duplicate the underlying Splice, FiberTermination, MatedConnection, or Patch Cord relationships and is not inferred from co-location.
 - **Connection Change Record:** attributable history for establishing, removing, replacing, reversing, or correcting a physical connection, preserving effective-time and recorded-time context where required.
 
 These concepts have distinct semantics. A physical workflow may create related records together, but a Splice, Termination, MatedConnection, PatchConnection, and logical circuit assignment are not interchangeable labels for one generic connection.
@@ -190,7 +193,9 @@ A passive component is not modelled as a Splice. Optical tracing may enter and l
 - Fiber continuity follows Fiber identity, FiberEnds, explicit Splices, Terminations, MatedConnections/PatchConnections, and valid Internal Optical Paths through passive components.
 - Geometry, co-location, cable membership, shared ducts, shared Network Segments, and shared enclosures do not establish optical continuity.
 - Re-splice, reconnection, reversal, and replacement preserve prior connection history; historical traces resolve according to the selected effective time and representation/version.
-- Endpoint occupancy/cardinality policies beyond the approved pairwise Splice rule must be governed by endpoint type and technology profile. This conceptual baseline does not impose a universal one-active-connection rule on every endpoint kind.
+- A FiberEnd may have at most one active physical termination state at a time: it cannot simultaneously participate in an active Splice and an active FiberTermination. Re-termination or re-splicing requires the prior relationship to be closed/superseded with history preserved.
+- Connector mating is represented after/through a connectorized interface; it does not create a second termination on the FiberEnd. A mated interface must satisfy the applicable connector/interface compatibility profile.
+- Occupancy and cardinality rules for EquipmentPort, PassivePanelPort, and PassiveComponentPort are endpoint-type and technology-profile governed; no universal one-connection rule is imposed on every port.
 - Physical continuity is separate from logical circuit assignment, allocation, and service activation, which remain in the Logical Network and Capacity & Allocation capabilities.
 
 ### 4.6 Logical network, circuits, and services
@@ -307,13 +312,17 @@ The following relationships express the approved conceptual boundaries. Cardinal
 | Cable Sub-unit | contains / groups | Cable Sub-unit / Fiber | Only where valid under the construction specification |
 | Fiber | has two ends | FiberEnd | Stable A-end and B-end identities |
 | FiberEnd | is a | ConnectionPoint | Explicit typed endpoint identity |
-| Equipment / Passive Optical Component | exposes | EquipmentPort / PassiveComponentPort | Typed, independently identified interfaces |
+| Active Equipment | exposes | EquipmentPort | Typed active-equipment interface with governed compatibility and occupancy |
+| Passive Panel / ODF / Patch Panel | exposes | PassivePanelPort | Distinct passive termination/distribution interface |
+| Passive Optical Component | exposes | PassiveComponentPort | Component-specific typed interface |
 | Splice | joins | Two FiberEnds | Exactly two compatible ends |
 | SpliceOperation | groups | Splice | One field operation may group multiple pairwise splices |
-| Termination | terminates | FiberEnd / supported endpoint | Explicit compatible termination at a defined interface |
-| ConnectorInterface | is mated through | MatedConnection / Adapter | Explicit connector/interface compatibility |
-| Patch Cord | provides | Patch Connection | Identified cable/resource with connectorized ends |
-| Cross-Connection | links | Compatible ConnectionPoints / interfaces | Explicit physical cross-connect; no inference from co-location |
+| FiberTermination | terminates | FiberEnd | Establishes a connectorized/terminated interface; does not itself mate it to another interface |
+| ConnectorInterface | belongs to | FiberEnd / EquipmentPort / PassivePanelPort / PassiveComponentPort | Interface identity and connector specification remain distinct |
+| MatedConnection | mates | Two ConnectorInterfaces | Explicit compatible mating, directly or through an identified adapter/coupler |
+| Patch Cord | provides | Two connectorized ends and internal fiber continuity | Independently identified Cable specialization |
+| Patch Connection | groups | Two MatedConnections and one Patch Cord | Arrangement/work record only; not a duplicate continuity edge |
+| Cross-Connection | groups | Physical connection elements | Explicit cross-connect record; underlying physical relations remain authoritative |
 | Passive Optical Component | exposes | PassiveComponentPort | Ports governed by component specification |
 | Internal Optical Path | transfers optically between | PassiveComponentPort | Versioned component-specific transfer behavior |
 | Optical Measurement / Test Record | measures / tests | Fiber / Path / Connection / Representation | Separate from connectivity; references tested version and method |
@@ -342,6 +351,11 @@ These invariants should become executable acceptance rules only after their deta
 - Each Fiber has exactly two identified FiberEnds; identification attributes do not replace Fiber identity.
 - Every physical connection references valid typed endpoints and satisfies the applicable versioned compatibility rules.
 - Every Splice joins exactly two compatible FiberEnds; multi-fiber operations group individual pairwise Splices.
+- A FiberEnd cannot simultaneously have an active Splice and an active FiberTermination; changes close/supersede prior relationships and preserve history.
+- Active EquipmentPorts, PassivePanelPorts (including ODF/patch-panel ports), and PassiveComponentPorts are distinct typed endpoints with separately governed compatibility and occupancy policies.
+- Connector mating is an explicit MatedConnection between compatible ConnectorInterfaces, optionally through an identified adapter/coupler; it is not a splice or termination.
+- A PatchConnection groups the two MatedConnections made through an identified Patch Cord and must not add a duplicate edge to the optical continuity graph.
+- Cross-Connection records group/describe their physical realization; they do not replace or duplicate underlying physical connection relationships.
 - Passive optical components expose typed ports and use explicit, versioned Internal Optical Paths; they are not represented as Splices.
 - Termination, connector mating, patching, cross-connection, and logical circuit assignment remain distinct relationship semantics.
 - Geometry, co-location, cable membership, shared pathways, and shared Network Segments do not create optical continuity.
@@ -401,7 +415,7 @@ The following are deliberately unresolved:
 2. Asset type catalogue governance and extensible attributes.
 3. Lifecycle state machine, valid-time semantics, approvals, and retirement policy.
 4. Physical graph semantics: nodes, segments, route composition, branching, and cable-to-segment cardinality.
-5. Detailed cable construction catalogues, endpoint-specific cardinality/occupancy policies, and compatibility-profile governance beyond the approved ADR-003 semantics.
+5. Detailed cable construction catalogues and compatibility-profile governance beyond the approved core endpoint/termination/patching invariants.
 6. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
 7. Canonical allocation ownership and resource exclusivity semantics.
 8. Capacity calculation contract, reserve policy, incomplete-data behavior, and reproducibility.
