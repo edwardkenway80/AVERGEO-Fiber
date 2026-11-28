@@ -174,11 +174,28 @@ References:
 - ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
 - Esri Utility Network connectivity rules: https://pro.arcgis.com/en/pro-app/latest/help/data/utility-network/connectivity.htm
 
+**Approved decision — slack loops, cable length, and shared pathways (explicit user approval)**
+
+- Keep **Route Geometry**, **Cable Traversal**, **Cable Length**, and **Physical Containment** as separate domain concepts. The geographic/engineering route length must not be treated as the installed cable length; cable length may include installation and maintenance allowance.
+- Represent a **Slack Loop / Service Loop** as a managed cable-length allowance stored at an identified physical location and associated with the relevant cable installation. It records the stored reserve and its organization/installation context; it is not a new topological segment, route, or implicit connection.
+- Permit **Shared Duct** and other shared pathway use: a physical duct/pathway may contain multiple independently identified cables, with each cable's containment relationship tracked separately. Shared containment does not imply cable-to-cable connectivity, splicing, or logical association.
+- Preserve the distinction between cable traversal through network segments and physical containment within ducts, microducts, subducts, trays, or other pathways. Neither relationship is inferred solely from route geometry.
+- Govern bend radius, duct occupancy/fill, cable dimensions, pulling/installation limits, and other physical compatibility constraints through versioned, configurable rules informed by the cable/product specifications, manufacturer instructions, and applicable installation requirements. Do not hard-code one universal numeric threshold where the valid value depends on the cable, pathway, or installation context.
+- Retain relevant installation evidence and measurements, including slack-loop location/amount and pathway occupancy where required by the applicable workflow/profile. Evidence and acceptance authority remain subject to the As-Built workflow decision.
+
+**Standards and industry-practice rationale**
+
+ITU-T L.250 (2024) describes optical access network architectures and distinguishes ducts/microducts from optical fibre cables, including arrangements where multiple cables are installed in a duct. ITU-T L.100 (2024) addresses optical fibre cables for duct and tunnel applications and relevant installation considerations. FOA installation guidance describes service loops/slack storage and practical underground installation considerations. These sources support the domain distinctions and engineering constraints above; they do not mandate an AVERGEO entity schema named `SlackLoop`, nor do they prescribe universal numeric values for every cable/pathway combination. The explicit AVERGEO representation and configurable-rule approach are product architecture decisions informed by those references and industry practice.
+
+References:
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- ITU-T L.100 (2024): https://www.itu.int/epublications/publication/itu-t-l-100-2024-01-optical-fibre-cables-for-duct-and-tunnel-application
+- FOA Fiber Optic Installation Standard (2025): https://www.foa.org/ (industry installation guidance; not an ITU-T Recommendation)
+- FOA Underground Installation guidance: https://www.foa.org/
+
 **Questions still to resolve**
 - Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
-- What topology rules are universal versus configurable?
 - What verification evidence and acceptance authority are required for each As-Built workflow/profile?
-- How are slack loops and shared ducts represented without conflating route geometry, cable traversal, and containment?
 
 **Required evidence:** branching route, parallel and loop paths, shared pathway, geometry crossing without connection, disconnected endpoint, construction deviation, rejected As-Built evidence, and accepted As-Built reroute scenarios.
 
