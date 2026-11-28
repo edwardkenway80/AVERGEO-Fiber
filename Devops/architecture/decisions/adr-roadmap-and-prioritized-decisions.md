@@ -77,6 +77,25 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 1. **Network Node is an explicit domain entity** with a stable identity, a defined node type, and governed connection rules. It is not merely a coordinate or a temporary/untyped connection reference. Geometry describes its spatial position but does not itself establish connectivity.
 2. **Network Segment–Cable uses an explicit many-to-many installation/traversal association.** One segment may be traversed by multiple cables, and one cable may extend across multiple consecutive segments. This is a domain relationship, not an assertion that all industry standards prescribe one universal cardinality.
 
+**Approved decision — canonical node model and topology roles (explicit user approval, standards-aligned refinement)**
+
+- Keep `Network Node` as the canonical, explicit graph entity with stable identity and governed connectivity to `Network Segment` edges. This follows the node-link-node network model used by INSPIRE Utility Networks.
+- Do not impose `Junction`, `Endpoint`, and `Transition` as a universal, mandatory node-type taxonomy. International utility-network specifications provide common node/link concepts and domain-specific feature classifications, but do not establish this exact three-type taxonomy as a universal rule.
+- Treat **Endpoint** and **Junction** primarily as topological roles that can be derived from the node's connected-edge relationships and relevant network context (for example, a termination versus a connection among multiple links). If persisted for workflow or performance reasons, they must be validated against the graph and must not become an independent, conflicting source of truth.
+- Treat **Transition** as a configurable functional classification or explicit domain relationship/component where required by the network technology (for example, a change between infrastructure systems or network layers). Do not assume every transition is a topological junction or that every junction is a technology transition.
+- Physical facilities and equipment such as cabinets, manholes, poles, towers, ODFs, splitters, splices, and equipment ports must retain their appropriate domain identities and relationships. A facility may host or contain one or more network nodes; it must not be collapsed into a node merely because it has point geometry.
+- Keep technology-specific node functions, node subtypes, terminal/port structures, and connection compatibility rules extensible through governed profiles/configuration. Configuration must not override core graph integrity or create implicit connectivity from geometric coincidence alone.
+
+**Standards alignment and scope note**
+
+INSPIRE Utility Networks uses a node-arc-node structure and defines `UtilityNode` as a point spatial object used for connectivity, with nodes at the ends of utility links; it also distinguishes node containers such as manholes, towers, poles, and cabinets. ITU-T L.250 describes optical access network architectures and functional elements such as access points, distribution points, branching units, and building entry points. These support a generic node/link core plus technology-specific functional classifications; they do not prescribe AVERGEO's internal entity schema or a universal three-value node taxonomy. OGC's underground infrastructure study also notes that no single widely accepted international underground-utility data model exists. Accordingly, this decision adopts interoperable concepts while keeping AVERGEO's canonical model explicit and extensible.
+
+References:
+- INSPIRE Utility Networks Technical Guidelines: https://inspire-mif.github.io/technical-guidelines/data/us/dataspecification_us.html
+- INSPIRE UtilityNode feature catalogue: https://inspire-mif.github.io/uml-models/approved/fc/
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- OGC Underground Infrastructure Concept Study: https://docs.ogc.org/per/17-048.html
+
 **Decision drivers**
 - Explicit graph connectivity independent of geometry.
 - Support for route alignment versus installed network segments.
@@ -128,7 +147,6 @@ This decision follows a standards-aware separation of network topology, cable in
 **Separation rule:** The two approved decisions describe independent dimensions. Path/branch/route-group semantics describe *how the network is connected and traversed*; Design/Construction/As-Built describe *which version or maturity state of that network representation is being described*. Each representation may contain paths, branches, loops, and alternatives. An alternative in Design does not imply installation; an As-Built path does not become active merely because it is recorded as physically installed. Service activation and logical connectivity remain governed by their appropriate domain models, including ADR-003 and ADR-004.
 
 **Questions still to resolve**
-- Which node types and connection rules belong in the canonical core, and which should be configurable?
 - Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
 - What topology rules are universal versus configurable?
 - What verification evidence and acceptance authority are required for each As-Built workflow/profile?
