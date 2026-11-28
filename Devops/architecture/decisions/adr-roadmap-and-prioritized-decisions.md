@@ -360,12 +360,12 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ### ADR-005 — Tenant, organization, authorization and audit context
 
-**Status:** Proposed; pending explicit product-owner review and approval of the fourteen decisions. See [the full ADR-005 proposal](adr-005-tenant-organization-authorization-audit-context.md).  
-**Proposed direction:** One unified tenant-aware security model with deployment-specific isolation profiles. The proposal does not select a database isolation mechanism, identity provider, authentication server, or authorization engine.
+**Status:** Accepted at architectural-design level — D1–D14 approved on 2026-11-29; implementation validation deferred. See [the full ADR-005 decision record](adr-005-tenant-organization-authorization-audit-context.md).  
+**Approved direction:** One unified tenant-aware identity and authorization model with deployment-specific isolation profiles. Tenant is an independent security and governance boundary and does not replace legal or operational asset ownership under ADR-001. Deployment isolation profiles define common security outcomes without mandating one physical isolation architecture. The ADR does not select a database isolation mechanism, identity provider, authentication server, or authorization engine.
 
-**Review scope:** Tenant and organization boundaries; identity and membership; trusted authentication context; RBAC/ABAC; resource scope and inheritance; protected actions; delegation and separation of duties; machine identities; security-context propagation; security audit; privileged administration; and policy governance.
+**Approved scope:** Fourteen decisions covering tenant boundaries; deployment isolation profiles; organizational hierarchy; identity, principal and membership separation; trusted authentication context; hybrid RBAC/ABAC; explicit resource scopes and inheritance; protected actions; delegation and separation of duties; machine identities; security-context propagation; security audit; privileged administration; and authorization governance.
 
-**Approval boundary:** Publication of ADR-005 was authorized, but the fourteen architectural decisions have not yet been approved. The SEC-001–SEC-022 scenarios are future validation requirements, not executed tests.
+**Validation boundary:** SEC-001–SEC-022 are accepted future validation requirements, not executed tests. Implementation, schema design, migrations, and runtime validation remain separate and are not authorized by architectural approval.
 
 ### ADR-006 — Temporal history, provenance and correction
 
