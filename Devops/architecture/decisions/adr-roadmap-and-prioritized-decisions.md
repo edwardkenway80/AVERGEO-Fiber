@@ -1,7 +1,7 @@
 # AVERGEO Fiber — Prioritized Architecture Decision Records
 
 **Status:** Decision backlog; all decisions below remain **Open** unless explicitly updated.  
-**Branch:** `foundation/technical-baseline`  
+**Baseline branch:** `main` (the initial documentation baseline was merged; subsequent changes are recorded through reviewed commits/change sets).  
 **Scope:** Decision planning derived from the canonical domain model.  
 **Important:** This document does not silently approve a design. Each ADR requires an explicit Proposed, Partially accepted, Accepted, Rejected, Superseded, or Deferred decision status before implementation; validation and closure status are tracked separately.
 
@@ -40,37 +40,22 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 ## 3. ADR decision briefs
 
-### ADR-001 — Asset identity, external identifiers and lifecycle
+### ADR-001 — Asset identity, external identifiers, ownership and lifecycle
 
-**Status:** Partially approved; ADR remains Open pending the remaining lifecycle decisions.  
-**Context:** Assets need stable identity across imports, edits, organizational changes, and deployment profiles. Customer identifiers and source-system identifiers may be duplicated, changed, or reused.
+**Status:** Proposed completion; pending explicit Product Owner approval of the remaining decisions. The two previously approved decisions remain approved; ADR-001 is not yet fully accepted or closed.  
+**Detailed decision record:** [ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle](adr-001-asset-identity-ownership-lifecycle.md)
 
-**Approved decisions (explicit user approval)**
-1. External identifier uniqueness is scoped to the owning organization plus the source system. The same external identifier may therefore exist under a different owning organization or a different source system.
-2. Asset merge and split operations are permitted. They must preserve the identity and historical traceability of the predecessor asset(s), retain reference lineage, and avoid rewriting historical facts. The detailed merge/split mechanics remain subject to domain validation.
+**Previously approved decisions (explicit user approval)**
+1. External identifier uniqueness is scoped to the owning organization plus the source system. The same value may therefore exist under a different owning organization or a different source system.
+2. Asset merge and split operations are permitted while preserving predecessor identities, historical traceability and lineage without rewriting historical facts.
 
-**Decision drivers**
-- Stable product identity independent of customer naming.
-- Scoped uniqueness for external/customer identifiers.
-- Safe duplicate detection and merge/split handling.
-- Explicit lifecycle transitions and historical traceability.
-- No customer-specific catalogue or status vocabulary hard-coded globally.
+**Complete proposed decision set:** D1–D12 in the standalone ADR covers distinct internal identity; immutable opaque product identifiers; scoped external namespaces; alias and evidence-based matching; duplicate merge versus physical aggregation; split/decomposition; typed lineage; ownership versus operational responsibility; independent lifecycle/state dimensions; governed lifecycle transitions; import/reconciliation boundaries; and retirement/deletion/history boundaries.
 
-**Options to evaluate**
-1. One immutable internal identifier plus scoped aliases and external identifiers.
-2. Composite identity based on organization/customer codes.
-3. Source-system identity as the primary product identity.
+**Important approval boundary:** The immutable internal identifier, detailed merge/split semantics, ownership/responsibility rules, lifecycle policy and cross-decision invariants are proposed for explicit approval. The standalone ADR records validation requirements as proposed, not executed or approved acceptance tests.
 
-**Proposed direction (not yet approved):** Option 1 — one immutable internal product identifier plus scoped external identifiers. Product-owner approval currently covers only the external-identifier uniqueness scope and permission to perform merge/split while preserving predecessor identities and historical traceability, as listed above. The immutable internal-identifier commitment, detailed merge/split mechanics, ownership-transfer rules, and lifecycle policy remain open pending explicit decisions.
+**Cross-ADR boundaries:** ADR-002 owns topology and physical network relationships; ADR-003 owns cable construction and optical continuity; ADR-004 owns logical circuit/service identity and allocation; ADR-005 owns tenant and authorization; ADR-006 owns temporal-history implementation and retention; ADR-007 owns geometry/CRS; ADR-008 owns import/reconciliation.
 
-**Questions to resolve**
-- How is the owning organization determined when an asset is imported or transferred?
-- How are merge and split lineage, surviving identity, and reference migration represented without rewriting historical facts?
-- Which lifecycle transitions require approval or evidence?
-- Are lifecycle vocabularies fixed technical states or versioned workflow policy?
-
-**Required evidence:** duplicate/import scenarios, asset merge/split examples, lifecycle transition matrix, historical lookup by effective time.
-
+**Required evidence:** ID-001–ID-018 in the standalone ADR, plus the existing DM-001–DM-005 scenarios. No identity/lifecycle scenarios have been executed.
 ### ADR-002 — Physical graph, routes and network segments
 
 **Status:** Decisions recorded with explicit user approval; ADR remains Open pending execution and review of the required domain-validation evidence.  
