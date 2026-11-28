@@ -152,10 +152,10 @@
 **Evidence:** Component identity, specification version, port sequence, and trace result.
 
 ### DM-046 — Optical measurement does not create connectivity
-**Setup:** Two FiberEnds have an OTDR/OLTS or continuity test record but no valid Splice, FiberTermination/MatedConnection, or passive internal path joining them.  
+**Setup:** Two FiberEnds have an OTDR/OLTS or continuity test record but no valid Splice, MatedConnection between connectorized interfaces, or passive internal path joining them. One or both ends may have FiberTermination records, but no mating relationship connects them.  
 **Action:** Record the measurement and run a continuity trace.  
-**Expected:** The measurement remains evidence associated with its tested scope; it does not create or imply a physical connection, and the trace remains disconnected.  
-**Evidence:** Measurement record, trace diagnostic, and unchanged connection graph.
+**Expected:** The measurement remains evidence associated with its tested scope; it does not create or imply a physical connection. FiberTermination alone does not connect the ends, and the trace remains disconnected.  
+**Evidence:** Measurement record, endpoint-preparation records if present, trace diagnostic, and unchanged connection graph.
 
 ### DM-047 — Ribbon mass-splicing remains pairwise
 **Setup:** Two compatible ribbon groups contain multiple individually identified FiberEnds, and a field operation is performed to splice corresponding fibers.  
