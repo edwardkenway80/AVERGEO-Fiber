@@ -11,10 +11,13 @@ Each ADR must contain: context, decision drivers, considered options, decision, 
 
 Status vocabulary:
 - **Proposed:** a candidate direction is documented but not approved.
-- **Accepted:** explicitly reviewed and approved.
+- **Partially accepted:** only the decisions explicitly enumerated as accepted are approved; all remaining decisions stay open.
+- **Accepted:** the scoped architectural decisions have been explicitly reviewed and approved. Acceptance does not by itself mean implementation validation is complete or that the ADR is closed.
 - **Rejected:** considered and not selected.
 - **Superseded:** replaced by a later ADR.
 - **Deferred:** intentionally postponed with a recorded reason.
+
+**Decision acceptance and ADR closure are separate dimensions.** An ADR may have accepted architectural decisions while remaining open for implementation evidence and closure review. Track validation separately as **Planned**, **Not Run**, **Passed**, **Failed**, or **Blocked**; never infer a passing result from approval of a design or test plan.
 
 Do not treat an ADR title, recommendation, or scenario as an implementation commitment.
 
@@ -58,7 +61,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 2. Composite identity based on organization/customer codes.
 3. Source-system identity as the primary product identity.
 
-**Decision direction:** Adopt Option 1: one immutable internal identifier plus scoped external identifiers. The external identifier scope and permission for merge/split are approved as stated above. The remaining mechanics and lifecycle policy are still open.
+**Proposed direction (not yet approved):** Option 1 — one immutable internal product identifier plus scoped external identifiers. Product-owner approval currently covers only the external-identifier uniqueness scope and permission to perform merge/split while preserving predecessor identities and historical traceability, as listed above. The immutable internal-identifier commitment, detailed merge/split mechanics, ownership-transfer rules, and lifecycle policy remain open pending explicit decisions.
 
 **Questions to resolve**
 - How is the owning organization determined when an asset is imported or transferred?
