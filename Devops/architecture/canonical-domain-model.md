@@ -135,7 +135,7 @@ A Cable is an independently identified physical asset. Its actual internal const
 - A Cable Sub-unit may contain lower-level sub-units or Fibers where that hierarchy is valid for the construction specification.
 - Each Fiber belongs to exactly one owning Cable within the applicable construction instance. Its optional organizational ancestry (for example, tube and ribbon) is determined by the actual construction, not by a universal fixed path.
 - A Ribbon or Bundle groups constituent Fibers; it is not itself a Fiber and does not form one optical continuity resource.
-- A Fiber has exactly two identified ends in this model. FiberEnd identity remains stable even when its colour, number, or position metadata is corrected under governed history.
+- A Fiber has exactly two identified ends in this model. Fiber identity is stable and independent of colour, number, ribbon membership, sequence, or physical position; changing any such identification attribute must not create a new Fiber identity. FiberEnd identity likewise remains stable when its associated identification metadata is corrected under governed history.
 
 **Containment remains separate**
 Physical Containment is a typed, traceable, time-aware relationship between supported physical resources and pathway/container assets. It is not the Cable-to-sub-unit construction hierarchy and is not the CableSegmentInstallation relationship. A cable traversing a segment does not prove which duct it occupies; containment does not prove graph traversal or optical continuity.
