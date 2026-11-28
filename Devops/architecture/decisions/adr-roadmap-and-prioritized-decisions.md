@@ -193,9 +193,49 @@ References:
 - FOA Fiber Optic Installation Standard (2025): https://www.foa.org/ (industry installation guidance; not an ITU-T Recommendation)
 - FOA Underground Installation guidance: https://www.foa.org/
 
-**Questions still to resolve**
-- Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
-- What verification evidence and acceptance authority are required for each As-Built workflow/profile?
+**Approved decision — canonical CableSegmentInstallation attributes and lifecycle (explicit user approval)**
+
+- Model `CableSegmentInstallation` as an explicit, independently identified domain association between one cable and one network segment, scoped to a specific network representation/version. It is not a generic connectivity relation and does not replace physical containment.
+- The canonical core association records:
+  1. Stable association identity.
+  2. Explicit cable reference.
+  3. Explicit network-segment reference.
+  4. Network representation/version reference (Design, Construction, or As-Built context).
+  5. Ordered traversal sequence within the cable's path in that representation.
+  6. Traversal orientation relative to the segment's from-node/to-node direction.
+  7. Installation/traversal state appropriate to the representation (for example, planned, installed, removed, or abandoned), with permitted transitions governed by workflow.
+- Sequence must be unambiguous within the relevant cable and representation. A cable path must be reconstructable as a continuous ordered traversal; disconnected or contradictory sequence entries must fail validation or be explicitly quarantined for review. A cable may have separate traversal associations in different representations or versions without overwriting earlier history.
+- Do not put every field-activity detail on this association. Record installation, inspection, measurement, and correction activities as separately identified, attributable, time-stamped records/events linked to the relevant association and representation.
+- Optional/configurable extension data may include installed length within the segment and its measurement method/precision, installation method (pulling, blowing, aerial, etc.), installation dates, contractor/team/equipment, drum/reel and cable sheath length markers, measured pulling tension, bend-radius observations, environmental/condition notes, and workflow-specific inspection data. Use typed, validated fields or governed extension schemas rather than unrestricted unvalidated key/value data for safety- or calculation-critical attributes.
+- Evidence references (photos, survey records, test reports, instrument readings) must be linked through the governed evidence model and retain provenance; binary evidence is not embedded in the association.
+- Physical containment remains a separate relationship with its own identity and applicable pathway/container references. A cable's traversal of a segment does not prove which duct it occupies, and containment does not prove traversal or connectivity.
+- Do not hard-code manufacturer-dependent limits or universal numeric installation thresholds in the canonical association. Validate them against versioned cable, pathway, manufacturer, and installation-rule profiles, preserving the profile/version and measured values used for each relevant inspection or acceptance.
+
+**Approved decision — As-Built verification, review, and acceptance authority (explicit user approval)**
+
+- An As-Built representation becomes an **accepted operational physical baseline only after an explicit, recorded acceptance decision**. Submission, technical review completion, import success, or construction completion alone must never mark it as accepted.
+- The **Asset Owner / Network Operator** is the accountable acceptance authority. It may act through a formally appointed and authorized representative or role defined by that organization. AVERGEO provides configurable delegation and authorization controls; it does not prescribe one universal job title or transfer acceptance authority to the software vendor.
+- Separate responsibilities in the workflow:
+  1. **Contractor / Installer / Delivery Team:** records the installed state, prepares and submits the As-Built package and supporting evidence; cannot accept its own submission.
+  2. **Technical Reviewer / QA-QC:** checks completeness, topology, asset identity, spatial quality, installation records, required tests, and deviations; returns, rejects, or recommends the package for acceptance according to delegated permissions.
+  3. **Asset Owner / Operator Acceptance Authority:** makes the final accept/reject/return decision within its authorized scope. The reviewer and final approver must be distinct from the submitter; higher-risk workflows may require additional independent review or dual approval.
+- Acceptance must be scoped to an identifiable submission, representation/version, geographic or asset coverage, and applicable acceptance criteria/profile version. Partial acceptance is permitted only when its exact accepted scope is explicit and independently usable; unaccepted portions must not be presented as accepted operational reality.
+- The acceptance record must preserve at least: decision and scope; representation/version; criteria and configuration-profile versions; required evidence references and verification results; unresolved deviations/exceptions and their explicit disposition; decision-maker identity and authority at decision time; timestamps; rationale/comments; and links to superseded or corrected submissions.
+- The workflow must support submission, technical review, return for correction, rejection, and acceptance. Re-submission creates a traceable revision; it must not erase prior decisions or evidence. Accepted representations are immutable as historical records: corrections produce a new version and, when accepted, supersede the earlier operational baseline without deleting it.
+- Required evidence is selected by network technology, asset class, contract/specification, and approved workflow profile. It may include verified asset identifiers and locations, installed cable/segment/containment records, construction deviations, photographs/survey evidence, splice and termination records, and applicable optical tests (for example, continuity, polarity, insertion-loss/OLTS, or OTDR results where required). Instrument identity/calibration and test method/results are retained where relevant. No single test or universal test threshold is imposed for every network type.
+- Critical nonconformities must be corrected or explicitly dispositioned by an authorized authority before acceptance. A warning or exception cannot silently bypass a core topology, identity, safety, or referential-integrity invariant.
+- Acceptance of the physical As-Built record does not itself activate a service, approve a logical circuit, or constitute contractual/commercial payment acceptance. Those are separate decisions governed by the relevant operational, logical, and contract workflows (including ADR-004 where applicable).
+- Once accepted, the latest applicable accepted As-Built version is the physical baseline for operational inventory, tracing, and maintenance within its accepted scope. Where no accepted version exists for a scope, the system must clearly indicate that no verified operational baseline is available.
+
+**Standards and governance rationale**
+
+This is an AVERGEO product-governance decision informed by information-management and fibre-installation practice. ISO 19650's information-management workflow distinguishes information production, review/authorization, and acceptance by the appointing party; it does not dictate AVERGEO's exact roles or workflow implementation. FOA installation guidance informs the need for installation records, service-loop documentation, and appropriate test evidence. Applicable optical test methods and acceptance limits must be selected from the governing project specification and relevant standards for the deployed technology; they must not be generalized into one universal rule.
+
+References:
+- ISO 19650-2:2018, Delivery phase of the assets: https://www.iso.org/standard/68080.html
+- FOA Fiber Optic Installation Standard and technical resources: https://www.foa.org/
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- ITU-T L.100 (2024): https://www.itu.int/epublications/publication/itu-t-l-100-2024-01-optical-fibre-cables-for-duct-and-tunnel-application
 
 **Required evidence:** branching route, parallel and loop paths, shared pathway with multiple cables, slack-loop location and cable-length allowance, geometry crossing without connection, disconnected endpoint, construction deviation, rejected As-Built evidence, and accepted As-Built reroute scenarios.
 
