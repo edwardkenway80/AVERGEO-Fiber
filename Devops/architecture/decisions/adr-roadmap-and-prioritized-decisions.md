@@ -331,6 +331,10 @@ The following references inform the engineering concepts and interoperability di
 - PatchConnection is a grouping/work record for the two MatedConnections made through an identified Patch Cord. It is not a third physical edge and must not duplicate continuity tracing.
 - Cross-Connection groups/describes its physical realization; the underlying physical relationships remain authoritative and are not duplicated by the grouping record.
 
+**Scenario catalogue approval (product-owner approval)**
+- The product owner has approved the ADR-003 domain-validation scenario coverage, including DM-012–016 and DM-040–047, as the conceptual acceptance basis for the approved domain decisions and refinements.
+- This approval confirms the scenario scope and expected domain outcomes only. It does not claim execution, passing results, implementation, or closure of ADR-003.
+
 **Required domain-validation evidence**
 - Cable with tube-based construction and cable with direct fiber enumeration, both represented without forcing the same hierarchy.
 - Valid continuous fiber path across compatible splice relationships.
