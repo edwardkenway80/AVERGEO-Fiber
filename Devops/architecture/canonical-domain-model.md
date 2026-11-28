@@ -99,50 +99,99 @@ This is a candidate state vocabulary, not a universal mandatory workflow. Legal,
 
 ### 4.3 Physical network graph
 
-The physical network is represented as an explicit graph, separate from its GIS rendering.
+The physical network is represented as an explicit graph, separate from its GIS rendering and from optical fiber continuity.
 
-**Concepts**
-- **Network Node:** a physical or logical-topological connection point with a defined node type and connection rules.
-- **Network Segment:** a traversable physical link between two explicit endpoints.
-- **Route:** a route/alignment or ordered spatial path used to describe where infrastructure is installed or planned.
-- **Cable:** an identifiable physical cable asset with construction and capacity characteristics.
-- **Containment:** a typed relationship describing how infrastructure is housed or carried (for example, cable within duct, subduct, tray, or other supported pathway).
-- **Cable Element:** a constituent resource such as tube, fiber, or core, where relevant to the cable design.
-- **Equipment / Port:** equipment and its typed connection interfaces.
-- **Joint / Closure / Splice Location:** physical location or enclosure in which connection operations may occur.
+**Core concepts**
+- **Network Node:** a stable graph entity with governed node classification and connection policy. Endpoint and junction are primarily topological roles derived from graph relationships; they are not mandatory universal node subtypes.
+- **Network Segment:** an independently identified graph edge connecting exactly two explicit Network Nodes within a network representation/version.
+- **Route / Route Geometry:** geographic or engineering alignment information. A route may organize ordered segments and alternatives but does not create graph connectivity.
+- **Network Path:** an ordered, continuous traversal of connected Network Segments between defined endpoint nodes; it has no implicit internal branch.
+- **Route Group:** organizes related paths, alternatives, parallel routes, and loop/ring arrangements without asserting installation, connectivity, or service activation.
+- **CableSegmentInstallation:** an independently identified association describing a cable's ordered traversal of a Network Segment in a specific representation/version, including orientation relative to the segment's from/to nodes.
+- **Physical Containment:** a separate typed relationship describing placement inside a duct, subduct, tray, or other pathway/container.
 
-A segment connects two explicit nodes. Geometry may describe the segment's geographic path, but geometry intersection, overlap, or proximity does not create a graph connection.
+A segment connects two explicit nodes. Geometry intersection, overlap, coordinate coincidence, shared route alignment, shared containment, or shared cable membership does not create graph connectivity. A Network Segment is not itself a duct or other physical container.
 
-A route may contain ordered segments; one physical cable may be associated with one or more route/segment portions according to an explicit installation model. The exact cardinalities and treatment of branching, slack, split routes, and shared pathways require ADRs.
+A cable may traverse multiple consecutive segments, and a segment may be traversed by multiple cables, subject to physical compatibility and capacity rules. The CableSegmentInstallation association preserves sequence and traversal orientation. Cable traversal and physical containment are separate relationships.
+
+Design, Construction, and accepted As-Built are distinct, versioned representations with lineage. Operational tracing and maintenance use the latest applicable accepted As-Built representation within its accepted scope. These representation states do not themselves imply logical service activation.
 
 ### 4.4 Cable structure and containment
 
-A cable is a physical asset. Its internal resources are modelled explicitly according to supported cable constructions.
+A Cable is an independently identified physical asset. Its actual internal construction is represented according to its construction specification; no universal hierarchy is imposed.
 
-Candidate hierarchy:
-- Cable
-  - Tube / sub-unit (optional, construction-dependent)
-    - Fiber / optical strand
-      - Core or other sub-resource only where technically meaningful
+**Construction concepts**
+- **Cable Construction Specification:** a versioned technical/catalogue definition describing a construction family, expected constituent levels, identification rules, and applicable technical characteristics.
+- **Cable Construction Instance:** the actual constituent structure recorded for one physical cable and tied to the applicable specification/version. It records what is present in that cable rather than assuming the catalogue template proves the installed structure.
+- **Cable Sub-unit:** a typed, construction-dependent organizational element such as Tube, Ribbon, Bundle, Micro-module, or Slotted Core. Not every cable has every level, and some constructions may enumerate fibers directly under the cable or another valid parent.
+- **Fiber:** an independently identifiable optical transmission resource belonging to one cable and its actual construction context.
+- **FiberEnd:** the two individually identifiable physical ends of a Fiber, conventionally labelled A-end and B-end for orientation. A/B does not imply a universal geographic direction.
+- **Fiber Identification Scheme:** a versioned scheme governing colour, numbering, sequence, ribbon position, and other identification attributes. These attributes do not replace stable Fiber identity.
+- **Core or other sub-resource:** introduced only where the relevant cable technology gives it a distinct technical meaning; it is not a mandatory level below every Fiber.
 
-The model must not assume every cable uses tubes or that all vendors use identical construction terminology. Cable construction is described by a versioned technical specification or catalogue reference.
+**Construction relationships**
+- A Cable may have one applicable Cable Construction Specification version and one recorded Cable Construction Instance for a given representation/version; changes to the actual structure are versioned rather than silently overwritten.
+- A Cable Construction Instance organizes zero or more typed Cable Sub-units and/or Fibers according to the declared construction.
+- A Cable Sub-unit may contain lower-level sub-units or Fibers where that hierarchy is valid for the construction specification.
+- Each Fiber belongs to exactly one owning Cable within the applicable construction instance. Its optional organizational ancestry (for example, tube and ribbon) is determined by the actual construction, not by a universal fixed path.
+- A Ribbon or Bundle groups constituent Fibers; it is not itself a Fiber and does not form one optical continuity resource.
+- A Fiber has exactly two identified ends in this model. FiberEnd identity remains stable even when its colour, number, or position metadata is corrected under governed history.
 
-Containment is a typed, traceable relationship with valid source and target types. It must support changes over time and avoid ungoverned free-text nesting.
+**Containment remains separate**
+Physical Containment is a typed, traceable, time-aware relationship between supported physical resources and pathway/container assets. It is not the Cable-to-sub-unit construction hierarchy and is not the CableSegmentInstallation relationship. A cable traversing a segment does not prove which duct it occupies; containment does not prove graph traversal or optical continuity.
 
-### 4.5 Connectivity and topology
+### 4.5 Physical connectivity, endpoints, and optical continuity
 
-**Connectivity** represents explicit physical joining or termination relationships.
+This capability owns explicit physical connection semantics and optical continuity tracing. It does not own GIS proximity, physical network segment topology, logical circuit allocation, or service activation.
 
-Candidate concepts:
-- **Connection Point:** a port, fiber end, terminal, or other typed endpoint.
-- **Splice:** a governed connection operation between compatible fiber endpoints.
-- **Termination:** a connection of a resource to a port or terminal.
-- **Cross-Connection:** an explicit connection between supported endpoint types.
-- **Topology Relationship:** a traversable relationship with directionality and compatibility rules where applicable.
+#### 4.5.1 Endpoint identity and typing
 
-Connectivity records must reference valid endpoint identities and enforce endpoint-type compatibility. Polymorphic endpoint designs must still preserve referential integrity through an approved mechanism.
+- **ConnectionPoint:** the canonical conceptual abstraction for an identifiable physical connection endpoint. It must be backed by an explicit, referentially enforceable endpoint identity/type mechanism; unconstrained polymorphic references are not permitted.
+- **FiberEnd:** a ConnectionPoint subtype/role identifying one end of one Fiber.
+- **EquipmentPort:** a ConnectionPoint exposed by identifiable active equipment or a passive equipment interface such as an ODF/patch panel where appropriate.
+- **PassiveComponentPort:** a ConnectionPoint exposed by a separately identified passive optical component.
+- Additional endpoint kinds may be introduced where a real technology requires them, through governed domain extension and compatibility rules.
 
-A connectivity change is a domain event with actor, time, source, and (where applicable) approval/evidence. Historical topology must be reconstructable for a stated effective time when the business requires it.
+A ConnectionPoint's identity is distinct from its connector/interface specification. Connector family, form factor, polish, optical mode, wavelength range, and other technical characteristics are typed attributes or catalogue references, not endpoint identities.
+
+#### 4.5.2 Physical connection and operation concepts
+
+- **Splice:** one explicit physical optical join between exactly two compatible FiberEnds. It is a pairwise relationship, not an unrestricted multi-endpoint operation.
+- **SpliceOperation:** a separately identified field operation grouping one or more individual Splice relationships performed as one work activity. Ribbon mass-splicing is represented as one operation containing multiple pairwise splices.
+- **Termination:** an explicit relationship recording that a supported resource endpoint (normally a FiberEnd) is terminated at a defined compatible equipment/interface port or termination point. It is distinct in meaning from a fusion/mechanical splice.
+- **ConnectorInterface:** the connectorized interface associated with a FiberEnd, EquipmentPort, PassiveComponentPort, or patch-cord end, described by a governed connector specification.
+- **MatedConnection:** an explicit physical mating of two compatible connector interfaces/ports, potentially through an adapter or coupler. It is not a splice and is not inferred from shared panel, rack, enclosure, or location.
+- **Patch Cord:** a Cable specialization intended for patching, with its own identity, construction, constituent fiber resource(s), and connectorized ends.
+- **Patch Connection:** an explicit, traceable patching arrangement linking compatible equipment/interface ports through an identified Patch Cord and its two end connections. The patch cord is not reduced to a label or an untraceable direct port-to-port edge.
+- **Cross-Connection:** an explicitly recorded physical cross-connect between identified compatible interfaces/endpoints. It may be realized through patch cords, adapters, or other governed connection elements; it is not inferred from co-location.
+- **Connection Change Record:** attributable history for establishing, removing, replacing, reversing, or correcting a physical connection, preserving effective-time and recorded-time context where required.
+
+These concepts have distinct semantics. A physical workflow may create related records together, but a Splice, Termination, MatedConnection, PatchConnection, and logical circuit assignment are not interchangeable labels for one generic connection.
+
+#### 4.5.3 Passive optical components
+
+- **Passive Optical Component:** an independently identified component such as a splitter, coupler, WDM device, or other passive optical element, with a technical specification and lifecycle.
+- **PassiveComponentPort:** a typed endpoint exposed by that component.
+- **Internal Optical Path:** a versioned, specification-governed representation of optical transfer between the component's ports, including supported one-to-many, many-to-one, or many-to-many behavior where technically applicable.
+
+A passive component is not modelled as a Splice. Optical tracing may enter and leave the component only through valid ports and its specified Internal Optical Paths. The model must not assume that every pair of ports is optically connected. Active equipment behavior is governed by its equipment and logical-network semantics; it is not automatically represented as a fixed passive internal path.
+
+#### 4.5.4 Optical measurements and evidence
+
+- **Optical Measurement / Test Record:** a separately identified record of a test or inspection such as continuity, polarity, insertion-loss/OLTS, OTDR, connector inspection, or another applicable method.
+- A measurement references its tested resource/path/connection and the relevant representation/version and records method, result, time, scope, and instrument/calibration information where applicable.
+- Evidence such as trace files, reports, photographs, and field records is linked through the shared Evidence capability with provenance and access control; binary files are not embedded in connection relationships.
+- A test result does not create, repair, or imply a physical connection. Test requirements and acceptance limits are selected by applicable technology, project specification, and workflow profile, not by one universal product-wide threshold.
+
+#### 4.5.5 Connectivity and tracing invariants
+
+- Every physical connection references existing, explicitly identified endpoint records and passes governed endpoint/technology compatibility checks.
+- A Splice connects exactly two compatible FiberEnds. A SpliceOperation may group multiple Splices but does not change their pairwise semantics.
+- Fiber continuity follows Fiber identity, FiberEnds, explicit Splices, Terminations, MatedConnections/PatchConnections, and valid Internal Optical Paths through passive components.
+- Geometry, co-location, cable membership, shared ducts, shared Network Segments, and shared enclosures do not establish optical continuity.
+- Re-splice, reconnection, reversal, and replacement preserve prior connection history; historical traces resolve according to the selected effective time and representation/version.
+- Endpoint occupancy/cardinality policies beyond the approved pairwise Splice rule must be governed by endpoint type and technology profile. This conceptual baseline does not impose a universal one-active-connection rule on every endpoint kind.
+- Physical continuity is separate from logical circuit assignment, allocation, and service activation, which remain in the Logical Network and Capacity & Allocation capabilities.
 
 ### 4.6 Logical network, circuits, and services
 
@@ -240,27 +289,42 @@ Retention, immutability, correction, deletion, and legal-hold behavior require g
 
 ## 5. Cross-domain relationships
 
-The following high-level relationships are proposed; exact cardinalities are intentionally deferred where they depend on engineering rules.
+The following relationships express the approved conceptual boundaries. Cardinalities and endpoint-specific constraints not explicitly stated remain subject to technology profiles and later detailed validation.
 
 | From | Relationship | To | Rule |
 |---|---|---|---|
 | Organization | owns / operates / maintains | Asset | Separate role-specific relationships |
 | Asset | classified by | Asset Type | Versioned reference catalogue |
-| Asset | contains / is contained by | Asset or Cable Element | Typed, valid containment only |
-| Route | is composed of | Network Segment | Ordered membership where traversal requires it |
-| Network Segment | connects | Network Node | Explicit endpoints |
-| Cable | occupies / follows | Route or Segment | Explicit installation association |
-| Cable | contains | Tube / Fiber / Element | Construction-dependent hierarchy |
-| Fiber endpoint | connected by | Splice / Termination | Compatible endpoint types |
-| Equipment | exposes | Port | Port type and compatibility rules |
-| Circuit / Service | terminates at | Endpoint | Typed logical endpoint |
-| Circuit / Service | assigned to | Physical Resource | Explicit, versioned assignment |
+| Asset | contains / is contained by | Asset or Cable Element | Typed physical containment only |
+| Route | organizes / is represented by | Network Segment / Route Geometry | Ordered membership where traversal requires it; geometry does not create connectivity |
+| Network Segment | connects | Network Node | Exactly two explicit endpoints in a network representation/version |
+| Network Path | traverses | Network Segment | Ordered continuous graph traversal without implicit internal branches |
+| Route Group | groups | Network Path / Route Alternative | Organizational grouping; no implied installation or service |
+| Cable | traverses | Network Segment | Through CableSegmentInstallation, with representation/version, sequence, and orientation |
+| Cable | has construction defined by | Cable Construction Specification | Versioned technical/catalogue reference |
+| Cable | has actual structure recorded by | Cable Construction Instance | Actual constituent structure, not inferred solely from catalogue |
+| Cable Construction Instance | organizes | Cable Sub-unit / Fiber | Construction-dependent hierarchy; direct Fiber membership permitted |
+| Cable Sub-unit | contains / groups | Cable Sub-unit / Fiber | Only where valid under the construction specification |
+| Fiber | has two ends | FiberEnd | Stable A-end and B-end identities |
+| FiberEnd | is a | ConnectionPoint | Explicit typed endpoint identity |
+| Equipment / Passive Optical Component | exposes | EquipmentPort / PassiveComponentPort | Typed, independently identified interfaces |
+| Splice | joins | Two FiberEnds | Exactly two compatible ends |
+| SpliceOperation | groups | Splice | One field operation may group multiple pairwise splices |
+| Termination | terminates | FiberEnd / supported endpoint | Explicit compatible termination at a defined interface |
+| ConnectorInterface | is mated through | MatedConnection / Adapter | Explicit connector/interface compatibility |
+| Patch Cord | provides | Patch Connection | Identified cable/resource with connectorized ends |
+| Cross-Connection | links | Compatible ConnectionPoints / interfaces | Explicit physical cross-connect; no inference from co-location |
+| Passive Optical Component | exposes | PassiveComponentPort | Ports governed by component specification |
+| Internal Optical Path | transfers optically between | PassiveComponentPort | Versioned component-specific transfer behavior |
+| Optical Measurement / Test Record | measures / tests | Fiber / Path / Connection / Representation | Separate from connectivity; references tested version and method |
+| Circuit / Service | terminates at | Logical Endpoint | Typed logical endpoint |
+| Circuit / Service | assigned to | Physical Resource | Explicit, versioned logical-to-physical mapping |
 | Allocation | reserves / consumes | Capacity Resource | Enforced exclusivity and lifecycle |
 | Asset | has | Spatial Feature | Geometry purpose and CRS are explicit |
 | Import Job | creates / updates / proposes | Domain Record | Governed commit and provenance |
 | Validation Finding | concerns | Domain Record / Dataset | Rule and profile version retained |
 | Audit Event | records | Actor and Domain Action | Trusted actor attribution |
-| Evidence | supports | Asset / Work / Approval | Access-controlled file reference |
+| Evidence | supports | Asset / Connection / Operation / Measurement / Approval | Access-controlled reference with provenance |
 
 ## 6. Domain invariants
 
@@ -272,12 +336,18 @@ These invariants should become executable acceptance rules only after their deta
 - Ownership, operation, maintenance, and responsibility are distinct roles.
 - Tenant/organization scope is derived from trusted context and enforced for all applicable access paths.
 
-### Physical network and topology
-- Every traversable segment has valid explicit endpoints.
-- Every connection references valid compatible endpoints.
-- Spatial intersection does not imply a connection.
-- Containment relationships obey type and lifecycle constraints.
-- Retired assets remain available to historical reconstruction where retention policy requires it.
+### Physical network, cable structure, and connectivity
+- Every traversable Network Segment has exactly two valid explicit Network Node endpoints in its representation/version.
+- A Cable's actual construction may be hierarchical or direct-to-Fiber; no Tube level is mandatory unless present in the applicable construction.
+- Each Fiber has exactly two identified FiberEnds; identification attributes do not replace Fiber identity.
+- Every physical connection references valid typed endpoints and satisfies the applicable versioned compatibility rules.
+- Every Splice joins exactly two compatible FiberEnds; multi-fiber operations group individual pairwise Splices.
+- Passive optical components expose typed ports and use explicit, versioned Internal Optical Paths; they are not represented as Splices.
+- Termination, connector mating, patching, cross-connection, and logical circuit assignment remain distinct relationship semantics.
+- Geometry, co-location, cable membership, shared pathways, and shared Network Segments do not create optical continuity.
+- Optical tests and measurements are separate records and never create connectivity.
+- Connection changes preserve historical traceability; a historical trace is evaluated against the selected effective time and representation/version.
+- Physical Containment, CableSegmentInstallation, cable construction hierarchy, and optical connectivity are separate relationship families.
 
 ### Logical mapping and capacity
 - Logical-to-physical assignments are explicit and versioned.
@@ -331,9 +401,8 @@ The following are deliberately unresolved:
 2. Asset type catalogue governance and extensible attributes.
 3. Lifecycle state machine, valid-time semantics, approvals, and retirement policy.
 4. Physical graph semantics: nodes, segments, route composition, branching, and cable-to-segment cardinality.
-5. Cable construction hierarchy and supported containment types.
-6. Splice, termination, port, and cross-connection compatibility rules.
-7. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
+5. Detailed cable construction catalogues, endpoint-specific cardinality/occupancy policies, and compatibility-profile governance beyond the approved ADR-003 semantics.
+6. 7. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
 8. Canonical allocation ownership and resource exclusivity semantics.
 9. Capacity calculation contract, reserve policy, incomplete-data behavior, and reproducibility.
 10. Tenant and organization isolation strategy across Pro, Enterprise, and Cloud.
@@ -367,9 +436,9 @@ No source table, function, trigger, view, seed record, local role, local thresho
 |---|---|
 | Shared core and three deployment profiles | Existing architectural direction |
 | Modular monolith first | Existing architectural direction |
-| Conceptual entities and relationships in this document | Proposed domain model |
-| Domain invariants in this document | Proposed; require detailed acceptance definitions |
-| ADRs listed above | Open |
+| Conceptual entities and relationships in this document | Proposed domain model; updated to reflect approved ADR-003 semantics |
+| Domain invariants in this document | Proposed; ADR-003-derived invariants recorded, with acceptance evidence still pending |
+| ADRs listed above | Open; ADR-003 architectural decisions approved, detailed validation pending |
 | Physical database schema / migrations | Not specified |
 | Application code implementing this model | Not established |
 | Runtime, security, performance, and synchronization verification | Not performed |
@@ -383,4 +452,4 @@ Before producing a logical data model or implementation schema:
 - Define validation fixtures for no-path, disconnected splice, conflicting allocation, invalid containment, cross-tenant access, and CRS transformation.
 - Trace each accepted domain capability to its source/requirement and identify whether it is core, optional, platform, deployment-specific, or customer-configurable.
 
-**Next deliverable:** a prioritized ADR set and scenario-based domain validation catalogue. No SQL, migrations, or application code should be generated before these decisions are reviewed.
+**Next deliverable:** refine remaining P0 domain decisions and align the scenario catalogue with the approved cable/connectivity model. No SQL, migrations, or application code should be generated before these decisions and validation criteria are reviewed.
