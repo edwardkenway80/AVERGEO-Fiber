@@ -1,8 +1,8 @@
 # AVERGEO Fiber — ADR-003 Validation Execution Plan
 
-**Status:** Proposed execution plan  
+**Status:** Product-owner approved execution plan  
 **Scope:** ADR-003 only — cable construction, fiber identity, physical endpoints, splicing, termination, connector mating, patching, passive optical paths, continuity history, and optical measurements.  
-**Planning baseline:** Product-owner-approved scenarios DM-012–016 and DM-040–047.  
+**Planning baseline:** Product-owner-approved scenarios DM-012–016 and DM-040–047. The product owner has approved this execution plan as the planning basis.  
 **Implementation status:** Planning only. No code, database, migrations, runtime tests, or customer data are included or implied.
 
 ## 1. Purpose and boundaries
@@ -157,7 +157,7 @@ ADR-003 may be proposed for closure only after:
 
 ## 9. Current status
 
-**Planning baseline:** prepared for product-owner review.  
+**Planning baseline:** approved by the product owner. Approval covers the preparation, sequencing, fixtures, assertions, and evidence approach only.  
 **Scenario approval:** conceptual approval recorded for DM-012–016 and DM-040–047.  
 **Execution:** NOT RUN.  
 **Implementation:** not authorized by this plan.  
