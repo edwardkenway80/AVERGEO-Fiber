@@ -1,6 +1,6 @@
 # ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle
 
-**Status:** Proposed completion — pending explicit Product Owner approval  
+**Status:** Accepted — Product Owner approval recorded  
 **Scope:** Asset identity, external identifiers, duplicate resolution, merge/split, ownership and lifecycle semantics  
 **Implementation status:** Not implemented; no schema, migrations or runtime behavior are claimed.
 
@@ -204,10 +204,10 @@ This ADR does not define a physical database schema, ORM, identifier-generation 
 1. External identifier uniqueness scoped to owning organization plus source system.
 2. Merge and split are permitted while preserving predecessor identities, historical traceability and lineage without rewriting historical facts.
 
-**Proposed for explicit approval:** D1–D12 and the cross-decision invariants.
+**Approved by Product Owner on 2026-11-29:** D1–D12 and all fourteen cross-decision invariants, in addition to the two previously approved decisions above.
 
 **Implementation/schema authorization:** Not granted.  
-**Runtime validation:** Deferred.  
-**ADR status:** Proposed completion — pending explicit Product Owner approval.
+**Runtime validation:** Deferred; no validation requirements or tests are claimed as executed.  
+**ADR status:** Accepted at architectural-design level; implementation/domain validation remains pending.
 
-Closure requires explicit approval of the proposed identity, identifier, merge/split, ownership and lifecycle decisions, and review of the related boundaries and validation requirements.
+This approval accepts the architectural decisions and their stated boundaries. It does not approve ID-001–ID-018 as an acceptance-test catalogue, declare them executed, close implementation validation, or authorize implementation, schema changes, migrations or runtime testing.
