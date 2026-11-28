@@ -122,10 +122,10 @@
 **Evidence:** Occupancy validation, relationship lifecycle, and time-scoped trace.
 
 ### DM-041 — ODF passive port is not an active equipment port
-**Setup:** A fiber is terminated at an ODF port; a separate scenario references an active OLT port and a splitter port.  
-**Action:** Validate endpoint ownership, type, and compatibility for each connection.  
-**Expected:** ODF/patch-panel ports resolve as PassivePanelPort, active device interfaces as EquipmentPort, and splitter interfaces as PassiveComponentPort. Invalid cross-type combinations are rejected.  
-**Evidence:** Typed endpoint references and compatibility findings.
+**Setup:** A FiberEnd has a FiberTermination and ConnectorInterface; that interface is mated to an ODF PassivePanelPort. Separate examples reference an active OLT EquipmentPort and a splitter PassiveComponentPort.  
+**Action:** Validate endpoint ownership, endpoint type, termination state, and connector mating compatibility for each relationship.  
+**Expected:** FiberTermination records connectorized preparation of the FiberEnd; MatedConnection records the physical mating to the ODF port. ODF/patch-panel ports resolve as PassivePanelPort, active device interfaces as EquipmentPort, and splitter interfaces as PassiveComponentPort. Invalid cross-type combinations are rejected.  
+**Evidence:** Typed endpoint references, distinct termination/mating relationship identities, and compatibility findings.
 
 ### DM-042 — Patch Connection does not duplicate continuity
 **Setup:** A Patch Cord with identified ends is mated between two compatible panel/equipment interfaces; the two MatedConnections and the cord's internal fiber continuity are recorded.  
@@ -144,6 +144,24 @@
 **Action:** Record the Cross-Connection and compare the continuity graph before and after adding the grouping record.  
 **Expected:** The grouping adds traceability/context but does not add a duplicate physical connection or alter the physical path.  
 **Evidence:** Stable continuity result and distinct grouping/physical relationship identities.
+
+### DM-045 — Passive splitter continuity follows its specified internal paths
+**Setup:** A versioned passive splitter specification defines its input/output ports and supported optical transfer paths. Compatible fibers are connected to the relevant ports.  
+**Action:** Trace from the input-side fiber toward the output-side fibers.  
+**Expected:** The trace follows only the Internal Optical Paths defined by the applicable component specification/version; it does not invent Splice records or assume unsupported port-to-port paths.  
+**Evidence:** Component identity, specification version, port sequence, and trace result.
+
+### DM-046 — Optical measurement does not create connectivity
+**Setup:** Two FiberEnds have an OTDR/OLTS or continuity test record but no valid Splice, FiberTermination/MatedConnection, or passive internal path joining them.  
+**Action:** Record the measurement and run a continuity trace.  
+**Expected:** The measurement remains evidence associated with its tested scope; it does not create or imply a physical connection, and the trace remains disconnected.  
+**Evidence:** Measurement record, trace diagnostic, and unchanged connection graph.
+
+### DM-047 — Ribbon mass-splicing remains pairwise
+**Setup:** Two compatible ribbon groups contain multiple individually identified FiberEnds, and a field operation is performed to splice corresponding fibers.  
+**Action:** Record one SpliceOperation containing the individual pairwise Splice records.  
+**Expected:** Each Splice joins exactly two FiberEnds; the operation groups the work but is not itself an n-ary connectivity edge. Missing or incompatible fiber pairs are reported individually.  
+**Evidence:** SpliceOperation identity, pairwise splice list, per-pair validation, and trace results.
 
 ## 5. Logical circuits, allocation and capacity
 
@@ -297,7 +315,7 @@
 |---|---|---|---|
 | DM-001–005 | Identity and lifecycle | ADR-001, ADR-006 | P0 |
 | DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 |
-| DM-012–016, DM-040–044 | Cable structure, endpoint typing, termination, patching and continuity | ADR-003 | P0 |
+| DM-012–016, DM-040–047 | Cable structure, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 |
 | DM-017–023 | Logical mapping and capacity | ADR-004 | P0 |
 | DM-024–029 | Tenant, authorization and audit | ADR-005, ADR-011 | P0 |
 | DM-030–034 | Spatial data and imports | ADR-007, ADR-008 | P1 |
