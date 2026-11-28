@@ -88,13 +88,14 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 **Standards alignment and scope note**
 
-INSPIRE Utility Networks uses a node-arc-node structure and defines `UtilityNode` as a point spatial object used for connectivity, with nodes at the ends of utility links; it also distinguishes node containers such as manholes, towers, poles, and cabinets. ITU-T L.250 describes optical access network architectures and functional elements such as access points, distribution points, branching units, and building entry points. These support a generic node/link core plus technology-specific functional classifications; they do not prescribe AVERGEO's internal entity schema or a universal three-value node taxonomy. OGC's underground infrastructure study also notes that no single widely accepted international underground-utility data model exists. Accordingly, this decision adopts interoperable concepts while keeping AVERGEO's canonical model explicit and extensible.
+INSPIRE Utility Networks uses a node-arc-node structure and defines `UtilityNode` as a point spatial object used for connectivity, with nodes at the ends of utility links; it also distinguishes node containers such as manholes, towers, poles, and cabinets. ITU-T L.250 describes optical access network architectures and functional elements such as access points, distribution points, branching units, and building entry points. OGC MUDDI Part 1:1.0, approved in 2024, provides a current conceptual model for integrating and exchanging subsurface datasets, including utility infrastructure. MUDDI is an interoperability-oriented conceptual model; it does not prescribe AVERGEO's detailed fiber topology, optical continuity rules, internal entity schema, or one mandatory implementation. The OGC Underground Infrastructure Concept Study (2017) is retained only as historical context for the earlier fragmentation of the domain, not as evidence that no international model exists today. These references support interoperable concepts while leaving AVERGEO's canonical model explicit and extensible.
 
 References:
 - INSPIRE Utility Networks Technical Guidelines: https://inspire-mif.github.io/technical-guidelines/data/us/dataspecification_us.html
 - INSPIRE UtilityNode feature catalogue: https://inspire-mif.github.io/uml-models/approved/fc/
 - ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
-- OGC Underground Infrastructure Concept Study: https://docs.ogc.org/per/17-048.html
+- OGC MUDDI Part 1: Conceptual Model 1.0 (OGC 23-024, approved 2024): https://docs.ogc.org/is/23-024/23-024.html
+- OGC Underground Infrastructure Concept Study (2017; historical context only): https://docs.ogc.org/per/17-048.html
 
 **Decision drivers**
 - Explicit graph connectivity independent of geometry.
@@ -125,7 +126,7 @@ References:
 
 **Standards and interoperability rationale**
 
-This decision follows a standards-aware separation of network topology, cable installation, and physical pathway containment. ITU-T L.250 (2024) describes multiple optical fibre cables installed in a cable duct and distinguishes ducts/microducts from cables and other network components. The INSPIRE Utility Networks model provides explicit duct/cable containment relationships, while Esri Utility Network documentation illustrates containment patterns such as ducts containing multiple cables/fibres and cables extending through multiple duct-bank/pathway elements. These references support the modelling concepts and interoperability direction; they do not prescribe one universal many-to-many schema for every deployment. AVERGEO's explicit many-to-many traversal association is the approved product-domain choice.
+This decision follows a standards-aware separation of network topology, cable installation, and physical pathway containment. ITU-T L.100 (2024) addresses optical fibre cables for duct and tunnel applications; ITU-T L.250 (2024) addresses optical access network topologies. INSPIRE Utility Networks and OGC MUDDI provide conceptual interoperability context for utility and subsurface networks, while Esri Utility Network documentation illustrates implementation patterns such as ducts containing multiple cables/fibres. These references support the modelling concepts and interoperability direction; they do not prescribe one universal many-to-many schema for every deployment. AVERGEO's explicit many-to-many traversal association is the approved product-domain choice.
 
 **Approved decision — branching, paths, route groups, and alternatives (explicit user approval)**
 
@@ -362,59 +363,21 @@ The following references inform the engineering concepts and interoperability di
 
 ### ADR-004 — Logical circuits, resource allocation and capacity
 
-**Status:** Proposed; decision open.  
-**Context:** Logical services use physical resources through explicit mappings. Duplicate mutable allocation fields can diverge; capacity calculations must not approve empty or discontinuous paths.
+**Status:** Accepted at the architectural-design level; implementation validation deferred. See [the full ADR-004 record](adr-004-logical-circuits-allocation-capacity.md).  
+**Approved scope:** Twelve decisions covering Circuit/Service separation, endpoints and logical paths, physical mapping, resource allocation, capacity, protection, lifecycle, change impact, monitoring, external integration, reporting/audit, and data integrity.
 
-**Decision drivers**
-- One authoritative allocation model.
-- Distinction between requested, designed, reserved, allocated, active, and historical mappings.
-- End-to-end continuity and compatibility checks.
-- Explicit reserve, defective, blocked, and retired resource policies.
-- Reproducible calculation results with diagnostics.
+The detailed ADR-004 record is authoritative for the approved decisions and their consequences. Its validation and implementation gates remain deferred; approval does not claim that code, schema, runtime behavior, or tests exist.
 
-**Options to evaluate**
-1. Allocation as an authoritative domain relationship; other representations derived.
-2. Allocation stored on each resource only.
-3. Dual mutable storage of allocation and mapping.
-
-**Initial evaluation direction:** Option 1 is the leading candidate. Avoid dual mutable sources of truth.
-
-**Questions to resolve**
-- What resource granularity is allocatable (fiber, port, tube, duct, pair, capacity unit)?
-- Can resources be shared, protected, or reserved by multiple services?
-- What constitutes an end-to-end valid path?
-- How are unknown topology and missing data treated?
-- Which calculation outputs are advisory versus approval-grade?
-
-**Required evidence:** no-path request, continuous path, broken splice, reserved resource, defective resource, competing allocations, protection path, and repeatable historical calculation.
+**Required future evidence:** no-path and broken-continuity rejection; conflicting allocation prevention; reproducible time-scoped capacity; protection/diversity assessment; change-impact revalidation; integration reconciliation; and audit reconstruction.
 
 ### ADR-005 — Tenant, organization, authorization and audit context
 
-**Status:** Proposed; decision open.  
-**Context:** Pro, Enterprise, and Cloud share domain semantics but have different isolation boundaries. Authorization and actor attribution cannot depend on unchecked client context.
+**Status:** Proposed; pending explicit product-owner review and approval of the fourteen decisions. See [the full ADR-005 proposal](adr-005-tenant-organization-authorization-audit-context.md).  
+**Proposed direction:** One unified tenant-aware security model with deployment-specific isolation profiles. The proposal does not select a database isolation mechanism, identity provider, authentication server, or authorization engine.
 
-**Decision drivers**
-- Trusted tenant resolution and complete tenant isolation in Cloud.
-- Pro simplicity and Enterprise customer-controlled deployment.
-- Organization scopes distinct from tenant identity.
-- Central authorization policy and server-side enforcement.
-- Reliable actor attribution for audit and background jobs.
+**Review scope:** Tenant and organization boundaries; identity and membership; trusted authentication context; RBAC/ABAC; resource scope and inheritance; protected actions; delegation and separation of duties; machine identities; security-context propagation; security audit; privileged administration; and policy governance.
 
-**Options to evaluate**
-1. Tenant-aware application contracts with deployment-specific persistence isolation.
-2. Tenant key mandatory in every installation and every record.
-3. Separate code paths and domain models per edition.
-
-**Initial evaluation direction:** Option 1 is the leading candidate. The physical database isolation strategy remains open; do not force one shared-database model on all editions.
-
-**Questions to resolve**
-- How is tenant context established and propagated?
-- Which entities are tenant-owned, organization-owned, global reference data, or system-owned?
-- What are the supported Enterprise organization boundaries?
-- How are service accounts, jobs, imports, and delegated actors attributed?
-- Is database row-level security used as defense in depth, and how is its context trusted?
-
-**Required evidence:** negative cross-tenant read/write/export/file/job/search tests; Pro single-organization behavior; Enterprise organization-scope tests; actor attribution for user and background actions.
+**Approval boundary:** Publication of ADR-005 was authorized, but the fourteen architectural decisions have not yet been approved. The SEC-001–SEC-022 scenarios are future validation requirements, not executed tests.
 
 ### ADR-006 — Temporal history, provenance and correction
 
