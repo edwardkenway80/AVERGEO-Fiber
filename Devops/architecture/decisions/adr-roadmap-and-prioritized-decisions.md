@@ -70,8 +70,11 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 ### ADR-002 — Physical graph, routes and network segments
 
-**Status:** Proposed; decision open.  
+**Status:** Partially approved; ADR remains Open pending the remaining graph and route decisions.  
 **Context:** GIS geometry and physical connectivity are different models. A network must support path traversal, branching, route changes, and explicit endpoints.
+
+**Approved decision (explicit user approval)**
+1. **Network Node is an explicit domain entity** with a stable identity, a defined node type, and governed connection rules. It is not merely a coordinate or a temporary/untyped connection reference. Geometry describes its spatial position but does not itself establish connectivity.
 
 **Decision drivers**
 - Explicit graph connectivity independent of geometry.
