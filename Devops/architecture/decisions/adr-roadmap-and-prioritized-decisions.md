@@ -241,7 +241,7 @@ References:
 
 ### ADR-003 — Cable construction, fiber endpoints and connectivity
 
-**Status:** Architectural decisions approved by the product owner; ADR remains Open pending detailed domain modelling, scenario refinement, and review of validation evidence. No implementation is implied.
+**Status:** Seven architectural decisions and the subsequent five domain-model refinements are approved by the product owner. The canonical domain model has been refined and additional P0 validation scenarios defined; ADR remains Open pending review/execution of the required validation evidence. No implementation is implied.
 
 **Context:** Cable construction varies by technology and manufacturer. Optical continuity is established by explicit, compatible physical endpoint relationships and internal passive-component paths—not by cable membership, shared containment, geometric proximity, or a generic undifferentiated connection. The model must support traceable physical connectivity while preserving the distinction between physical infrastructure and logical service relationships.
 
@@ -324,6 +324,13 @@ The following references inform the engineering concepts and interoperability di
 - ITU-T L.402 / L.36, *Optical fibre cable connectors*: connector characteristics and applications: https://www.itu.int/rec/T-REC-L.36
 - IEC 61300-1, *Fibre optic interconnecting devices and passive components — Basic test and measurement procedures*: general test and measurement framework: https://webstore.iec.ch/
 
+**Approved domain-model refinements (product-owner approval)**
+- A FiberEnd cannot simultaneously participate in an active Splice and an active FiberTermination. Re-splicing/re-termination closes or supersedes the prior relationship and preserves temporal history. Connector mating occurs through the resulting ConnectorInterface and is a separate relationship.
+- Active EquipmentPort, PassivePanelPort (including ODF/patch-panel ports), and PassiveComponentPort are distinct typed endpoint kinds with separately governed compatibility and occupancy policies.
+- MatedConnection explicitly relates compatible ConnectorInterfaces, directly or through an identified adapter/coupler; it is distinct from Splice and FiberTermination.
+- PatchConnection is a grouping/work record for the two MatedConnections made through an identified Patch Cord. It is not a third physical edge and must not duplicate continuity tracing.
+- Cross-Connection groups/describes its physical realization; the underlying physical relationships remain authoritative and are not duplicated by the grouping record.
+
 **Required domain-validation evidence**
 - Cable with tube-based construction and cable with direct fiber enumeration, both represented without forcing the same hierarchy.
 - Valid continuous fiber path across compatible splice relationships.
@@ -334,8 +341,11 @@ The following references inform the engineering concepts and interoperability di
 - Splitter or other passive component trace follows its specified internal optical paths without inventing splice records.
 - Historical trace before and after splice replacement/reversal returns the correct connectivity for the selected effective time.
 - Optical test records remain separate from connectivity and do not create a connection when no valid physical relationship exists.
+- A FiberEnd cannot be simultaneously spliced and terminated; ODF/patch-panel, active equipment, and passive-component ports retain distinct endpoint types.
+- Patch-cord continuity is traced through its two explicit mated ends and internal fiber resource once; PatchConnection/Cross-Connection grouping records do not create duplicate physical edges.
+- Connector mating through direct connection or adapter is accepted only when the versioned interface compatibility rules permit it.
 
-**Status note:** The seven architectural decisions above have explicit product-owner approval. ADR-003 remains Open until the canonical domain model is refined, representative scenarios are reviewed, and the required domain-validation evidence is defined and reviewed. No code, database schema, migration, or runtime test is claimed by this decision record.
+**Status note:** The seven architectural decisions and five subsequent domain-model refinements have explicit product-owner approval. The canonical domain model and representative P0 scenarios now record these semantics. ADR-003 remains Open until the scenarios and required domain-validation evidence are reviewed and executed; no code, database schema, migration, or runtime test is claimed by this decision record.
 
 ### ADR-004 — Logical circuits, resource allocation and capacity
 
