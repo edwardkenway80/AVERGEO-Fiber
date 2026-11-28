@@ -1,8 +1,9 @@
 # AVERGEO Fiber — ADR-005: Tenant, Organization, Authorization and Audit Context
 
-**Status:** Proposed — pending product-owner review and explicit approval  
+**Status:** Accepted at architectural-design level — D1–D14 approved; implementation validation deferred  
 **Priority:** P0  
-**Branch:** foundation/technical-baseline  
+**Publication branch:** main  
+**Original drafting branch:** foundation/technical-baseline  
 **Decision owner:** Product owner  
 **Scope:** Tenant boundaries, organizational structure, identity, authentication context, authorization, delegated access, service identities, privileged operations, and security audit context.
 
@@ -79,7 +80,7 @@ Option C incorrectly conflates commercial/security isolation with organizational
 
 **Decision:** Tenant is an independent domain and security entity with a stable identity, distinct from organizations, users, and deployment instances.
 
-Proposed design rules:
+Approved design rules:
 
 1. A Tenant represents an independently governed customer or customer environment within the product's tenancy model.
 2. Tenant identity is stable and does not depend on organization names, customer codes, domains, or database identifiers.
@@ -91,6 +92,8 @@ Proposed design rules:
 8. Tenant suspension or termination must follow an explicit lifecycle and must not silently erase historical records or audit evidence.
 9. Cross-tenant collaboration, where required, must be represented through explicit, authorized sharing relationships. It is never inferred from common ownership, location, or integration.
 10. A deployment instance and a tenant are separate concepts. One deployment may host one or multiple tenants according to its approved deployment profile.
+11. Tenant is a security and governance boundary; it does not replace or redefine the legal or operational ownership of assets, which remains governed by ADR-001.
+12. Tenant membership, administration, or data access must not be inferred from an asset's owning, operating, maintaining, or responsible organization.
 
 **Consequences:** Tenant becomes the primary logical security boundary without forcing every customer into a particular organizational structure or database architecture.
 
@@ -110,6 +113,8 @@ Proposed design rules:
 8. Isolation must cover more than primary records: files, attachments, search indexes, caches, exports, reports, background jobs, integration messages, and backups must preserve tenant boundaries.
 9. Cross-tenant administrative operations, if supported by the platform operator, require a separately governed privileged-access mechanism.
 10. A deployment must not be considered secure merely because tenant identifiers are included in records.
+11. An isolation profile is a product-level logical and assurance contract, not a mandate for one physical architecture. Each deployment must document its selected mechanisms, threat assumptions, operational controls, and evidence that the common invariants are met.
+12. The product must not silently downgrade an approved isolation profile when moving between deployment environments or editions.
 
 **Consequences:** The product remains portable across local, customer-controlled, and centrally hosted deployments without introducing separate security architectures.
 
@@ -126,7 +131,7 @@ Proposed design rules:
 5. Organizational hierarchy must not be confused with the physical network topology or ownership of a network asset.
 6. An organization may own, operate, maintain, administer, or be responsible for resources through explicit domain relationships.
 7. Organizational parentage alone does not grant unrestricted access to all child organizations or their resources.
-8. Access inheritance must be explicitly defined by authorization policy and scope.
+8. Access inheritance must be explicitly defined by authorization policy and scope; the default is no inheritance.
 9. Organizational restructuring must preserve historical identity and attribution.
 10. Transferring an asset or responsibility between organizations must follow the ownership and lifecycle rules of the relevant domain, including ADR-001.
 11. Organizational identifiers and external codes are governed separately from immutable internal identities.
@@ -266,6 +271,8 @@ Proposed design rules:
 8. UI visibility is not a security boundary; hidden controls must still be protected by server-side authorization.
 9. Bulk operations must validate authorization for their full target scope.
 10. Unauthorized operations must be rejected without partially changing authoritative data.
+11. Authorization checks must be enforced at the authoritative service or application boundary for every operation, including direct API calls and asynchronous execution; UI checks are supplementary only.
+12. Permission names and role labels must have documented semantics and must not be treated as interchangeable across resource types without an explicit policy mapping.
 
 **Consequences:** Permissions reflect operational responsibilities and protect critical network operations from overly broad administrative roles.
 
@@ -285,6 +292,8 @@ Proposed design rules:
 8. A delegated administrator cannot bypass tenant isolation, identity integrity, or core domain invariants.
 9. Emergency exceptions must use a separate controlled mechanism and must be recorded for subsequent review.
 10. Approval and delegation policies must be versioned and their applied versions retained with the resulting decisions.
+11. Separation-of-duties rules must be evaluated across the complete approval transaction, including delegated and service-initiated steps, so role changes cannot be used to satisfy incompatible duties artificially.
+12. The product must support policy-defined thresholds and exceptions, but an exception must be explicit, scoped, attributable, time-bounded where appropriate, and reviewable; it must not override immutable security or domain invariants.
 
 **Consequences:** Enterprise governance can enforce accountability without hard-coding one universal organizational workflow.
 
@@ -305,6 +314,8 @@ Proposed design rules:
 9. A machine identity must not impersonate a human actor without an explicit, authorized delegation mechanism that preserves both identities.
 10. External integrations must respect the contracts, ownership, and reconciliation rules established in ADR-004.
 11. Failed or revoked integration identities must not retain access through cached or stale authorization context.
+12. Credentials and secrets must never be exposed in logs, audit records, error messages, or ordinary configuration exports; secret material handling remains subject to a separate implementation/security design.
+13. Service identity lifecycle must include accountable provisioning, ownership transfer, periodic review, suspension, and decommissioning.
 
 **Consequences:** Automated operations remain secure and attributable without disguising machine activity as human activity.
 
@@ -334,6 +345,8 @@ Proposed design rules:
 10. Failure to resolve or validate a required security context must stop the protected operation.
 11. Context propagation must not permit a less-trusted downstream component to elevate the caller's privileges.
 12. Transactional operations must preserve the security context in their resulting audit records.
+13. Context propagation must resist confused-deputy behavior: a downstream component may act only within the authority explicitly delegated to it and may not elevate the originating subject or its own service identity.
+14. A queued command must carry a verifiable, integrity-protected reference to its initiating context or a clearly designated service execution context; it must not rely on mutable client-supplied identity fields.
 
 **Consequences:** Security enforcement is consistent beyond the interactive application and covers the full product execution lifecycle.
 
@@ -361,6 +374,8 @@ Proposed design rules:
 12. Retention and archival must follow applicable legal, contractual, security, and operational requirements.
 13. Audit records must preserve sufficient evidence to investigate suspected cross-tenant access or privilege escalation.
 14. A security audit event does not replace the domain event or business decision record.
+15. Audit events should distinguish the time of the security decision from the time the event was recorded when delayed or asynchronous processing makes that distinction material.
+16. Audit integrity controls must make unauthorized alteration or deletion detectable; the ADR does not prescribe a particular append-only storage or cryptographic mechanism.
 
 **Boundary with ADR-004:** ADR-004 owns business and domain traceability for circuits, services, allocations, changes, and operational decisions. ADR-005 owns the security context and attribution needed to establish who authenticated, who was authorized, under which scope and policy, and what security decision occurred. Related records may reference one another without duplicating their authoritative responsibilities.
 
@@ -383,6 +398,8 @@ Proposed design rules:
 9. Emergency access does not authorize bypassing tenant isolation, referential integrity, physical connectivity rules, allocation consistency, or other non-overridable domain invariants.
 10. Revocation of privileged access must take effect across relevant sessions and execution contexts according to the security policy.
 11. The platform must distinguish the ability to administer authorization policies from the ability to inspect or modify customer domain data.
+12. Break-glass access must be limited to a defined purpose, scope, and duration; it must generate immediate security evidence and require post-use review. Where immediate prior approval is impracticable, compensating review is mandatory.
+13. Platform support access must be customer-authorized or governed by an explicit contractual and policy basis, with tenant visibility, attribution, and review; platform operation alone is not a blanket data-access grant.
 
 **Consequences:** Operational support remains possible without creating an unrestricted universal administrator.
 
@@ -406,6 +423,9 @@ Proposed design rules:
 12. Missing identity, tenant, ownership, or scope information must produce denial or an explicitly governed restricted state, never implicit unrestricted access.
 13. The product must preserve the distinction between configurable authorization policy and immutable domain integrity.
 14. A future implementation must demonstrate that every supported access channel enforces these invariants.
+15. Policy administrators must not be able to approve their own high-impact policy changes where the applicable separation-of-duties policy requires independent approval.
+16. Authorization policy rollback must be controlled and audited; rollback must not reactivate revoked identities, memberships, or delegations.
+17. Security invariants must be tested independently of customer-configurable roles and policies.
 
 **Consequences:** Customers can adapt authorization to their organizations without weakening the product's security foundation.
 
@@ -413,7 +433,7 @@ Proposed design rules:
 
 # 5. Cross-decision consistency rules
 
-The fourteen decisions are governed by the following shared invariants:
+The fourteen decisions are governed by the following shared invariants. These rules are normative across all deployment profiles and apply to human and non-human actors:
 
 | No. | Invariant | Architectural consequence |
 |---|---|---|
@@ -429,6 +449,17 @@ The fourteen decisions are governed by the following shared invariants:
 | 10 | Security audit is not business audit | Security attribution and domain history remain separate but linkable. |
 | 11 | Administrator is not integrity override | Core domain invariants cannot be bypassed through privileges. |
 | 12 | Missing context is not permission | Unknown or unresolved authorization inputs result in denial or restricted handling. |
+| 13 | Tenant is not asset ownership | Tenant security scope does not replace the legal or operational ownership model in ADR-001. |
+| 14 | Deployment profile is not physical architecture | Profiles define common security outcomes; deployment-specific mechanisms must demonstrate equivalent invariants. |
+| 15 | Default inheritance is none | Parent organization, group, or resource relationships do not grant access without explicit policy. |
+| 16 | Approval is not execution | Approval and execution authorities remain distinct where the workflow requires it. |
+| 17 | Delegation cannot amplify authority | A delegate cannot exceed the delegator's effective scope or bypass separation of duties. |
+| 18 | Machine execution remains attributable | Initiating human, delegated authority, and executing service identity remain distinguishable. |
+| 19 | Asynchronous work is re-authorized | Queued work must validate relevant identity, membership, policy, and scope at execution time. |
+| 20 | Privileged access is purpose-bound | Support and emergency access are scoped, attributable, time-limited where possible, and reviewed. |
+| 21 | Policy history is preserved | Historical decisions retain the policy/version context under which they were made. |
+| 22 | Security audit is protected evidence | Unauthorized audit alteration or deletion must be prevented or detectable. |
+| 23 | Integrity is not configurable away | No role, policy, deployment profile, or administrator can bypass core domain invariants. |
 
 ## 6. Boundaries with preceding ADRs
 
@@ -583,9 +614,9 @@ Those are explicit AVERGEO architectural decisions.
 
 ---
 
-# 8. Required validation scenarios
+# 8. Required future validation scenarios
 
-The following scenarios establish the future validation baseline. They are planning requirements, not claims of implementation or successful execution.
+The following scenarios are the accepted future validation baseline for ADR-005. They remain requirements for later implementation evidence, not executed tests and not evidence of runtime security.
 
 | ID | Scenario | Expected outcome |
 |---|---|---|
@@ -682,13 +713,13 @@ These trade-offs are accepted as necessary for a product intended for profession
 
 # 12. Approval record
 
-**Proposed architectural direction:** Option A — one unified tenant-aware identity and authorization model, with deployment-specific isolation profiles.
+**Approved architectural direction:** Option A — one unified tenant-aware identity and authorization model, with deployment-specific isolation profiles.
 
 **Decision count:** 14.
 
-**Publication authorization:** Approved by the product owner.
+**Architectural decision approval:** D1–D14 approved by the product owner at the architectural-design level on 2026-11-29, following the review and standing approval instruction in this conversation.
 
-**Architectural decision approval:** Pending explicit review and approval of the fourteen proposed decisions.
+**Implementation authorization:** Not granted by this approval.
 
 **Implementation authorization:** Not granted by this ADR.
 
@@ -696,15 +727,15 @@ These trade-offs are accepted as necessary for a product intended for profession
 
 **Runtime validation:** Deferred.
 
-**ADR status:** Proposed — pending explicit product-owner review and approval.
+**ADR status:** Accepted at the architectural-design level — D1–D14 approved; implementation validation deferred.
 
-**Closure condition:** The fourteen decisions, cross-decision invariants, standards interpretation, boundaries with ADR-001–004, and future validation requirements must be reviewed and explicitly approved. Implementation validation remains a separate future gate.
+**Closure condition:** Architectural review is complete for D1–D14 and the cross-decision invariants. Any material change to these decisions requires a new recorded review. Implementation, schema design, and runtime validation remain separate future gates.
 
 ---
 
 ## 13. Decision summary
 
-| No. | Decision | Recommended outcome |
+| No. | Decision | Approved outcome |
 |---|---|---|
 | 1 | Tenant identity | Independent security boundary |
 | 2 | Deployment isolation | One model, deployment-specific isolation |
