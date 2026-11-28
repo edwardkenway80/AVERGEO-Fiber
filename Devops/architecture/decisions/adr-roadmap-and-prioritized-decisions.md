@@ -1,0 +1,582 @@
+# AVERGEO Fiber — Prioritized Architecture Decision Records
+
+**Status:** Decision backlog; all decisions below remain **Open** unless explicitly updated.  
+**Branch:** `foundation/technical-baseline`  
+**Scope:** Decision planning derived from the canonical domain model.  
+**Important:** This document does not silently approve a design. Each ADR requires an explicit Proposed, Partially accepted, Accepted, Rejected, Superseded, or Deferred decision status before implementation; validation and closure status are tracked separately.
+
+## 1. Decision process
+
+Each ADR must contain: context, decision drivers, considered options, decision, consequences, security/data implications, validation evidence, and status.
+
+Status vocabulary:
+- **Proposed:** a candidate direction is documented but not approved.
+- **Partially accepted:** only the decisions explicitly enumerated as accepted are approved; all remaining decisions stay open.
+- **Accepted:** the scoped architectural decisions have been explicitly reviewed and approved. Acceptance does not by itself mean implementation validation is complete or that the ADR is closed.
+- **Rejected:** considered and not selected.
+- **Superseded:** replaced by a later ADR.
+- **Deferred:** intentionally postponed with a recorded reason.
+
+**Decision acceptance and ADR closure are separate dimensions.** An ADR may have accepted architectural decisions while remaining open for implementation evidence and closure review. Track validation separately as **Planned**, **Not Run**, **Passed**, **Failed**, or **Blocked**; never infer a passing result from approval of a design or test plan.
+
+Do not treat an ADR title, recommendation, or scenario as an implementation commitment.
+
+## 2. Priority order
+
+| Priority | ADR | Decision area | Why it is sequenced here | Depends on |
+|---|---|---|---|---|
+| P0 | ADR-001 | Asset identity and lifecycle | Foundation for every asset, history, and relationship | None |
+| P0 | ADR-002 | Physical network graph and route semantics | Defines valid physical paths and topology | ADR-001 |
+| P0 | ADR-003 | Cable construction, fiber endpoints, splice and termination | Defines end-to-end physical continuity | ADR-001, ADR-002 |
+| P0 | ADR-004 | Logical circuit mapping, allocation and capacity | Prevents conflicting allocation and invalid capacity claims | ADR-002, ADR-003 |
+| P0 | ADR-005 | Tenant, organization, authorization and audit context | Security boundary must precede data access implementation | ADR-001 |
+| P1 | ADR-006 | Temporal history and provenance | Enables reconstruction, correction and trusted lineage | ADR-001, ADR-005 |
+| P1 | ADR-007 | Spatial representation and CRS governance | Protects geometry quality and interoperability | ADR-001 |
+| P1 | ADR-008 | Import, validation and reconciliation | Governs all external data entering the core | ADR-001, ADR-006, ADR-007 |
+| P1 | ADR-009 | Evidence and file storage abstraction | Required for portable local, air-gapped and cloud operation | ADR-005, ADR-006 |
+| P2 | ADR-010 | Offline synchronization protocol | Complex field behavior; requires authoritative concurrency rules | ADR-005, ADR-006, ADR-008 |
+| P2 | ADR-011 | Optional module and edition entitlement boundaries | Avoids coupling optional workflows to core domain | Core ADRs |
+| P2 | ADR-012 | Persistence, spatial/graph capabilities and migration strategy | Selects implementation technologies only after domain semantics | ADR-001–009 |
+
+## 3. ADR decision briefs
+
+### ADR-001 — Asset identity, external identifiers and lifecycle
+
+**Status:** Partially approved; ADR remains Open pending the remaining lifecycle decisions.  
+**Context:** Assets need stable identity across imports, edits, organizational changes, and deployment profiles. Customer identifiers and source-system identifiers may be duplicated, changed, or reused.
+
+**Approved decisions (explicit user approval)**
+1. External identifier uniqueness is scoped to the owning organization plus the source system. The same external identifier may therefore exist under a different owning organization or a different source system.
+2. Asset merge and split operations are permitted. They must preserve the identity and historical traceability of the predecessor asset(s), retain reference lineage, and avoid rewriting historical facts. The detailed merge/split mechanics remain subject to domain validation.
+
+**Decision drivers**
+- Stable product identity independent of customer naming.
+- Scoped uniqueness for external/customer identifiers.
+- Safe duplicate detection and merge/split handling.
+- Explicit lifecycle transitions and historical traceability.
+- No customer-specific catalogue or status vocabulary hard-coded globally.
+
+**Options to evaluate**
+1. One immutable internal identifier plus scoped aliases and external identifiers.
+2. Composite identity based on organization/customer codes.
+3. Source-system identity as the primary product identity.
+
+**Proposed direction (not yet approved):** Option 1 — one immutable internal product identifier plus scoped external identifiers. Product-owner approval currently covers only the external-identifier uniqueness scope and permission to perform merge/split while preserving predecessor identities and historical traceability, as listed above. The immutable internal-identifier commitment, detailed merge/split mechanics, ownership-transfer rules, and lifecycle policy remain open pending explicit decisions.
+
+**Questions to resolve**
+- How is the owning organization determined when an asset is imported or transferred?
+- How are merge and split lineage, surviving identity, and reference migration represented without rewriting historical facts?
+- Which lifecycle transitions require approval or evidence?
+- Are lifecycle vocabularies fixed technical states or versioned workflow policy?
+
+**Required evidence:** duplicate/import scenarios, asset merge/split examples, lifecycle transition matrix, historical lookup by effective time.
+
+### ADR-002 — Physical graph, routes and network segments
+
+**Status:** Decisions recorded with explicit user approval; ADR remains Open pending execution and review of the required domain-validation evidence.  
+**Context:** GIS geometry and physical connectivity are different models. A network must support path traversal, branching, route changes, and explicit endpoints.
+
+**Approved decisions (explicit user approval)**
+1. **Network Node is an explicit domain entity** with a stable identity, a defined node type, and governed connection rules. It is not merely a coordinate or a temporary/untyped connection reference. Geometry describes its spatial position but does not itself establish connectivity.
+2. **Network Segment–Cable uses an explicit many-to-many installation/traversal association.** One segment may be traversed by multiple cables, and one cable may extend across multiple consecutive segments. This is a domain relationship, not an assertion that all industry standards prescribe one universal cardinality.
+
+**Approved decision — canonical node model and topology roles (explicit user approval, standards-aligned refinement)**
+
+- Keep `Network Node` as the canonical, explicit graph entity with stable identity and governed connectivity to `Network Segment` edges. This follows the node-link-node network model used by INSPIRE Utility Networks.
+- Do not impose `Junction`, `Endpoint`, and `Transition` as a universal, mandatory node-type taxonomy. International utility-network specifications provide common node/link concepts and domain-specific feature classifications, but do not establish this exact three-type taxonomy as a universal rule.
+- Treat **Endpoint** and **Junction** primarily as topological roles that can be derived from the node's connected-edge relationships and relevant network context (for example, a termination versus a connection among multiple links). If persisted for workflow or performance reasons, they must be validated against the graph and must not become an independent, conflicting source of truth.
+- Treat **Transition** as a configurable functional classification or explicit domain relationship/component where required by the network technology (for example, a change between infrastructure systems or network layers). Do not assume every transition is a topological junction or that every junction is a technology transition.
+- Physical facilities and equipment such as cabinets, manholes, poles, towers, ODFs, splitters, splices, and equipment ports must retain their appropriate domain identities and relationships. A facility may host or contain one or more network nodes; it must not be collapsed into a node merely because it has point geometry.
+- Keep technology-specific node functions, node subtypes, terminal/port structures, and connection compatibility rules extensible through governed profiles/configuration. Configuration must not override core graph integrity or create implicit connectivity from geometric coincidence alone.
+
+**Standards alignment and scope note**
+
+INSPIRE Utility Networks uses a node-arc-node structure and defines `UtilityNode` as a point spatial object used for connectivity, with nodes at the ends of utility links; it also distinguishes node containers such as manholes, towers, poles, and cabinets. ITU-T L.250 describes optical access network architectures and functional elements such as access points, distribution points, branching units, and building entry points. OGC MUDDI Part 1:1.0, approved in 2024, provides a current conceptual model for integrating and exchanging subsurface datasets, including utility infrastructure. MUDDI is an interoperability-oriented conceptual model; it does not prescribe AVERGEO's detailed fiber topology, optical continuity rules, internal entity schema, or one mandatory implementation. The OGC Underground Infrastructure Concept Study (2017) is retained only as historical context for the earlier fragmentation of the domain, not as evidence that no international model exists today. These references support interoperable concepts while leaving AVERGEO's canonical model explicit and extensible.
+
+References:
+- INSPIRE Utility Networks Technical Guidelines: https://inspire-mif.github.io/technical-guidelines/data/us/dataspecification_us.html
+- INSPIRE UtilityNode feature catalogue: https://inspire-mif.github.io/uml-models/approved/fc/
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- OGC MUDDI Part 1: Conceptual Model 1.0 (OGC 23-024, approved 2024): https://docs.ogc.org/is/23-024/23-024.html
+- OGC Underground Infrastructure Concept Study (2017; historical context only): https://docs.ogc.org/per/17-048.html
+
+**Decision drivers**
+- Explicit graph connectivity independent of geometry.
+- Support for route alignment versus installed network segments.
+- Traceable segment endpoint and cable installation relationships.
+- Validation of disconnected, dangling, duplicate, and invalid edges.
+- Ability to represent planned and as-built networks without conflating them.
+
+**Options to evaluate**
+1. Canonical node-edge graph with route and geometry as associated representations.
+2. Route-first model with graph connectivity derived from route sequence.
+3. Geometry-first model with connectivity inferred from spatial intersection.
+
+**Initial evaluation direction:** Option 1 is the leading candidate. Option 3 must not be used as the authority for network connectivity.
+
+**Approved modelling decision — segment/cable relationship and separation of concerns**
+
+- Represent cable traversal/installation across network segments through an explicit many-to-many association (for example, a `CableSegmentInstallation` relationship). A segment may carry multiple cables; a cable may traverse multiple consecutive segments. The association must preserve ordering/sequence where needed to reconstruct the cable route, and may carry installation status, method, and effective-time/history attributes as governed by later ADRs.
+- A `Network Segment` remains a topological edge between explicit `Network Node` entities. It is not itself a duct, subduct, tray, or other physical container.
+- Keep these concepts and relationships separate:
+  1. **Topology:** node-to-segment connectivity.
+  2. **Route representation:** the geographic/engineering alignment or alternative path representation associated with network infrastructure; route geometry does not create connectivity by spatial intersection.
+  3. **Cable traversal/installation:** the segments followed by a particular cable, represented explicitly and in sequence where relevant.
+  4. **Physical containment:** a cable's placement inside a duct, microduct, subduct, tray, or other pathway/container. A pathway may contain multiple cables; nested containment may be supported where required.
+- A shared segment, route, or containment pathway does not imply that cables are spliced, electrically/optically connected, or logically related. Such connectivity must be represented by the appropriate explicit connection/splice/termination model under ADR-003.
+- Validate physical compatibility and capacity (for example, duct fill/occupancy, cable dimensions, and installation constraints) through configurable rules and profiles. Many-to-many cardinality does not mean unlimited physical capacity.
+- The exact attributes and cardinality constraints of containment relationships remain subject to the physical infrastructure types and later detailed modelling; do not collapse containment into the cable-to-segment traversal association.
+
+**Standards and interoperability rationale**
+
+This decision follows a standards-aware separation of network topology, cable installation, and physical pathway containment. ITU-T L.100 (2024) addresses optical fibre cables for duct and tunnel applications; ITU-T L.250 (2024) addresses optical access network topologies. INSPIRE Utility Networks and OGC MUDDI provide conceptual interoperability context for utility and subsurface networks, while Esri Utility Network documentation illustrates implementation patterns such as ducts containing multiple cables/fibres. These references support the modelling concepts and interoperability direction; they do not prescribe one universal many-to-many schema for every deployment. AVERGEO's explicit many-to-many traversal association is the approved product-domain choice.
+
+**Approved decision — branching, paths, route groups, and alternatives (explicit user approval)**
+
+- A branch is represented topologically through an explicit `Network Node` connected to multiple `Network Segment` edges. A geometric crossing alone never creates a branch or connection.
+- A `Network Path` is an ordered traversal of connected network segments between defined endpoint nodes. It represents one continuous path and must not contain an implicit internal branch.
+- A `Route Group` groups related paths and/or route alternatives, including parallel paths and loop/ring arrangements where applicable. It does not itself assert physical connectivity, cable installation, or service activation.
+- An alternative path is explicitly identified by its purpose and state (for example, candidate, planned, available, selected, rejected, or retired as governed by workflow policy). Its existence does not make it active, installed, or part of the operational network.
+- Keep the terminology distinct: **Topology** defines node/segment connectivity; **Network Path** defines an ordered graph traversal; **Route representation** describes geographic/engineering alignment; **Route Group** organizes related paths or alternatives. None of these concepts substitutes for cable traversal/installation or physical containment.
+
+**Approved decision — Design, Construction, and accepted As-Built representations (explicit user approval)**
+
+- Model Design, Construction, and accepted As-Built as distinct, versioned representations/states of network information, with explicit lineage and transition references; they are not competing copies and must not be conflated.
+- **Design** records the proposed/planned network and its approved design baseline.
+- **Construction** records work in progress and observed installation, including deviations from the design. A deviation must be recorded explicitly and must not silently overwrite the design baseline.
+- **As-Built** records the physically installed state only after the required verification and acceptance process. Acceptance must be supported by evidence appropriate to the governed workflow; merely completing a design or construction task does not create an accepted As-Built.
+- Preserve the relationship between versions and the history of changes. A later accepted As-Built may supersede an earlier accepted representation for current operational use, but must not erase it.
+- Operational inventory, tracing, and maintenance must use the latest applicable accepted As-Built representation as their physical baseline, while retaining access to design and construction history. Where no accepted As-Built exists, the system must not present a design or construction representation as verified operational reality.
+
+**Separation rule:** The two approved decisions describe independent dimensions. Path/branch/route-group semantics describe *how the network is connected and traversed*; Design/Construction/As-Built describe *which version or maturity state of that network representation is being described*. Each representation may contain paths, branches, loops, and alternatives. An alternative in Design does not imply installation; an As-Built path does not become active merely because it is recorded as physically installed. Service activation and logical connectivity remain governed by their appropriate domain models, including ADR-003 and ADR-004.
+
+**Approved decision — core topology invariants and configurable connection rules (explicit user approval)**
+
+**Core invariants**
+- Every `Network Segment` connects exactly two explicitly identified `Network Node` endpoints (from-node and to-node). The segment is an edge in the canonical graph; its endpoint references must resolve within the applicable network and representation/version context.
+- Connectivity is explicit. Geometric crossing, coordinate coincidence, shared route alignment, shared duct/pathway, or shared cable membership does not by itself create a topological connection.
+- A segment has its own stable identity. Distinct parallel segments between the same pair of nodes are permitted where they represent distinct physical or engineered edges; they must not be collapsed solely because their endpoints or geometry coincide.
+- Node degree is not globally fixed at two. The core graph must be capable of representing endpoints, branches, parallel edges, and cycles without imposing a tree-only or ring-only topology.
+- Core referential and graph-integrity constraints cannot be bypassed by configuration. Invalid or unresolved endpoint references must be rejected or explicitly quarantined under governed import/reconciliation workflows.
+
+**Configurable connection policy**
+- Versioned network/technology configuration profiles define permitted node/segment type combinations, node connection roles and degree constraints where applicable, directionality, branching and cycle policies, cross-layer/system transitions, and validation severity (error, warning, or governed exception).
+- Profiles may specialize or restrict valid network patterns, but may not infer connectivity from geometry or weaken the core identity and referential-integrity invariants.
+- The profile/version used to validate a network representation must be identifiable and retained for reproducibility. Changes to a profile must not silently rewrite the validation meaning of previously accepted representations.
+- Topology rules must be selected according to the relevant network technology and use case; the product must not globally require every network to be a tree, a ring, directed, or undirected.
+
+**Separation from physical and logical connectivity**
+- Segment-to-node topology remains distinct from cable traversal/installation, physical containment, fiber continuity, splicing, equipment-port termination, and logical circuit connectivity. Those relationships must be represented by their appropriate domain models, principally ADR-003 and ADR-004.
+- A configuration profile may declare compatibility and validation constraints across these models, but must not collapse their separate identities or relationships into a single generic connection.
+
+**Standards alignment and scope note**
+- This decision adopts the interoperable node-link graph concepts used by INSPIRE Utility Networks and the technology-dependent optical network topologies described by ITU-T L.250. These references support explicit connectivity and multiple topology patterns; they do not prescribe AVERGEO's exact schema, a universal node taxonomy, or one mandatory connection-rule catalogue.
+- Esri Utility Network is considered an implementation reference for rule-based connectivity validation, not an international standard. AVERGEO's core invariants and versioned configuration-profile approach are product architecture decisions designed to remain standards-aware and extensible.
+
+References:
+- INSPIRE Utility Networks Technical Guidelines: https://inspire-mif.github.io/technical-guidelines/data/us/dataspecification_us.html
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- Esri Utility Network connectivity rules: https://pro.arcgis.com/en/pro-app/latest/help/data/utility-network/connectivity.htm
+
+**Approved decision — slack loops, cable length, and shared pathways (explicit user approval)**
+
+- Keep **Route Geometry**, **Cable Traversal**, **Cable Length**, and **Physical Containment** as separate domain concepts. The geographic/engineering route length must not be treated as the installed cable length; cable length may include installation and maintenance allowance.
+- Represent a **Slack Loop / Service Loop** as a managed cable-length allowance stored at an identified physical location and associated with the relevant cable installation. It records the stored reserve and its organization/installation context; it is not a new topological segment, route, or implicit connection.
+- Permit **Shared Duct** and other shared pathway use: a physical duct/pathway may contain multiple independently identified cables, with each cable's containment relationship tracked separately. Shared containment does not imply cable-to-cable connectivity, splicing, or logical association.
+- Preserve the distinction between cable traversal through network segments and physical containment within ducts, microducts, subducts, trays, or other pathways. Neither relationship is inferred solely from route geometry.
+- Govern bend radius, duct occupancy/fill, cable dimensions, pulling/installation limits, and other physical compatibility constraints through versioned, configurable rules informed by the cable/product specifications, manufacturer instructions, and applicable installation requirements. Do not hard-code one universal numeric threshold where the valid value depends on the cable, pathway, or installation context.
+- Retain relevant installation evidence and measurements, including slack-loop location/amount and pathway occupancy where required by the applicable workflow/profile. Evidence and acceptance authority remain subject to the As-Built workflow decision.
+
+**Standards and industry-practice rationale**
+
+ITU-T L.250 (2024) describes optical access network architectures and distinguishes ducts/microducts from optical fibre cables, including arrangements where multiple cables are installed in a duct. ITU-T L.100 (2024) addresses optical fibre cables for duct and tunnel applications and relevant installation considerations. FOA installation guidance describes service loops/slack storage and practical underground installation considerations. These sources support the domain distinctions and engineering constraints above; they do not mandate an AVERGEO entity schema named `SlackLoop`, nor do they prescribe universal numeric values for every cable/pathway combination. The explicit AVERGEO representation and configurable-rule approach are product architecture decisions informed by those references and industry practice.
+
+References:
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- ITU-T L.100 (2024): https://www.itu.int/epublications/publication/itu-t-l-100-2024-01-optical-fibre-cables-for-duct-and-tunnel-application
+- FOA Fiber Optic Installation Standard (2025): https://www.foa.org/ (industry installation guidance; not an ITU-T Recommendation)
+- FOA Underground Installation guidance: https://www.foa.org/
+
+**Approved decision — canonical CableSegmentInstallation attributes and lifecycle (explicit user approval)**
+
+- Model `CableSegmentInstallation` as an explicit, independently identified domain association between one cable and one network segment, scoped to a specific network representation/version. It is not a generic connectivity relation and does not replace physical containment.
+- The canonical core association records:
+  1. Stable association identity.
+  2. Explicit cable reference.
+  3. Explicit network-segment reference.
+  4. Network representation/version reference (Design, Construction, or As-Built context).
+  5. Ordered traversal sequence within the cable's path in that representation.
+  6. Traversal orientation relative to the segment's from-node/to-node direction.
+  7. Installation/traversal state appropriate to the representation (for example, planned, installed, removed, or abandoned), with permitted transitions governed by workflow.
+- Sequence must be unambiguous within the relevant cable and representation. A cable path must be reconstructable as a continuous ordered traversal; disconnected or contradictory sequence entries must fail validation or be explicitly quarantined for review. A cable may have separate traversal associations in different representations or versions without overwriting earlier history.
+- Do not put every field-activity detail on this association. Record installation, inspection, measurement, and correction activities as separately identified, attributable, time-stamped records/events linked to the relevant association and representation.
+- Optional/configurable extension data may include installed length within the segment and its measurement method/precision, installation method (pulling, blowing, aerial, etc.), installation dates, contractor/team/equipment, drum/reel and cable sheath length markers, measured pulling tension, bend-radius observations, environmental/condition notes, and workflow-specific inspection data. Use typed, validated fields or governed extension schemas rather than unrestricted unvalidated key/value data for safety- or calculation-critical attributes.
+- Evidence references (photos, survey records, test reports, instrument readings) must be linked through the governed evidence model and retain provenance; binary evidence is not embedded in the association.
+- Physical containment remains a separate relationship with its own identity and applicable pathway/container references. A cable's traversal of a segment does not prove which duct it occupies, and containment does not prove traversal or connectivity.
+- Do not hard-code manufacturer-dependent limits or universal numeric installation thresholds in the canonical association. Validate them against versioned cable, pathway, manufacturer, and installation-rule profiles, preserving the profile/version and measured values used for each relevant inspection or acceptance.
+
+**Approved decision — As-Built verification, review, and acceptance authority (explicit user approval)**
+
+- An As-Built representation becomes an **accepted operational physical baseline only after an explicit, recorded acceptance decision**. Submission, technical review completion, import success, or construction completion alone must never mark it as accepted.
+- The **Asset Owner / Network Operator** is the accountable acceptance authority. It may act through a formally appointed and authorized representative or role defined by that organization. AVERGEO provides configurable delegation and authorization controls; it does not prescribe one universal job title or transfer acceptance authority to the software vendor.
+- Separate responsibilities in the workflow:
+  1. **Contractor / Installer / Delivery Team:** records the installed state, prepares and submits the As-Built package and supporting evidence; cannot accept its own submission.
+  2. **Technical Reviewer / QA-QC:** checks completeness, topology, asset identity, spatial quality, installation records, required tests, and deviations; returns, rejects, or recommends the package for acceptance according to delegated permissions.
+  3. **Asset Owner / Operator Acceptance Authority:** makes the final accept/reject/return decision within its authorized scope. The reviewer and final approver must be distinct from the submitter; higher-risk workflows may require additional independent review or dual approval.
+- Acceptance must be scoped to an identifiable submission, representation/version, geographic or asset coverage, and applicable acceptance criteria/profile version. Partial acceptance is permitted only when its exact accepted scope is explicit and independently usable; unaccepted portions must not be presented as accepted operational reality.
+- The acceptance record must preserve at least: decision and scope; representation/version; criteria and configuration-profile versions; required evidence references and verification results; unresolved deviations/exceptions and their explicit disposition; decision-maker identity and authority at decision time; timestamps; rationale/comments; and links to superseded or corrected submissions.
+- The workflow must support submission, technical review, return for correction, rejection, and acceptance. Re-submission creates a traceable revision; it must not erase prior decisions or evidence. Accepted representations are immutable as historical records: corrections produce a new version and, when accepted, supersede the earlier operational baseline without deleting it.
+- Required evidence is selected by network technology, asset class, contract/specification, and approved workflow profile. It may include verified asset identifiers and locations, installed cable/segment/containment records, construction deviations, photographs/survey evidence, splice and termination records, and applicable optical tests (for example, continuity, polarity, insertion-loss/OLTS, or OTDR results where required). Instrument identity/calibration and test method/results are retained where relevant. No single test or universal test threshold is imposed for every network type.
+- Critical nonconformities must be corrected or explicitly dispositioned by an authorized authority before acceptance. A warning or exception cannot silently bypass a core topology, identity, safety, or referential-integrity invariant.
+- Acceptance of the physical As-Built record does not itself activate a service, approve a logical circuit, or constitute contractual/commercial payment acceptance. Those are separate decisions governed by the relevant operational, logical, and contract workflows (including ADR-004 where applicable).
+- Once accepted, the latest applicable accepted As-Built version is the physical baseline for operational inventory, tracing, and maintenance within its accepted scope. Where no accepted version exists for a scope, the system must clearly indicate that no verified operational baseline is available.
+
+**Standards and governance rationale**
+
+This is an AVERGEO product-governance decision informed by information-management and fibre-installation practice. ISO 19650's information-management workflow distinguishes information production, review/authorization, and acceptance by the appointing party; it does not dictate AVERGEO's exact roles or workflow implementation. FOA installation guidance informs the need for installation records, service-loop documentation, and appropriate test evidence. Applicable optical test methods and acceptance limits must be selected from the governing project specification and relevant standards for the deployed technology; they must not be generalized into one universal rule.
+
+References:
+- ISO 19650-2:2018, *Information management using BIM — Part 2: Delivery phase of the assets*: information-management process reference, not a telecom-specific acceptance standard. ISO/DIS 19650-2 is under development; recheck the edition before any future compliance mapping: https://www.iso.org/standard/68080.html
+- The Fiber Optic Association (FOA), *Standard for Installing Fiber Optic Cable Plants*, Version 1.0 (October 2025): industry installation guidance, not an ITU-T or IEC standard: https://www.foa.org/tech/ref/1pstandards/FOA%20Installation%20Standard%202025%20V1.pdf
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- ITU-T L.100 (2024): https://www.itu.int/epublications/publication/itu-t-l-100-2024-01-optical-fibre-cables-for-duct-and-tunnel-application
+
+**Required evidence:** branching route, parallel and loop paths, shared pathway with multiple cables, slack-loop location and cable-length allowance, geometry crossing without connection, disconnected endpoint, construction deviation, rejected As-Built evidence, and accepted As-Built reroute scenarios.
+
+### ADR-003 — Cable construction, fiber endpoints and connectivity
+
+**Status:** Design baseline approved by the product owner; implementation validation deferred. The seven architectural decisions, subsequent domain-model refinements, and documented scenario catalogue are approved at design level. ADR remains Open for implementation-level validation evidence; no implementation is implied.
+
+**Context:** Cable construction varies by technology and manufacturer. Optical continuity is established by explicit, compatible physical endpoint relationships and internal passive-component paths—not by cable membership, shared containment, geometric proximity, or a generic undifferentiated connection. The model must support traceable physical connectivity while preserving the distinction between physical infrastructure and logical service relationships.
+
+**Decision drivers**
+- Construction-dependent cable hierarchy without assuming that every cable contains tubes.
+- Stable identity and enforceable referential integrity for fibers and connection endpoints.
+- Explicit, technically meaningful semantics for splicing, termination, patching, and passive optical components.
+- Historical reconstruction of connectivity and changes.
+- Compatibility with multiple cable, connector, equipment, and passive-component catalogues.
+- Separation of physical connectivity from logical circuit assignment and service activation.
+
+**Options considered**
+1. Typed endpoint model with explicit connection records and governed compatibility.
+2. Separate connection tables for every endpoint pair/type.
+3. Polymorphic endpoint references without enforceable referential integrity.
+
+**Decision:** Adopt a typed endpoint model with explicit, separately governed physical connection relationships. Unconstrained polymorphic references are not acceptable. The following seven decisions are approved.
+
+**Approved decision 1 — Construction-dependent cable structure**
+- A **Cable** is an independently identified physical asset.
+- Its internal construction is represented according to the actual cable design/specification and may include construction-dependent elements such as tubes, ribbons, bundles, micro-modules, slotted cores, or directly enumerated fibers.
+- The model must not require a Tube level where the physical cable has no such structure, nor impose one universal vendor-specific hierarchy or terminology.
+- A versioned cable construction specification/catalogue describes the expected construction. The actual instantiated structure of an individual cable must remain representable and traceable against that specification; a catalogue template must not be mistaken for proof of the as-installed structure.
+
+**Approved decision 2 — Fiber identity and ends**
+- Each optical **Fiber** is an independently identifiable transmission resource within its owning cable and applicable construction context.
+- Each fiber has two explicitly identifiable physical ends, conventionally designated A-end and B-end for orientation and traceability. These labels do not imply a universal geographic direction.
+- Fiber number, colour, ribbon membership, sequence, and physical position are identification/classification attributes governed by applicable identification schemes; they are not substitutes for stable fiber identity.
+- A ribbon or bundle is a construction/organization element containing multiple fibers; it is not itself one fiber and does not collapse its constituent fibers into one continuity resource.
+- Additional sub-resources such as cores are introduced only where the relevant cable technology/specification gives them a distinct technical meaning.
+
+**Approved decision 3 — Canonical typed connection point**
+- Adopt a canonical **ConnectionPoint** abstraction for physical connection endpoints, with explicitly typed and referentially enforceable endpoint kinds, including at minimum **FiberEnd**, **EquipmentPort**, **PassivePanelPort**, and **PassiveComponentPort**; further endpoint kinds may be added through governed domain extensions.
+- A connection must reference real, identifiable endpoint records and satisfy endpoint-type and technical compatibility rules.
+- Do not use unconstrained polymorphic references that can point to unrelated tables without enforceable integrity. If an implementation uses a shared endpoint abstraction, its subtype ownership and referential integrity must be guaranteed by an explicit, testable mechanism.
+- Connector/interface characteristics and compatibility are governed by versioned catalogues or profiles; endpoint identity is distinct from connector type, polish, form factor, or other technical attributes.
+
+**Approved decision 4 — Splicing semantics**
+- A physical **Splice** joins exactly two compatible FiberEnd endpoints. A generic n-ary splice connecting an unlimited number of fiber ends is not part of the canonical model.
+- A separately identified **SpliceOperation** groups one or more individual splice relationships performed as one field operation. This supports multi-fiber and ribbon mass-splicing without representing multiple pairwise optical joins as one ambiguous multi-endpoint splice.
+- Splice records and their associated operation context must be capable of recording splice method/type, location or enclosure context, performer, time, applicable measurements, evidence, and governed state/history. Detailed attributes are deferred to the canonical domain-model stage.
+- Compatibility and acceptance criteria depend on the applicable fiber, splice method, equipment, and technical specification; no universal numeric loss or mechanical threshold is hard-coded by this ADR.
+
+**Approved decision 5 — Splitters and other passive optical components**
+- Splitters, couplers, WDM devices, and other passive optical components are distinct domain components with their own identity, typed ports, and applicable technical specification.
+- They are not modelled as Splice records.
+- Their internal optical transfer/continuity behavior is represented explicitly according to the component's type and versioned specification. This allows supported 1:N, N:1, or N:N optical relationships without inventing a multi-endpoint splice.
+- Equipment ports and passive-component ports remain explicit endpoints. Active equipment behavior is not assumed to be a fixed passive internal optical path; its connectivity and service behavior are governed by the relevant equipment and logical-network models.
+
+**Approved decision 6 — Termination, patching, and cross-connection**
+- **FiberTermination** records the preparation/termination of a FiberEnd with a defined connector or termination interface; it does not by itself assert mating to another interface.
+- **MatedConnection** records the explicit physical mating of two compatible ConnectorInterfaces, directly or through an identified adapter/coupler. It is distinct from both Splice and FiberTermination.
+- Connector compatibility is validated against the applicable connector/interface specifications and profiles.
+- A **Patch Connection** is an explicit physical connection established through a patch cord and its connector interfaces. The patch cord remains an identifiable cable/resource with its own ends; the model must not reduce the patch cord to an untraceable label between ports.
+- **Cross-Connection** represents an explicit, compatible physical cross-connect between identified endpoints or interfaces. It is never inferred from co-location, shared rack/panel, or geometric proximity.
+- Physical termination and patching do not by themselves establish a logical circuit assignment, service activation, or operational authorization; those remain separate domain decisions, including ADR-004.
+
+**Approved decision 7 — Connectivity history, tracing, and optical tests**
+- Physical connection relationships have stable identities and governed lifecycle/history. A re-splice, reconnection, reversal, or replacement is recorded as a new or superseding relationship/event with effective-time and transaction-time provenance as required; historical facts are not destructively overwritten.
+- Where an endpoint is physically disconnected or a previous connection is removed, the applicable relationship is closed/superseded with attributable actor, time, reason/source, and evidence where required.
+- Fiber continuity tracing follows explicit fiber identity and ends, splice relationships, MatedConnections between connectorized interfaces, the Patch Cord's internal fiber continuity, and versioned internal paths through passive components. FiberTermination records endpoint preparation only; PatchConnection and Cross-Connection are grouping records and add no physical continuity edge. Tracing must not infer continuity from cable membership, geometry, shared ducts, shared network segments, or co-location.
+- Optical inspection and measurement records—including continuity, polarity, insertion-loss/OLTS, OTDR, connector inspection, and other applicable tests—are separate evidence/measurement records associated with the tested resource, path, connection, or representation version. A test result does not create, repair, or imply a physical connection.
+- Test method, instrument identity/calibration where relevant, result, time, scope, and applicable specification/profile version must be traceable. Required tests and acceptance limits are selected by the governing technology, project, and workflow requirements rather than imposed as one universal rule.
+
+**Consequences and constraints**
+- The model can represent different cable constructions without forcing a single internal hierarchy.
+- Physical continuity becomes explicit and traceable, while splices, terminations, connector mating, patching, and passive-component transfer remain semantically distinct.
+- Ribbon mass-splicing is represented as a field operation containing multiple pairwise splice relationships.
+- Referential integrity and compatibility must be enforceable; configuration may specialize technical rules but cannot bypass core identity and relationship integrity.
+- The exact entity attributes, relationship cardinalities beyond the approved semantics, endpoint occupancy constraints, lifecycle transitions, and detailed catalogue/profile structures are intentionally deferred to the canonical domain-model refinement.
+- This ADR does not define logical circuit allocation, service activation, or a physical database schema.
+
+**Standards alignment and scope**
+The following references inform the engineering concepts and interoperability direction. They do not prescribe AVERGEO's internal entity schema, universal endpoint taxonomy, or exact relationship implementation; those remain explicit product architecture decisions:
+- ITU-T L.100 (01/2024), *Optical fibre cables for duct and tunnel application*: cable core make-up and construction forms, including tubes, ribbons, bundles, and other structures: https://www.itu.int/rec/T-REC-L.100
+- IEC 60794-1-1:2023, *Optical fibre cables — Part 1-1: Generic specification — General*: generic geometrical, transmission, material, mechanical, ageing, climatic, and electrical requirements for optical fibre cables: https://webstore.iec.ch/en/publication/68873
+- ITU-T L.400/L.12 (02/2022), *Optical fibre splices*: procedures and characteristics for single-mode/multimode fibre splicing, including ribbon mass splicing: https://www.itu.int/rec/T-REC-L.400-202202-I/en
+- ITU-T G.671 (11/2025), *Transmission characteristics of optical components and subsystems*: transmission characteristics of optical components including connectors, splices, and branching components; it does not define AVERGEO's endpoint or connection schema: https://www.itu.int/rec/T-REC-G.671-202511-I/en
+- ITU-T G.657 (08/2024), *Characteristics of a bending-loss insensitive single-mode optical fibre and cable*: fibre-specific bending performance: https://www.itu.int/rec/T-REC-G.657-202408-I
+- IEC 61280-4-2:2024, *Fibre-optic communication subsystem test procedures — Part 4-2: Installed cabling plant — Single-mode attenuation and optical return loss measurements*: measurement of installed single-mode fibre cabling, including connectors, adapters, splices, and passive devices: https://webstore.iec.ch/en/publication/77134
+- ITU-T L.402/L.36 (01/2015), *Single-mode fibre optic connectors*: connector types, applications, configurations, and optical/mechanical/environmental characteristics: https://www.itu.int/rec/T-REC-L.402-201501-I/en
+- IEC 61300-1:2022+AMD1:2024+AMD2:2025 (consolidated Edition 5.2), *Fibre optic interconnecting devices and passive components — Basic test and measurement procedures — Part 1: General and guidance*: general guidance for tests and measurements on interconnecting devices, passive components, and splices: https://webstore.iec.ch/en/publication/110736
+
+**Approved domain-model refinements (product-owner approval)**
+- A FiberEnd cannot simultaneously participate in an active Splice and an active FiberTermination. Re-splicing/re-termination closes or supersedes the prior relationship and preserves temporal history. Connector mating occurs through the resulting ConnectorInterface and is a separate relationship.
+- Active EquipmentPort, PassivePanelPort (including ODF/patch-panel ports), and PassiveComponentPort are distinct typed endpoint kinds with separately governed compatibility and occupancy policies.
+- MatedConnection explicitly relates compatible ConnectorInterfaces, directly or through an identified adapter/coupler; it is distinct from Splice and FiberTermination.
+- PatchConnection is a grouping/work record for the two MatedConnections made through an identified Patch Cord. It is not a third physical edge and must not duplicate continuity tracing.
+- Cross-Connection groups/describes its physical realization; the underlying physical relationships remain authoritative and are not duplicated by the grouping record.
+
+**Scenario catalogue approval (product-owner approval)**
+- The product owner has approved the ADR-003 domain-validation scenario coverage, including DM-012–016 and DM-040–047, as the conceptual acceptance basis for the approved domain decisions and refinements.
+- This approval confirms the scenario scope and expected domain outcomes only. It does not claim execution, passing results, implementation, or closure of ADR-003.
+
+**Validation execution plan approval (product-owner approval)**
+- The product owner has approved `Devops/architecture/adr-003-validation-execution-plan.md` as the planning basis for later execution of DM-012–016 and DM-040–047.
+- Approval covers synthetic fixtures, execution sequence, assertions, evidence requirements, outcome criteria, and completion gates. It does not authorize implementation or database work, does not claim test execution, and does not close ADR-003.
+
+**Required domain-validation evidence**
+- Cable with tube-based construction and cable with direct fiber enumeration, both represented without forcing the same hierarchy.
+- A Fiber retains its stable identity and exactly two stable FiberEnd identities when colour, number, ribbon membership/position, sequence, or physical-position identification attributes change under governed history.
+- Valid continuous fiber path across compatible splice relationships.
+- Co-located but unconnected fiber ends correctly produce a discontinuity.
+- Incompatible endpoint/connector/splice combinations are rejected or explicitly quarantined for governed review.
+- Multi-fiber closure and ribbon mass-splicing represented as an operation grouping individual pairwise splices.
+- FiberTermination endpoint preparation followed by explicit MatedConnection to an equipment/ODF port; patch-cord continuity traversed through its two MatedConnections and internal fiber resource, without treating PatchConnection as an additional edge.
+- Splitter or other passive component trace follows its specified internal optical paths without inventing splice records.
+- Ribbon mass-splicing is represented by one SpliceOperation grouping individually validated pairwise Splice records.
+- OTDR/OLTS/continuity measurements remain evidence and do not create connectivity when no valid physical relationship exists.
+- FiberTermination and connector mating to an ODF/patch-panel port are distinct relationships with distinct identities and validation.
+- Historical trace before and after splice replacement/reversal returns the correct connectivity for the selected effective time.
+- Optical test records remain separate from connectivity and do not create a connection when no valid physical relationship exists.
+- A FiberEnd cannot be simultaneously spliced and terminated; ODF/patch-panel, active equipment, and passive-component ports retain distinct endpoint types.
+- Patch-cord continuity is traced through its two explicit mated ends and internal fiber resource once; PatchConnection/Cross-Connection grouping records do not create duplicate physical edges.
+- Connector mating through direct connection or adapter is accepted only when the versioned interface compatibility rules permit it.
+
+**Design review outcome (product-owner approval):** The canonical domain model, seven architectural decisions, subsequent refinements, and the explicitly approved scenarios DM-012–016 and DM-040–047 have been reviewed for design-level semantic consistency. DM-048 is a later proposed extension and is not included in that approval. The continuity model explicitly excludes FiberTermination as a connection edge and excludes PatchConnection/Cross-Connection grouping records from the physical trace graph. The design baseline is approved; implementation-level scenario execution remains deferred until implementation exists and is separately authorized. ADR-003 remains Open for that later validation gate. No code, database schema, migration, or runtime test is claimed.
+
+### ADR-004 — Logical circuits, resource allocation and capacity
+
+**Status:** Accepted at the architectural-design level; implementation validation deferred. See [the full ADR-004 record](adr-004-logical-circuits-allocation-capacity.md).  
+**Approved scope:** Twelve decisions covering Circuit/Service separation, endpoints and logical paths, physical mapping, resource allocation, capacity, protection, lifecycle, change impact, monitoring, external integration, reporting/audit, and data integrity.
+
+The detailed ADR-004 record is authoritative for the approved decisions and their consequences. Its validation and implementation gates remain deferred; approval does not claim that code, schema, runtime behavior, or tests exist.
+
+**Required future evidence:** no-path and broken-continuity rejection; conflicting allocation prevention; reproducible time-scoped capacity; protection/diversity assessment; change-impact revalidation; integration reconciliation; and audit reconstruction.
+
+### ADR-005 — Tenant, organization, authorization and audit context
+
+**Status:** Proposed; pending explicit product-owner review and approval of the fourteen decisions. See [the full ADR-005 proposal](adr-005-tenant-organization-authorization-audit-context.md).  
+**Proposed direction:** One unified tenant-aware security model with deployment-specific isolation profiles. The proposal does not select a database isolation mechanism, identity provider, authentication server, or authorization engine.
+
+**Review scope:** Tenant and organization boundaries; identity and membership; trusted authentication context; RBAC/ABAC; resource scope and inheritance; protected actions; delegation and separation of duties; machine identities; security-context propagation; security audit; privileged administration; and policy governance.
+
+**Approval boundary:** Publication of ADR-005 was authorized, but the fourteen architectural decisions have not yet been approved. The SEC-001–SEC-022 scenarios are future validation requirements, not executed tests.
+
+### ADR-006 — Temporal history, provenance and correction
+
+**Status:** Proposed; decision open.  
+**Context:** Network state changes over time. The product must distinguish when a fact was valid from when it was recorded and preserve the source and reason for corrections.
+
+**Decision drivers**
+- Historical reconstruction for assets, topology, circuits, and allocations.
+- Valid-time and transaction-time semantics where needed.
+- Trusted actor, reason, source, and approval provenance.
+- Correction without destructive rewriting of accepted history.
+- Retention and privacy policy compatibility.
+
+**Options to evaluate**
+1. Explicit domain version/effective-period records for selected critical entities.
+2. Generic event sourcing for all domain entities.
+3. Current-state-only records plus best-effort audit logs.
+
+**Initial evaluation direction:** evaluate selective temporal versioning plus append-only audit events. Do not assume full event sourcing is necessary.
+
+**Questions to resolve**
+- Which entity types require bitemporal reconstruction?
+- How are retroactive corrections represented?
+- What is immutable, amendable, or deletable?
+- How do audit retention and customer data deletion interact?
+
+**Required evidence:** backdated correction, topology reconstruction at a past date, imported record supersession, actor attribution, and audit retention scenario.
+
+### ADR-007 — Spatial geometry, CRS and positional quality
+
+**Status:** Proposed; decision open.  
+**Context:** Data may arrive in different coordinate systems and quality levels. A single hard-coded SRID or geometry field cannot express all source and asset needs.
+
+**Decision drivers**
+- Explicit CRS identity and transformation provenance.
+- Geometry purpose and authority (surveyed, design, as-built, generalized).
+- Positional quality, dimensionality, validity, and precision.
+- Interoperable import/export and spatial querying.
+- Separation of spatial intersection from network connectivity.
+
+**Options to evaluate**
+1. CRS-aware spatial feature model with purpose and quality metadata.
+2. One geometry and one fixed CRS per asset.
+3. Unmanaged source geometry with display-time transformation only.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- Which CRS registry and identifier policy will be supported?
+- Which transformation operations are approved and recorded?
+- Can an asset have multiple simultaneous geometry representations?
+- What positional accuracy metadata is mandatory by workflow?
+- Which geometry validation rules are core versus customer profile?
+
+**Required evidence:** multi-CRS import, transformation audit, invalid geometry, precision/accuracy exception, and spatial crossing without graph connection.
+
+### ADR-008 — Import, validation and reconciliation
+
+**Status:** Proposed; decision open.  
+**Context:** Import is a controlled domain operation, not a direct bulk write. Incoming data may be incomplete, duplicated, stale, or spatially inconsistent.
+
+**Decision drivers**
+- Preview and mapping before commit.
+- Idempotency and duplicate handling.
+- Validation at attribute, geometry, topology, and business-rule levels.
+- Reconciliation against authoritative records.
+- Clear partial-failure and rollback semantics.
+
+**Options to evaluate**
+1. Staged import pipeline with validation and explicit commit.
+2. Direct import with compensating cleanup.
+3. Per-format custom import logic with no shared governance contract.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- What is the canonical import job lifecycle?
+- How are match candidates and uncertain identity resolution presented?
+- Are partial commits permitted, and at what transaction boundary?
+- How are rejected records corrected and resubmitted?
+- How are source licences and dataset versions retained?
+
+**Required evidence:** duplicate source IDs, partial invalid batch, CRS mismatch, conflicting asset update, idempotent retry, and approved correction.
+
+### ADR-009 — Evidence and file storage abstraction
+
+**Status:** Proposed; decision open.  
+**Context:** Attachments and evidence must work in local, air-gapped, and cloud deployments without embedding filesystem paths or one cloud vendor.
+
+**Decision drivers**
+- Portable storage contract and deployment adapters.
+- Integrity, access control, retention, and backup.
+- Large files and resumable transfer where needed.
+- Metadata/provenance separate from binary storage.
+- Air-gapped operation without mandatory external services.
+
+**Options to evaluate**
+1. Platform storage interface with local filesystem and object-storage adapters.
+2. Direct filesystem paths embedded in domain records.
+3. Mandatory cloud object-storage dependency.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- What metadata is authoritative in the domain store?
+- How are hashes, MIME/type validation, malware scanning, and retention handled?
+- How are files linked to assets, work, approvals, and audit?
+- What are backup, restore, export, and legal-hold semantics?
+
+**Required evidence:** local-only install, disconnected enterprise install, file integrity failure, unauthorized access, backup/restore, and large attachment transfer.
+
+### ADR-010 — Offline synchronization and conflict lifecycle
+
+**Status:** Proposed; decision open.  
+**Context:** Field work may be performed offline. A PWA or local cache alone does not define safe synchronization of authoritative network data.
+
+**Decision drivers**
+- Idempotent operations and resumable batches.
+- Device/user identity and revocation.
+- Version checks, concurrency, tombstones, and conflict classification.
+- No silent last-write-wins for critical topology.
+- Explicit review and approval where required.
+
+**Options to evaluate**
+1. Operation-based sync with stable client operation IDs, server validation, and explicit conflict resolution.
+2. Whole-record last-write-wins replication.
+3. Manual file export/import without synchronization state.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- What data is eligible for offline editing versus read-only access?
+- How long may offline authorization remain valid?
+- Which conflicts can auto-resolve safely?
+- What is the state machine for queued, uploaded, accepted, rejected, conflicted, and resolved operations?
+- How are attachments and partial acknowledgements synchronized?
+
+**Required evidence:** retry duplicate, interrupted batch, revoked device, stale permission, concurrent topology edit, attachment retry, and conflict approval.
+
+### ADR-011 — Optional modules and edition entitlements
+
+**Status:** Proposed; decision open.  
+**Context:** Work management, OTDR, analytics, raster, mobile, and 3D extend core data but must not compromise core ownership or create product forks.
+
+**Decision drivers**
+- Explicit bounded contexts and dependency contracts.
+- Consistent core semantics across editions.
+- Server-side entitlement enforcement.
+- Optional module absence must not break core workflows.
+- Commercial packaging separated from domain invariants.
+
+**Options to evaluate**
+1. Modular monolith modules with explicit contracts and server-side entitlements.
+2. Edition-specific forks.
+3. One undifferentiated module with feature hiding only in the UI.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- Which modules are optional versus core for each release?
+- What dependencies can optional modules add?
+- How are entitlements provisioned in air-gapped installations?
+- How are data retained if a module is disabled or unlicensed?
+
+**Required evidence:** optional module disabled, entitlement revoked, module upgrade, and core operation without optional module tables/services.
+
+### ADR-012 — Persistence and implementation technology strategy
+
+**Status:** Proposed; decision deferred until domain ADRs are stable.  
+**Context:** Technology choices must support the approved domain model and deployment profiles, not dictate domain semantics prematurely.
+
+**Decision drivers**
+- Relational integrity and spatial support.
+- Explicit graph traversal and path validation.
+- Pro portability and low operational burden.
+- Enterprise air-gapped packaging.
+- Cloud tenant isolation and operational scale.
+- Migration, backup, restore, and upgrade reliability.
+
+**Options to evaluate**
+- Relational/spatial database with graph traversal implemented in application/domain services.
+- Relational/spatial database plus selected graph extensions.
+- Separate graph store, only if validated requirements justify operational complexity.
+
+**Decision rule:** no graph database, microservice decomposition, Kubernetes dependency, cloud vendor, or database extension is selected by this roadmap. Choose only after representative workload benchmarks, portability tests, and operational evaluation.
+
+**Required evidence:** representative topology query benchmarks, data integrity tests, Pro installation/upgrade/restore, Enterprise disconnected install, Cloud isolation tests, and migration rehearsal.
+
+## 4. Approval workflow
+
+For each ADR:
+1. Review the context and decision drivers.
+2. Add concrete alternatives and consequences.
+3. Run the linked domain validation scenarios.
+4. Record the chosen option and rejected alternatives.
+5. Mark the ADR Accepted only after explicit approval.
+6. Update the canonical domain model and traceability matrix if the decision changes their semantics.
+
+**No implementation begins solely because a candidate direction is described here.**
