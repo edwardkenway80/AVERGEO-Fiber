@@ -101,11 +101,80 @@ Do not convert competitor marketing statements into AVERGEO performance claims o
 
 ## 6. Open research tasks
 
-1. Retrieve and analyze accessible 3-GIS product documentation and G2 review evidence.
-2. Inspect 1Spatial product pages and technical materials, not only the corporate homepage.
+1. Deepen 3-GIS technical research: data model, APIs, mobile/offline sync, security, and deployment.
+2. Deepen 1Spatial research: rule-engine configuration, execution architecture, integrations, and licensing/deployment options.
 3. Identify standards and interoperability requirements relevant to fiber network models and geospatial data exchange.
 4. Map benchmark capabilities against the reference DAT, separating reusable product core from customer-specific requirements.
 5. Produce a phased capability map and architecture decision log before implementation.
 
 ---
 Initial research snapshot: 2026-11-28.
+
+
+## 7. Expanded findings — 3-GIS
+
+The current 3-GIS | Web product material positions it as a browser-based telecom network system of record across planning, design, construction, documentation, maintenance, and operations.
+
+Observed capability patterns:
+- Centralized physical and logical network model: fiber, copper, ducts, equipment, splicing, and asset relationships.
+- Design-to-build workflow: lateral creation, work orders, project tracking, material placement, and constructible work packets.
+- Connectivity intelligence: signal-path tracing, wavelength documentation, open-fiber route identification, and end-to-end path visibility.
+- Operational intelligence through queries, reports, diagrams, integrations, and enterprise data.
+- Lifecycle continuity between planned, designed, constructed, as-built, changed, and service-ready states.
+- Enterprise integration through APIs to CRM, OSS/BSS, serviceability, reporting, permitting, and construction workflows.
+- Companion capabilities include field mobility, administration/governance, diagramming, and route/service-area prospecting.
+- Product FAQs describe OTDR-result ingestion and use of slack loops, sag, and sequential values to help locate faults and identify common assets across outages.
+
+Sources:
+- [3-GIS | Web product](https://www.3-gis.com/software/3-gis-web)
+- [3-GIS FAQs](https://www.3-gis.com/faqs)
+
+### G2 review evidence — limited sample
+
+The supplied legacy URL did not resolve in the initial request, but the current [3-GIS | Web G2 profile](https://www.g2.com/products/3-gis-web/reviews) was accessible. It showed **one review** and a **4.5/5** rating at the time of research; G2 explicitly says there are not enough reviews for buying insight.
+
+The single reviewer (telecommunications, mid-market) valued browser availability and using the platform as the database for installed city fiber plant. The reported drawback was a single browser window: menus and filtered data open within the same window and cannot be docked on separate screens.
+
+Interpretation: this is a useful usability signal, not statistically representative evidence. AVERGEO should evaluate multi-panel workspaces, detachable/independent views where feasible, and multi-monitor workflows rather than assuming browser-only UX is sufficient.
+
+For additional anecdotal context only, [Capterra's 3-GIS reviews](https://www.capterra.com/p/135010/3-GIS-Network-Solutions/reviews/) include comments on offline web/mobile access, telecom-specific asset fields, connectivity setup, import reliability, performance/lag, and interface complexity. These are individual historical reviews and must not be treated as verified current product limitations.
+
+## 8. Expanded findings — 1Spatial
+
+The official product catalogue describes a broader geospatial data-management platform rather than only a GIS viewer:
+- 1Integrate: automated validation, cleansing, transformation, and data enhancement.
+- 1Data Gateway: self-service web portal for spatial data validation, processing, and analytics.
+- 1Capture: configurable field survey application.
+- 1Integrate 3D: master-data management for 3D alongside 2D/2.5D data.
+- 1Integrate for ArcGIS: enterprise data compliance.
+- 1Edit: spatial editing with quality assurance.
+- 1Generalise: automated production of smaller-scale data products.
+- 1Spatial Management Suite: planning, maintenance, publishing, and production workflow automation.
+- FME is also listed for format translation, restructuring, and integration.
+
+The official data-quality material defines quality in terms of fitness for purpose, with accuracy dimensions (positional, topological, temporal, thematic) and completeness dimensions (missing information and level of detail). Its described operating pattern is requirements discovery, conformance assessment, baseline gap analysis, and continuous rules-based validation and cleansing. It emphasizes user-managed rules, repeatability, and technology-neutral processing.
+
+Sources:
+- [1Spatial products](https://1spatial.com/products/)
+- [1Spatial data quality](https://1spatial.com/about-us/capabilities/data-quality/)
+
+## 9. Architecture implications to carry forward
+
+These are proposed AVERGEO design directions, not commitments to reproduce competitor products:
+
+1. **Authoritative network graph:** model physical assets and logical connectivity explicitly; support traceable end-to-end paths and capacity state.
+2. **Lifecycle state model:** preserve lineage from proposed design through approved design, construction, as-built, operational change, and retirement.
+3. **Geospatial data governance:** make validation rules configurable, versioned, testable, and auditable; distinguish blocking errors from warnings.
+4. **Interoperability layer:** use documented APIs, import/export adapters, and controlled synchronization rather than embedding all integrations into the core domain.
+5. **Field-to-office loop:** support offline-capable capture, evidence, redlines, inspection, and controlled reconciliation into authoritative records.
+6. **2D/3D context separation:** keep engineering-grade network topology authoritative while allowing a separate territory/building/3D context model linked by stable identifiers.
+7. **Workspace usability:** design for complex professional tasks, multi-panel views, configurable filters, bulk editing, and high-volume import validation.
+8. **Operational analytics:** derive serviceability, utilization, capacity, outage impact, construction progress, and data-quality indicators from governed source records.
+
+## 10. Updated evidence and decision rules
+
+- The G2 sample for 3-GIS | Web is currently too small to support a comparative rating conclusion.
+- Vendor feature pages describe intended product capability; independent validation and technical documentation are still required for performance, limits, security, and deployment claims.
+- Capterra review comments are anecdotal and historical; use them to generate test questions, not as factual defect assertions.
+- The acquisition notice on 1Spatial's site says VertiGIS completed the acquisition on 30 April 2026; treat this as corporate context only.
+- Next research should prioritize data models, APIs, deployment architecture, offline synchronization, security controls, and migration/exit options.
