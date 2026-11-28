@@ -163,6 +163,12 @@
 **Expected:** Each Splice joins exactly two FiberEnds; the operation groups the work but is not itself an n-ary connectivity edge. Missing or incompatible fiber pairs are reported individually.  
 **Evidence:** SpliceOperation identity, pairwise splice list, per-pair validation, and trace results.
 
+### DM-048 — Fiber identity is independent of identification attributes
+**Setup:** Create one Fiber with two individually identified FiberEnds and assign a versioned identification scheme containing colour, number, ribbon membership/position, sequence, and physical position attributes.  
+**Action:** Correct or change one or more identification attributes under governed history, then resolve the Fiber and both FiberEnds before and after the change.  
+**Expected:** The Fiber retains the same stable identity and exactly two identifiable ends; attribute changes update/version identification metadata without creating a replacement Fiber or changing either FiberEnd identity. A/B labels remain orientation labels, not geographic direction.  
+**Evidence:** Stable Fiber and FiberEnd identities, before/after identification metadata, version/history record, and identity-resolution result.
+
 ## 5. Logical circuits, allocation and capacity
 
 ### DM-017 — Logical circuit requires explicit endpoints
@@ -315,7 +321,7 @@
 |---|---|---|---|
 | DM-001–005 | Identity and lifecycle | ADR-001, ADR-006 | P0 |
 | DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 |
-| DM-012–016, DM-040–047 | Cable structure, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 |
+| DM-012–016, DM-040–048 | Cable structure, fiber identity, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 |
 | DM-017–023 | Logical mapping and capacity | ADR-004 | P0 |
 | DM-024–029 | Tenant, authorization and audit | ADR-005, ADR-011 | P0 |
 | DM-030–034 | Spatial data and imports | ADR-007, ADR-008 | P1 |
@@ -333,4 +339,4 @@ The core domain design is ready to move toward logical data modelling only when:
 - P1 import and spatial governance decisions have owners and a delivery sequence.
 - Any scenario not included in the first release is explicitly deferred with a reason.
 
-**Current status:** Product owner has approved the ADR-003 scenario coverage and acceptance intent (DM-012–016, DM-040–047). Catalogue approval is conceptual only; no scenarios have been executed. No database schema, migrations, or application code are specified by this document.
+**Current status:** Product owner has approved the ADR-003 scenario coverage and acceptance intent (DM-012–016, DM-040–048). Catalogue approval is conceptual only; no scenarios have been executed. No database schema, migrations, or application code are specified by this document.
