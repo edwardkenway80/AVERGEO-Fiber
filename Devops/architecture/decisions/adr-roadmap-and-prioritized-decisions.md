@@ -337,11 +337,11 @@ The following references inform the engineering concepts and interoperability di
 - Cross-Connection groups/describes its physical realization; the underlying physical relationships remain authoritative and are not duplicated by the grouping record.
 
 **Scenario catalogue approval (product-owner approval)**
-- The product owner has approved the ADR-003 domain-validation scenario coverage, including DM-012–016 and DM-040–048, as the conceptual acceptance basis for the approved domain decisions and refinements.
+- The product owner has approved the ADR-003 domain-validation scenario coverage, including DM-012–016 and DM-040–047, as the conceptual acceptance basis for the approved domain decisions and refinements.
 - This approval confirms the scenario scope and expected domain outcomes only. It does not claim execution, passing results, implementation, or closure of ADR-003.
 
 **Validation execution plan approval (product-owner approval)**
-- The product owner has approved `Devops/architecture/adr-003-validation-execution-plan.md` as the planning basis for later execution of DM-012–016 and DM-040–048.
+- The product owner has approved `Devops/architecture/adr-003-validation-execution-plan.md` as the planning basis for later execution of DM-012–016 and DM-040–047.
 - Approval covers synthetic fixtures, execution sequence, assertions, evidence requirements, outcome criteria, and completion gates. It does not authorize implementation or database work, does not claim test execution, and does not close ADR-003.
 
 **Required domain-validation evidence**
@@ -362,7 +362,7 @@ The following references inform the engineering concepts and interoperability di
 - Patch-cord continuity is traced through its two explicit mated ends and internal fiber resource once; PatchConnection/Cross-Connection grouping records do not create duplicate physical edges.
 - Connector mating through direct connection or adapter is accepted only when the versioned interface compatibility rules permit it.
 
-**Design review outcome (product-owner approval):** The canonical domain model, seven architectural decisions, subsequent refinements, and approved scenarios DM-012–016 and DM-040–048 have been reviewed for design-level semantic consistency. The continuity model explicitly excludes FiberTermination as a connection edge and excludes PatchConnection/Cross-Connection grouping records from the physical trace graph. The design baseline is approved; implementation-level scenario execution remains deferred until implementation exists and is separately authorized. ADR-003 remains Open for that later validation gate. No code, database schema, migration, or runtime test is claimed.
+**Design review outcome (product-owner approval):** The canonical domain model, seven architectural decisions, subsequent refinements, and the explicitly approved scenarios DM-012–016 and DM-040–047 have been reviewed for design-level semantic consistency. DM-048 is a later proposed extension and is not included in that approval. The continuity model explicitly excludes FiberTermination as a connection edge and excludes PatchConnection/Cross-Connection grouping records from the physical trace graph. The design baseline is approved; implementation-level scenario execution remains deferred until implementation exists and is separately authorized. ADR-003 remains Open for that later validation gate. No code, database schema, migration, or runtime test is claimed.
 
 ### ADR-004 — Logical circuits, resource allocation and capacity
 
