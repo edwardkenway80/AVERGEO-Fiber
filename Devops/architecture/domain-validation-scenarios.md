@@ -1,6 +1,6 @@
 # AVERGEO Fiber — Domain Validation Scenario Catalogue
 
-**Status:** Product-owner approved acceptance catalogue (v0.1); execution pending  
+**Status:** Proposed domain-validation catalogue (v0.1); only ADR-003 scenarios DM-012–016 and DM-040–047 are conceptually approved; remaining scenarios are not explicitly approved; execution pending  
 **Purpose:** Validate canonical domain rules and future ADR choices before schema or application implementation.  
 **Implementation status:** Scenarios are specified, not executed.
 
@@ -164,6 +164,8 @@
 **Evidence:** SpliceOperation identity, pairwise splice list, per-pair validation, and trace results.
 
 ### DM-048 — Fiber identity is independent of identification attributes
+
+**Approval status:** Proposed extension; not part of the explicitly approved ADR-003 scenario set.
 **Setup:** Create one Fiber with two individually identified FiberEnds and assign a versioned identification scheme containing colour, number, ribbon membership/position, sequence, and physical position attributes.  
 **Action:** Correct or change one or more identification attributes under governed history, then resolve the Fiber and both FiberEnds before and after the change.  
 **Expected:** The Fiber retains the same stable identity and exactly two identifiable ends; attribute changes update/version identification metadata without creating a replacement Fiber or changing either FiberEnd identity. A/B labels remain orientation labels, not geographic direction.  
@@ -321,7 +323,8 @@
 |---|---|---|---|
 | DM-001–005 | Identity and lifecycle | ADR-001, ADR-006 | P0 |
 | DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 |
-| DM-012–016, DM-040–048 | Cable structure, fiber identity, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 |
+| DM-012–016, DM-040–047 | Cable structure, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 — conceptually approved |
+| DM-048 | Fiber identity and identification-attribute stability | ADR-003 | P0 — proposed; approval pending |
 | DM-017–023 | Logical mapping and capacity | ADR-004 | P0 |
 | DM-024–029 | Cross-domain tenant, organization, audit, and entitlement smoke scenarios | ADR-005, ADR-011 | P0 |
 | SEC-001–022 | Detailed tenant membership, scope, protected actions, delegation, machine identity, context propagation, privileged access, and security audit scenarios | ADR-005 | P0 |
@@ -340,4 +343,4 @@ The core domain design is ready to move toward logical data modelling only when:
 - P1 import and spatial governance decisions have owners and a delivery sequence.
 - Any scenario not included in the first release is explicitly deferred with a reason.
 
-**Current status:** Product owner has approved the ADR-003 scenario coverage and acceptance intent (DM-012–016, DM-040–048). DM-024–029 provide broad tenant/security smoke scenarios; SEC-001–SEC-022 in ADR-005 provide the detailed proposed security-validation baseline. Catalogue approval is conceptual only; no scenarios have been executed. P0 readiness remains blocked by the unresolved ADR-001 items and pending approval of ADR-005. No database schema, migrations, or application code are specified by this document.
+**Current status:** The product owner has conceptually approved only the ADR-003 scenario coverage and acceptance intent for DM-012–016 and DM-040–047. DM-048 is a proposed extension pending separate approval. The remaining DM catalogue is a proposed validation baseline, not a fully approved acceptance catalogue. DM-024–029 provide broad tenant/security smoke scenarios; SEC-001–SEC-022 in ADR-005 remain proposed detailed security-validation scenarios. No scenarios have been executed. P0 readiness remains blocked by the unresolved ADR-001 items and pending approval of ADR-005. No database schema, migrations, or application code are specified by this document.
