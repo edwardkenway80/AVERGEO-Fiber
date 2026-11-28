@@ -403,17 +403,17 @@ The following are deliberately unresolved:
 4. Physical graph semantics: nodes, segments, route composition, branching, and cable-to-segment cardinality.
 5. Detailed cable construction catalogues, endpoint-specific cardinality/occupancy policies, and compatibility-profile governance beyond the approved ADR-003 semantics.
 6. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
-8. Canonical allocation ownership and resource exclusivity semantics.
-9. Capacity calculation contract, reserve policy, incomplete-data behavior, and reproducibility.
-10. Tenant and organization isolation strategy across Pro, Enterprise, and Cloud.
-11. Authorization model and trusted actor propagation into audit.
-12. Temporal history, correction, retention, deletion, and legal-hold rules.
-13. CRS registry, accepted transformations, geometry authority, and positional quality.
-14. Import idempotency, reconciliation, partial failure, and rollback behavior.
-15. Offline synchronization protocol, conflict classes, and authoritative merge policy.
-16. File/evidence storage abstraction, integrity, retention, and access control.
-17. Optional module boundaries, edition entitlements, and API contracts.
-18. Supported database/spatial/graph capabilities and migration/versioning strategy.
+7. Canonical allocation ownership and resource exclusivity semantics.
+8. Capacity calculation contract, reserve policy, incomplete-data behavior, and reproducibility.
+9. Tenant and organization isolation strategy across Pro, Enterprise, and Cloud.
+10. Authorization model and trusted actor propagation into audit.
+11. Temporal history, correction, retention, deletion, and legal-hold rules.
+12. CRS registry, accepted transformations, geometry authority, and positional quality.
+13. Import idempotency, reconciliation, partial failure, and rollback behavior.
+14. Offline synchronization protocol, conflict classes, and authoritative merge policy.
+15. File/evidence storage abstraction, integrity, retention, and access control.
+16. Optional module boundaries, edition entitlements, and API contracts.
+17. Supported database/spatial/graph capabilities and migration/versioning strategy.
 
 ADR sequencing should prioritize identity/lifecycle, physical graph and connectivity, logical mapping/allocation, tenant/security/audit, and spatial/data governance before implementation.
 
