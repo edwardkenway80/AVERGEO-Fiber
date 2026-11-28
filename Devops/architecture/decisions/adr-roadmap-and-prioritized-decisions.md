@@ -241,7 +241,7 @@ References:
 
 ### ADR-003 — Cable construction, fiber endpoints and connectivity
 
-**Status:** Seven architectural decisions and the subsequent five domain-model refinements are approved by the product owner. The canonical domain model has been refined and additional P0 validation scenarios defined; ADR remains Open pending review/execution of the required validation evidence. No implementation is implied.
+**Status:** Design baseline approved by the product owner; implementation validation deferred. The seven architectural decisions, subsequent domain-model refinements, and documented scenario catalogue are approved at design level. ADR remains Open for implementation-level validation evidence; no implementation is implied.
 
 **Context:** Cable construction varies by technology and manufacturer. Optical continuity is established by explicit, compatible physical endpoint relationships and internal passive-component paths—not by cable membership, shared containment, geometric proximity, or a generic undifferentiated connection. The model must support traceable physical connectivity while preserving the distinction between physical infrastructure and logical service relationships.
 
@@ -302,7 +302,7 @@ References:
 **Approved decision 7 — Connectivity history, tracing, and optical tests**
 - Physical connection relationships have stable identities and governed lifecycle/history. A re-splice, reconnection, reversal, or replacement is recorded as a new or superseding relationship/event with effective-time and transaction-time provenance as required; historical facts are not destructively overwritten.
 - Where an endpoint is physically disconnected or a previous connection is removed, the applicable relationship is closed/superseded with attributable actor, time, reason/source, and evidence where required.
-- Fiber continuity tracing follows explicit fiber identity, fiber ends, splice relationships, terminations, patch connections, and versioned internal paths through passive components. It must not infer continuity from cable membership, geometry, shared ducts, shared network segments, or co-location.
+- Fiber continuity tracing follows explicit fiber identity and ends, splice relationships, MatedConnections between connectorized interfaces, the Patch Cord's internal fiber continuity, and versioned internal paths through passive components. FiberTermination records endpoint preparation only; PatchConnection and Cross-Connection are grouping records and add no physical continuity edge. Tracing must not infer continuity from cable membership, geometry, shared ducts, shared network segments, or co-location.
 - Optical inspection and measurement records—including continuity, polarity, insertion-loss/OLTS, OTDR, connector inspection, and other applicable tests—are separate evidence/measurement records associated with the tested resource, path, connection, or representation version. A test result does not create, repair, or imply a physical connection.
 - Test method, instrument identity/calibration where relevant, result, time, scope, and applicable specification/profile version must be traceable. Required tests and acceptance limits are selected by the governing technology, project, and workflow requirements rather than imposed as one universal rule.
 
@@ -347,7 +347,7 @@ The following references inform the engineering concepts and interoperability di
 - Co-located but unconnected fiber ends correctly produce a discontinuity.
 - Incompatible endpoint/connector/splice combinations are rejected or explicitly quarantined for governed review.
 - Multi-fiber closure and ribbon mass-splicing represented as an operation grouping individual pairwise splices.
-- Fiber termination to equipment/ODF port and patch-cord connection across compatible interfaces.
+- FiberTermination endpoint preparation followed by explicit MatedConnection to an equipment/ODF port; patch-cord continuity traversed through its two MatedConnections and internal fiber resource, without treating PatchConnection as an additional edge.
 - Splitter or other passive component trace follows its specified internal optical paths without inventing splice records.
 - Ribbon mass-splicing is represented by one SpliceOperation grouping individually validated pairwise Splice records.
 - OTDR/OLTS/continuity measurements remain evidence and do not create connectivity when no valid physical relationship exists.
@@ -358,7 +358,7 @@ The following references inform the engineering concepts and interoperability di
 - Patch-cord continuity is traced through its two explicit mated ends and internal fiber resource once; PatchConnection/Cross-Connection grouping records do not create duplicate physical edges.
 - Connector mating through direct connection or adapter is accepted only when the versioned interface compatibility rules permit it.
 
-**Status note:** The seven architectural decisions and five subsequent domain-model refinements, together with the approved clarifications to Fiber identity, FiberTermination/MatedConnection semantics, and typed endpoint coverage, have explicit product-owner approval. The canonical domain model and representative P0 scenarios now record these semantics. ADR-003 remains Open until the scenarios and required domain-validation evidence are reviewed and executed; no code, database schema, migration, or runtime test is claimed by this decision record.
+**Design review outcome (product-owner approval):** The canonical domain model, seven architectural decisions, subsequent refinements, and approved scenarios DM-012–016 and DM-040–048 have been reviewed for design-level semantic consistency. The continuity model explicitly excludes FiberTermination as a connection edge and excludes PatchConnection/Cross-Connection grouping records from the physical trace graph. The design baseline is approved; implementation-level scenario execution remains deferred until implementation exists and is separately authorized. ADR-003 remains Open for that later validation gate. No code, database schema, migration, or runtime test is claimed.
 
 ### ADR-004 — Logical circuits, resource allocation and capacity
 
