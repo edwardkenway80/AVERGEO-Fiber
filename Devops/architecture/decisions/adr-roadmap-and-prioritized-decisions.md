@@ -3,7 +3,7 @@
 **Status:** Decision backlog; all decisions below remain **Open** unless explicitly updated.  
 **Branch:** `foundation/technical-baseline`  
 **Scope:** Decision planning derived from the canonical domain model.  
-**Important:** This document does not silently approve a design. Each ADR requires review and an explicit Accepted / Rejected / Superseded status before implementation.
+**Important:** This document does not silently approve a design. Each ADR requires an explicit Proposed, Partially accepted, Accepted, Rejected, Superseded, or Deferred decision status before implementation; validation and closure status are tracked separately.
 
 ## 1. Decision process
 
