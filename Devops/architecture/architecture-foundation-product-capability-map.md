@@ -18,9 +18,9 @@ The same domain model, business rules, APIs, authorization concepts, user experi
 
 These are product levels and deployment/packaging profiles over the same product core, not feature forks. A capability may be edition-gated for commercial or operational reasons, but must not be reimplemented as a separate domain system.
 
-## 1.1 Product constitution — binding principles
+## 1.1 Proposed product constitution
 
-This section is the governing product-level reference for subsequent architecture decisions, domain modelling, implementation planning, and edition packaging. More detailed ADRs may refine these principles but must not silently contradict them. Any proposed exception must be explicit, justified, and approved.
+This section proposes product-level principles for subsequent architecture decisions, domain modelling, implementation planning, and edition packaging. These principles become governing product constraints only after explicit product-owner approval. More detailed ADRs may refine an approved principle but must not silently contradict it; any proposed exception must be explicit, justified, and approved.
 
 ### One product, three levels
 
