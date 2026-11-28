@@ -71,7 +71,9 @@ A split must not be confused with ordinary composition. For example, a cable's t
 
 ### D7 — Explicit identity and succession lineage
 
-Lineage relationships must be typed and distinguish at least: Superseded by; Merged into; Split into; Replaced by; Derived from; Aggregated into; and Part of / Contains. These relationships are not interchangeable and do not imply physical connectivity or logical circuit continuity.
+Identity-succession lineage relationships must be typed and distinguish at least: Superseded by; Merged into; Split into; Replaced by; Derived from; and Aggregated into. These relationships describe identity resolution or succession and are not interchangeable; they do not imply physical connectivity or logical circuit continuity.
+
+Structural relationships such as Part of / Contains describe composition, membership or physical containment between assets. They are not identity-succession lineage and must be modelled separately with domain-appropriate relationship types, cardinality and temporal rules. A structural relationship does not by itself mean that one asset identity succeeded, replaced or merged into another.
 
 An identity-resolution operation records its identity, operation type, predecessor and successor/survivor identities, reason/evidence, responsible actor and approval authority, effective and recorded time where applicable, impact assessment and outcome.
 
@@ -87,7 +89,7 @@ An ownership change does not automatically change operator, maintainer, tenant, 
 
 The architecture must not collapse these dimensions into one universal status: (1) Asset lifecycle phase; (2) operational state; (3) construction/representation maturity and acceptance; (4) physical/technical condition; (5) data-quality status; and (6) approval/workflow status.
 
-A candidate lifecycle vocabulary may include Proposed, Planned, Under Construction, In Use and End of Life. These are semantic categories, not a mandatory universal state machine. Lifecycle workflows are governed and versioned, and may vary by asset class, organization, jurisdiction and operational policy. Customer-specific legal or engineering rules are not hard-coded as universal product rules.
+A candidate lifecycle vocabulary may include Proposed, Planned, Commissioned and End of Life. These are illustrative lifecycle phases, not a mandatory universal state machine. Under Construction belongs to construction/representation maturity; In Service belongs to operational state. Neither is treated as a lifecycle phase merely because a workflow uses it as a status label. Lifecycle workflows are governed and versioned, and may vary by asset class, organization, jurisdiction and operational policy. Customer-specific legal or engineering rules are not hard-coded as universal product rules.
 
 ### D10 — Lifecycle transition governance
 
