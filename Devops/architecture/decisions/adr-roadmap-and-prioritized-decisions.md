@@ -146,6 +146,34 @@ This decision follows a standards-aware separation of network topology, cable in
 
 **Separation rule:** The two approved decisions describe independent dimensions. Path/branch/route-group semantics describe *how the network is connected and traversed*; Design/Construction/As-Built describe *which version or maturity state of that network representation is being described*. Each representation may contain paths, branches, loops, and alternatives. An alternative in Design does not imply installation; an As-Built path does not become active merely because it is recorded as physically installed. Service activation and logical connectivity remain governed by their appropriate domain models, including ADR-003 and ADR-004.
 
+**Approved decision — core topology invariants and configurable connection rules (explicit user approval)**
+
+**Core invariants**
+- Every `Network Segment` connects exactly two explicitly identified `Network Node` endpoints (from-node and to-node). The segment is an edge in the canonical graph; its endpoint references must resolve within the applicable network and representation/version context.
+- Connectivity is explicit. Geometric crossing, coordinate coincidence, shared route alignment, shared duct/pathway, or shared cable membership does not by itself create a topological connection.
+- A segment has its own stable identity. Distinct parallel segments between the same pair of nodes are permitted where they represent distinct physical or engineered edges; they must not be collapsed solely because their endpoints or geometry coincide.
+- Node degree is not globally fixed at two. The core graph must be capable of representing endpoints, branches, parallel edges, and cycles without imposing a tree-only or ring-only topology.
+- Core referential and graph-integrity constraints cannot be bypassed by configuration. Invalid or unresolved endpoint references must be rejected or explicitly quarantined under governed import/reconciliation workflows.
+
+**Configurable connection policy**
+- Versioned network/technology configuration profiles define permitted node/segment type combinations, node connection roles and degree constraints where applicable, directionality, branching and cycle policies, cross-layer/system transitions, and validation severity (error, warning, or governed exception).
+- Profiles may specialize or restrict valid network patterns, but may not infer connectivity from geometry or weaken the core identity and referential-integrity invariants.
+- The profile/version used to validate a network representation must be identifiable and retained for reproducibility. Changes to a profile must not silently rewrite the validation meaning of previously accepted representations.
+- Topology rules must be selected according to the relevant network technology and use case; the product must not globally require every network to be a tree, a ring, directed, or undirected.
+
+**Separation from physical and logical connectivity**
+- Segment-to-node topology remains distinct from cable traversal/installation, physical containment, fiber continuity, splicing, equipment-port termination, and logical circuit connectivity. Those relationships must be represented by their appropriate domain models, principally ADR-003 and ADR-004.
+- A configuration profile may declare compatibility and validation constraints across these models, but must not collapse their separate identities or relationships into a single generic connection.
+
+**Standards alignment and scope note**
+- This decision adopts the interoperable node-link graph concepts used by INSPIRE Utility Networks and the technology-dependent optical network topologies described by ITU-T L.250. These references support explicit connectivity and multiple topology patterns; they do not prescribe AVERGEO's exact schema, a universal node taxonomy, or one mandatory connection-rule catalogue.
+- Esri Utility Network is considered an implementation reference for rule-based connectivity validation, not an international standard. AVERGEO's core invariants and versioned configuration-profile approach are product architecture decisions designed to remain standards-aware and extensible.
+
+References:
+- INSPIRE Utility Networks Technical Guidelines: https://inspire-mif.github.io/technical-guidelines/data/us/dataspecification_us.html
+- ITU-T L.250 (2024): https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network
+- Esri Utility Network connectivity rules: https://pro.arcgis.com/en/pro-app/latest/help/data/utility-network/connectivity.htm
+
 **Questions still to resolve**
 - Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
 - What topology rules are universal versus configurable?
