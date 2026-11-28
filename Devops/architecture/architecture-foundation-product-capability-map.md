@@ -10,21 +10,23 @@
 
 AVERGEO Fiber is one configurable geospatial network-management product built on one shared product core. It is not three independently developed products.
 
-The same domain model, business rules, APIs, authorization concepts, user experience foundations, and release line must support three deployment editions:
+The same domain model, business rules, APIs, authorization concepts, user experience foundations, and release line must support three deployment models:
 
-1. **On-Premise:** customer-hosted deployment inside the customer's infrastructure, with an independently managed PostGIS database, customer control over data and permissions, enterprise integrations (including ERP, SCADA, and GIS), and support for disconnected/Air-Gapped operation where required.
-2. **Cloud:** centrally hosted SaaS with multiple companies/tenants, enforced data isolation, centralized backup and updates, tenant-aware operations, and monthly or annual subscription packaging.
-3. **Pro:** a professional-team edition for contractors, engineering/design offices, and smaller companies, providing network and asset management, interactive maps, route analysis, Fiber Tracing, topology, reports, and operational indicators. Its local deployment profile is streamlined for a small operational footprint.
+1. **On-Premises:** the customer installs and operates the platform on infrastructure under its control, including an independently managed PostGIS database, private-network or Air-Gapped operation where required, and integrations with internal systems such as ERP, SCADA, and GIS.
+2. **Cloud SaaS:** AVERGEO (or a contracted cloud operator) hosts and operates the platform as a service, normally serving multiple customer tenants with enforced tenant isolation, centralized operations, backup, and updates.
+3. **Dedicated / Private Cloud:** the platform runs in a cloud environment dedicated to one customer, with a separately isolated customer environment/data plane and an operating model agreed contractually. It may be operated by AVERGEO, a cloud provider, or under an agreed shared-responsibility model.
 
-These are product levels and deployment/packaging profiles over the same product core, not feature forks. A capability may be edition-gated for commercial or operational reasons, but must not be reimplemented as a separate domain system.
+Commercial editions (for example, **Pro** and **Enterprise**) are a separate product-packaging dimension. They govern feature entitlements, support, scale limits, and service options; they are not deployment models. Which edition can be combined with each deployment model remains a commercial/product decision and is not fixed by this architecture baseline.
+
+All three deployment models use the same product core. Deployment-specific infrastructure and operational profiles, and edition-specific entitlements, must not create divergent domain semantics or separate business-rule implementations.
 
 ## 1.1 Proposed product constitution
 
 This section proposes product-level principles for subsequent architecture decisions, domain modelling, implementation planning, and edition packaging. These principles become governing product constraints only after explicit product-owner approval. More detailed ADRs may refine an approved principle but must not silently contradict it; any proposed exception must be explicit, justified, and approved.
 
-### One product, three levels
+### One product, three deployment models
 
-AVERGEO Fiber is one product with one shared domain model, one core engine, and one coherent release line, offered through three levels: **On-Premise, Cloud, and Pro**. These are not three separate applications or divergent codebases. Commercial entitlements may differ, but core domain semantics and authoritative network data rules remain consistent.
+AVERGEO Fiber is one product with one shared domain model, one core engine, and one coherent release line, deployable as **On-Premises, Cloud SaaS, or Dedicated / Private Cloud**. These are deployment choices, not commercial editions. Commercial editions such as Pro or Enterprise remain a separate dimension; supported edition/deployment combinations are to be defined separately.
 
 ### Shared core engine
 
@@ -59,19 +61,17 @@ The model must not be derived exclusively from one operator, customer, country, 
 
 Introduce versioned **Configuration Profiles** to let each organization select and govern its network patterns, supported component catalogues, naming conventions, validation rules, and operational settings. Profiles configure the shared model; they must not fork it or redefine core identity and connectivity semantics in incompatible ways. Profile changes must be traceable and must not retroactively rewrite historical network facts.
 
-### Edition and commercial boundary
+### Product editions and commercial boundary
 
-- **On-Premise:** customer-hosted enterprise deployment, independent PostGIS database, customer control over data and permissions, and integrations such as ERP, SCADA, and GIS.
-- **Cloud:** hosted SaaS, multi-company/tenant operation with enforced isolation, centralized backup and updates, and subscription packaging.
-- **Pro:** professional-team edition focused on inventory, interactive mapping, route analysis, topology, Fiber Tracing, reports, and operational indicators.
-
-Edition entitlements govern packaging and access to capabilities; they do not create separate business rules or incompatible data models.
+- **Pro** and **Enterprise** are candidate commercial editions, not deployment models. Their feature entitlements, user/asset limits, support levels, integration rights, and service commitments require a separate product-packaging decision.
+- Edition entitlements may control access to capabilities, but must not create separate business rules or incompatible data models.
+- No edition-to-deployment compatibility matrix is approved by this document. Do not infer that Pro is local-only or that Enterprise is On-Premises-only.
 
 ## 2. Architecture invariants
 
 The following principles are proposed as product-level constraints:
 
-- **One core, multiple deployment profiles.** Business logic and domain semantics remain consistent across On-Premise, Cloud, and Pro.
+- **One core, multiple deployment models.** Business logic and domain semantics remain consistent across On-Premises, Cloud SaaS, and Dedicated / Private Cloud.
 - **Deployment-neutral application.** Core modules must not depend directly on a specific cloud provider, hypervisor, container orchestrator, or managed database service.
 - **Modular monolith first.** Start with clear domain modules and explicit internal contracts. Extract independently deployable services only when measured scaling, isolation, ownership, or reliability needs justify the operational cost. Do not describe one deployable monolith as microservices.
 - **API-first integration.** Expose versioned, documented interfaces; keep external-system connectors behind adapters.
@@ -83,7 +83,7 @@ The following principles are proposed as product-level constraints:
 
 ## 3. Logical platform architecture
 
-The product is organized into the following logical layers. All three editions use this same architecture and shared core, with deployment-specific platform services and edition entitlements. These are domain and responsibility boundaries, not a mandate to deploy each box as a separate service.
+The product is organized into the following logical layers. All three deployment models use this same architecture and shared core, with deployment-specific platform services and separately governed edition entitlements. These are domain and responsibility boundaries, not a mandate to deploy each box as a separate service.
 
 ### 3.1 Experience layer
 
@@ -178,12 +178,12 @@ Cloud uses the same domain core with cloud-oriented operational capabilities:
 
 ## 5. Multi-tenancy and data isolation strategy
 
-Cloud must be tenant-aware from the beginning, but Pro and On-Premise must not be forced into shared-database tenancy.
+Tenant isolation requirements differ by deployment model. On-Premises does not require shared-database tenancy; Cloud SaaS must enforce tenant isolation across shared service components; Dedicated / Private Cloud must provide a dedicated customer environment/data plane with boundaries defined by architecture and contract.
 
 Proposed isolation options:
-- **Pro:** one installation boundary and one organization context.
-- **On-Premise:** customer-controlled deployment and independently managed PostGIS database; optional organizational partitioning inside that boundary.
-- **Cloud:** selectable isolation tiers, initially a shared application platform with rigorously enforced tenant-scoped data access; dedicated database or dedicated environment for higher-assurance customers.
+- **On-Premises:** customer-controlled installation and database boundary, with optional organizational partitioning inside that boundary.
+- **Cloud SaaS:** shared service platform with rigorously enforced tenant-scoped data access; dedicated database or other stronger isolation tiers may be offered as separately specified service options.
+- **Dedicated / Private Cloud:** dedicated customer environment/data plane; control-plane sharing, database topology, encryption-key custody, and operational responsibilities must be explicitly defined.
 
 Required safeguards:
 - Resolve tenant identity from trusted authentication/session context, never from an unchecked client-supplied identifier.
@@ -306,9 +306,9 @@ Edition packaging should be expressed through configuration and entitlements, no
 - User, role, organization, and policy foundations.
 - Import/export and versioned API.
 - Basic incidents/work orders and project references.
-- Pro and Enterprise deployment packages from the same release artifact.
+- On-Premises deployment packages for supported commercial editions, produced from the same release artifact.
 
-**Exit criteria:** create/edit/query/trace representative networks; validate topology and attributes; audit critical changes; backup and restore; install and upgrade Pro and Enterprise from reproducible packages.
+**Exit criteria:** create/edit/query/trace representative networks; validate topology and attributes; audit critical changes; backup and restore; install and upgrade supported On-Premises configurations from reproducible packages.
 
 ### Phase 2 — Cloud readiness and field operations
 - Tenant provisioning and automated tenant lifecycle.
@@ -317,7 +317,7 @@ Edition packaging should be expressed through configuration and entitlements, no
 - Offline field capture, synchronization, and conflict handling.
 - Enterprise SSO and integration adapters as required.
 
-**Exit criteria:** tenant isolation passes automated security tests; field synchronization survives interruption and conflicts; Cloud tenant restore and deployment are exercised; Pro/Enterprise behavior remains consistent.
+**Exit criteria:** tenant isolation passes automated security tests; field synchronization survives interruption and conflicts; Cloud tenant restore and deployment are exercised; behavior across all deployment models remains consistent.
 
 ### Phase 3 — Advanced network intelligence
 - Capacity/utilization and serviceability.
