@@ -66,7 +66,7 @@ Optional capabilities remain separately scoped: incidents and work orders; proje
 - An Enterprise installation may represent multiple organizational units and, if required, multiple organizations within a customer-controlled boundary.
 - Assets may have an owner, operator, maintainer, or responsible organization; these roles are distinct relationships, not interchangeable text labels.
 
-Tenant context is security-critical. It must be resolved from trusted authentication/session context and enforced server-side. A client-supplied tenant identifier is never sufficient authority.
+**Provisional security assumption pending ADR-005 approval:** Tenant context is security-critical. Where a tenant boundary applies, it must be resolved from trusted server-side identity and membership context and enforced on every applicable access path. A client-supplied tenant identifier alone is never sufficient authority. The final tenant/organization model and its enforcement design remain proposed until ADR-005 is explicitly approved.
 
 ### 4.2 Asset identity and lifecycle
 
