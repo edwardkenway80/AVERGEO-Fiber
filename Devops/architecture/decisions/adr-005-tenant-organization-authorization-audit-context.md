@@ -681,7 +681,9 @@ These trade-offs are accepted as necessary for a product intended for profession
 
 **Decision count:** 14.
 
-**Product-owner approval:** Approved by explicit user instruction to publish this proposed ADR; the recorded status remains Proposed pending any further review required by the project governance process.
+**Publication authorization:** Approved by the product owner.
+
+**Architectural decision approval:** Pending explicit review and approval of the fourteen proposed decisions.
 
 **Implementation authorization:** Not granted by this ADR.
 
