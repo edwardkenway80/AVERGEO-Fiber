@@ -1,6 +1,6 @@
 # AVERGEO Fiber — Domain Validation Scenario Catalogue
 
-**Status:** Proposed acceptance catalogue (v0.1)  
+**Status:** Product-owner approved acceptance catalogue (v0.1); execution pending  
 **Purpose:** Validate canonical domain rules and future ADR choices before schema or application implementation.  
 **Implementation status:** Scenarios are specified, not executed.
 
@@ -333,4 +333,4 @@ The core domain design is ready to move toward logical data modelling only when:
 - P1 import and spatial governance decisions have owners and a delivery sequence.
 - Any scenario not included in the first release is explicitly deferred with a reason.
 
-**Current status:** Catalogue defined; no scenarios have been executed. No database schema, migrations, or application code are specified by this document.
+**Current status:** Product owner has approved the ADR-003 scenario coverage and acceptance intent (DM-012–016, DM-040–047). Catalogue approval is conceptual only; no scenarios have been executed. No database schema, migrations, or application code are specified by this document.
