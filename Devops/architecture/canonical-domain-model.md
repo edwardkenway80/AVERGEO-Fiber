@@ -83,7 +83,7 @@ Each managed Asset may have:
 - A type/classification reference from a governed catalogue.
 - Separate lifecycle, operational, condition, construction/representation, approval and data-quality states.
 - Explicit ownership, operation, maintenance, custody and organizational responsibility relationships.
-- Parent/child, containment, aggregation, replacement or derivation relationships where physically/domain appropriate.
+- Explicitly typed structural relationships (such as parent/child, part-of or containment) and identity-succession relationships (such as aggregation, replacement or derivation), kept semantically distinct and used only where physically/domain appropriate.
 - One or more spatial representations, each with an explicit purpose and CRS.
 - Source/provenance and quality metadata.
 - Effective time and recorded time where temporal reconstruction is required.
@@ -94,7 +94,7 @@ Each managed Asset may have:
 
 **Ownership:** Owner, operator, maintainer, custodian and responsible organization are distinct roles. Ownership change does not change product identity, tenant membership, authorization scope, operator or physical connectivity by implication. Access and cross-tenant transfer are governed by ADR-005.
 
-**Lifecycle:** Lifecycle is not one universal status field. It is distinct from operational state, construction/As-Built acceptance, condition, data quality and approval status. Lifecycle vocabularies and transitions are governed/versioned and may vary by asset class and organization. Retirement preserves identity and required history; temporal storage, retention and deletion rules belong to ADR-006.
+**Lifecycle:** Lifecycle is not one universal status field. It is distinct from operational state, construction/As-Built acceptance, condition, data quality and approval status. Construction maturity (for example, Under Construction) and operational state (for example, In Service) must not be relabelled as lifecycle phases merely because they appear in workflow status fields. Lifecycle vocabularies and transitions are governed/versioned and may vary by asset class and organization. Retirement preserves identity and required history; temporal storage, retention and deletion rules belong to ADR-006.
 
 The detailed decisions and proposed validation requirements are maintained in [ADR-001](decisions/adr-001-asset-identity-ownership-lifecycle.md).
 ### 4.3 Physical network graph
