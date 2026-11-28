@@ -42,7 +42,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 ### ADR-001 — Asset identity, external identifiers, ownership and lifecycle
 
-**Status:** Proposed completion; pending explicit Product Owner approval of the remaining decisions. The two previously approved decisions remain approved; ADR-001 is not yet fully accepted or closed.  
+**Status:** Accepted at architectural-design level; Product Owner approval of D1–D12 and the fourteen cross-decision invariants recorded on 2026-11-29. Implementation/domain validation remains deferred.  
 **Detailed decision record:** [ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle](adr-001-asset-identity-ownership-lifecycle.md)
 
 **Previously approved decisions (explicit user approval)**
@@ -55,7 +55,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 **Cross-ADR boundaries:** ADR-002 owns topology and physical network relationships; ADR-003 owns cable construction and optical continuity; ADR-004 owns logical circuit/service identity and allocation; ADR-005 owns tenant and authorization; ADR-006 owns temporal-history implementation and retention; ADR-007 owns geometry/CRS; ADR-008 owns import/reconciliation.
 
-**Required evidence:** ID-001–ID-018 in the standalone ADR, plus the existing DM-001–DM-005 scenarios. No identity/lifecycle scenarios have been executed.
+**Validation boundary:** ID-001–ID-018 and DM-001–DM-005 remain proposed validation requirements; they are not approved acceptance tests and none have been executed. Architectural approval does not authorize implementation or runtime testing.
 ### ADR-002 — Physical graph, routes and network segments
 
 **Status:** Decisions recorded with explicit user approval; ADR remains Open pending execution and review of the required domain-validation evidence.  
