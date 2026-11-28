@@ -412,7 +412,7 @@ The model must not embed cloud-provider services, local filesystem paths, a spec
 
 The following are deliberately unresolved:
 
-1. Product Owner approval and closure of ADR-001's proposed identity, identifier, merge/split, ownership and lifecycle decisions; implementation validation remains deferred.
+1. Implementation/domain validation of the accepted ADR-001 identity, identifier, merge/split, ownership and lifecycle decisions remains deferred; ID-001–ID-018 and DM-001–DM-005 are still proposed validation requirements.
 2. Asset type catalogue governance and extensible attributes.
 3. Temporal-history implementation, valid-time semantics, retention, correction and deletion policy under ADR-006.
 4. Physical graph semantics: nodes, segments, route composition, branching, and cable-to-segment cardinality.
@@ -453,7 +453,7 @@ No source table, function, trigger, view, seed record, local role, local thresho
 | Modular monolith first | Existing architectural direction |
 | Conceptual entities and relationships in this document | Proposed domain model; updated to reflect approved ADR-003 semantics |
 | Domain invariants in this document | Proposed; ADR-003-derived invariants recorded, with acceptance evidence still pending |
-| ADR-001 | Two decisions previously approved; complete D1–D12 proposal documented in a standalone ADR; remaining decisions pending explicit Product Owner approval |
+| ADR-001 | D1–D12 and fourteen cross-decision invariants accepted by Product Owner on 2026-11-29; implementation/domain validation deferred |
 | ADR-002 | Approved design decisions; implementation/domain-validation evidence remains pending |
 | ADR-003 | Design baseline approved; implementation validation deferred |
 | ADR-004 | Twelve architectural decisions accepted; implementation validation deferred |
@@ -465,7 +465,7 @@ No source table, function, trigger, view, seed record, local role, local thresho
 ## 12. Exit criteria for the next design stage
 
 Before producing a logical data model or implementation schema:
-- Obtain explicit Product Owner approval for the proposed completion of ADR-001 and the proposed decisions in ADR-005; keep implementation validation as a separate gate.
+- ADR-001 design decisions are accepted; keep its implementation/domain validation as a separate gate. Obtain explicit Product Owner approval for the proposed decisions in ADR-005 before implementation/schema design.
 - Preserve the design approvals already recorded for ADR-002, ADR-003, and ADR-004; do not confuse deferred implementation validation with an unapproved design decision.
 - Review and approve the core entity boundaries and relationship semantics.
 - Define representative end-to-end domain scenarios and expected outcomes.
