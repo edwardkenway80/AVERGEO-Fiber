@@ -335,6 +335,10 @@ The following references inform the engineering concepts and interoperability di
 - The product owner has approved the ADR-003 domain-validation scenario coverage, including DM-012–016 and DM-040–047, as the conceptual acceptance basis for the approved domain decisions and refinements.
 - This approval confirms the scenario scope and expected domain outcomes only. It does not claim execution, passing results, implementation, or closure of ADR-003.
 
+**Validation execution plan approval (product-owner approval)**
+- The product owner has approved `Devops/architecture/adr-003-validation-execution-plan.md` as the planning basis for later execution of DM-012–016 and DM-040–047.
+- Approval covers synthetic fixtures, execution sequence, assertions, evidence requirements, outcome criteria, and completion gates. It does not authorize implementation or database work, does not claim test execution, and does not close ADR-003.
+
 **Required domain-validation evidence**
 - Cable with tube-based construction and cable with direct fiber enumeration, both represented without forcing the same hierarchy.
 - Valid continuous fiber path across compatible splice relationships.
