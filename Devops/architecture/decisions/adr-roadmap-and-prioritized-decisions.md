@@ -1,0 +1,377 @@
+# AVERGEO Fiber — Prioritized Architecture Decision Records
+
+**Status:** Decision backlog; all decisions below remain **Open** unless explicitly updated.  
+**Branch:** `foundation/technical-baseline`  
+**Scope:** Decision planning derived from the canonical domain model.  
+**Important:** This document does not silently approve a design. Each ADR requires review and an explicit Accepted / Rejected / Superseded status before implementation.
+
+## 1. Decision process
+
+Each ADR must contain: context, decision drivers, considered options, decision, consequences, security/data implications, validation evidence, and status.
+
+Status vocabulary:
+- **Proposed:** a candidate direction is documented but not approved.
+- **Accepted:** explicitly reviewed and approved.
+- **Rejected:** considered and not selected.
+- **Superseded:** replaced by a later ADR.
+- **Deferred:** intentionally postponed with a recorded reason.
+
+Do not treat an ADR title, recommendation, or scenario as an implementation commitment.
+
+## 2. Priority order
+
+| Priority | ADR | Decision area | Why it is sequenced here | Depends on |
+|---|---|---|---|---|
+| P0 | ADR-001 | Asset identity and lifecycle | Foundation for every asset, history, and relationship | None |
+| P0 | ADR-002 | Physical network graph and route semantics | Defines valid physical paths and topology | ADR-001 |
+| P0 | ADR-003 | Cable construction, fiber endpoints, splice and termination | Defines end-to-end physical continuity | ADR-001, ADR-002 |
+| P0 | ADR-004 | Logical circuit mapping, allocation and capacity | Prevents conflicting allocation and invalid capacity claims | ADR-002, ADR-003 |
+| P0 | ADR-005 | Tenant, organization, authorization and audit context | Security boundary must precede data access implementation | ADR-001 |
+| P1 | ADR-006 | Temporal history and provenance | Enables reconstruction, correction and trusted lineage | ADR-001, ADR-005 |
+| P1 | ADR-007 | Spatial representation and CRS governance | Protects geometry quality and interoperability | ADR-001 |
+| P1 | ADR-008 | Import, validation and reconciliation | Governs all external data entering the core | ADR-001, ADR-006, ADR-007 |
+| P1 | ADR-009 | Evidence and file storage abstraction | Required for portable local, air-gapped and cloud operation | ADR-005, ADR-006 |
+| P2 | ADR-010 | Offline synchronization protocol | Complex field behavior; requires authoritative concurrency rules | ADR-005, ADR-006, ADR-008 |
+| P2 | ADR-011 | Optional module and edition entitlement boundaries | Avoids coupling optional workflows to core domain | Core ADRs |
+| P2 | ADR-012 | Persistence, spatial/graph capabilities and migration strategy | Selects implementation technologies only after domain semantics | ADR-001–009 |
+
+## 3. ADR decision briefs
+
+### ADR-001 — Asset identity, external identifiers and lifecycle
+
+**Status:** Proposed; decision open.  
+**Context:** Assets need stable identity across imports, edits, organizational changes, and deployment profiles. Customer identifiers and source-system identifiers may be duplicated, changed, or reused.
+
+**Decision drivers**
+- Stable product identity independent of customer naming.
+- Scoped uniqueness for external/customer identifiers.
+- Safe duplicate detection and merge/split handling.
+- Explicit lifecycle transitions and historical traceability.
+- No customer-specific catalogue or status vocabulary hard-coded globally.
+
+**Options to evaluate**
+1. One immutable internal identifier plus scoped aliases and external identifiers.
+2. Composite identity based on organization/customer codes.
+3. Source-system identity as the primary product identity.
+
+**Initial evaluation direction:** Option 1 is the leading candidate; do not approve until merge/split, import matching, and identifier scope rules are specified.
+
+**Questions to resolve**
+- Are identifiers globally unique within an installation, tenant, or product namespace?
+- Can an asset be merged into another identity? How are references preserved?
+- How are split assets represented without rewriting historical facts?
+- Which lifecycle transitions require approval or evidence?
+- Are lifecycle vocabularies fixed technical states or versioned workflow policy?
+
+**Required evidence:** duplicate/import scenarios, asset merge/split examples, lifecycle transition matrix, historical lookup by effective time.
+
+### ADR-002 — Physical graph, routes and network segments
+
+**Status:** Proposed; decision open.  
+**Context:** GIS geometry and physical connectivity are different models. A network must support path traversal, branching, route changes, and explicit endpoints.
+
+**Decision drivers**
+- Explicit graph connectivity independent of geometry.
+- Support for route alignment versus installed network segments.
+- Traceable segment endpoint and cable installation relationships.
+- Validation of disconnected, dangling, duplicate, and invalid edges.
+- Ability to represent planned and as-built networks without conflating them.
+
+**Options to evaluate**
+1. Canonical node-edge graph with route and geometry as associated representations.
+2. Route-first model with graph connectivity derived from route sequence.
+3. Geometry-first model with connectivity inferred from spatial intersection.
+
+**Initial evaluation direction:** Option 1 is the leading candidate. Option 3 must not be used as the authority for network connectivity.
+
+**Questions to resolve**
+- Are nodes explicit domain entities or typed connection references?
+- Can one segment carry multiple cables, and can one cable span multiple segments?
+- How are branches, slack loops, shared ducts, and route alternatives represented?
+- How are design, construction, and accepted as-built graph versions related?
+- What topology rules are universal versus configurable?
+
+**Required evidence:** branching route, shared pathway, geometry crossing without connection, disconnected endpoint, and as-built reroute scenarios.
+
+### ADR-003 — Cable construction, fiber endpoints and connectivity
+
+**Status:** Proposed; decision open.  
+**Context:** Cable construction varies. Fiber continuity depends on explicit endpoint and splice/termination relationships, not merely on cable membership or geometric proximity.
+
+**Decision drivers**
+- Construction-dependent hierarchy without assuming all cables use tubes.
+- Valid endpoint typing and referential integrity.
+- Explicit splice, termination, and cross-connection semantics.
+- Historical reconstruction of connectivity changes.
+- Compatibility with multiple cable/equipment catalogues.
+
+**Options to evaluate**
+1. Typed endpoint model with explicit connection records and governed compatibility.
+2. Separate connection tables for every endpoint pair/type.
+3. Polymorphic endpoint references without enforceable referential integrity.
+
+**Initial evaluation direction:** compare typed endpoint strategies; reject unconstrained polymorphic references unless integrity is guaranteed by an explicit, testable mechanism.
+
+**Questions to resolve**
+- What is the canonical endpoint abstraction?
+- Which cable constructions and sub-resource levels are supported in the first release?
+- Can a splice connect more than two endpoints in the domain model?
+- How are splitters, passive components, patch panels, and equipment ports represented?
+- How are re-splices and reversals recorded historically?
+
+**Required evidence:** continuous fiber path, disconnected splice, incompatible endpoint, multi-fiber closure, termination to equipment port, and historical splice replacement.
+
+### ADR-004 — Logical circuits, resource allocation and capacity
+
+**Status:** Proposed; decision open.  
+**Context:** Logical services use physical resources through explicit mappings. Duplicate mutable allocation fields can diverge; capacity calculations must not approve empty or discontinuous paths.
+
+**Decision drivers**
+- One authoritative allocation model.
+- Distinction between requested, designed, reserved, allocated, active, and historical mappings.
+- End-to-end continuity and compatibility checks.
+- Explicit reserve, defective, blocked, and retired resource policies.
+- Reproducible calculation results with diagnostics.
+
+**Options to evaluate**
+1. Allocation as an authoritative domain relationship; other representations derived.
+2. Allocation stored on each resource only.
+3. Dual mutable storage of allocation and mapping.
+
+**Initial evaluation direction:** Option 1 is the leading candidate. Avoid dual mutable sources of truth.
+
+**Questions to resolve**
+- What resource granularity is allocatable (fiber, port, tube, duct, pair, capacity unit)?
+- Can resources be shared, protected, or reserved by multiple services?
+- What constitutes an end-to-end valid path?
+- How are unknown topology and missing data treated?
+- Which calculation outputs are advisory versus approval-grade?
+
+**Required evidence:** no-path request, continuous path, broken splice, reserved resource, defective resource, competing allocations, protection path, and repeatable historical calculation.
+
+### ADR-005 — Tenant, organization, authorization and audit context
+
+**Status:** Proposed; decision open.  
+**Context:** Pro, Enterprise, and Cloud share domain semantics but have different isolation boundaries. Authorization and actor attribution cannot depend on unchecked client context.
+
+**Decision drivers**
+- Trusted tenant resolution and complete tenant isolation in Cloud.
+- Pro simplicity and Enterprise customer-controlled deployment.
+- Organization scopes distinct from tenant identity.
+- Central authorization policy and server-side enforcement.
+- Reliable actor attribution for audit and background jobs.
+
+**Options to evaluate**
+1. Tenant-aware application contracts with deployment-specific persistence isolation.
+2. Tenant key mandatory in every installation and every record.
+3. Separate code paths and domain models per edition.
+
+**Initial evaluation direction:** Option 1 is the leading candidate. The physical database isolation strategy remains open; do not force one shared-database model on all editions.
+
+**Questions to resolve**
+- How is tenant context established and propagated?
+- Which entities are tenant-owned, organization-owned, global reference data, or system-owned?
+- What are the supported Enterprise organization boundaries?
+- How are service accounts, jobs, imports, and delegated actors attributed?
+- Is database row-level security used as defense in depth, and how is its context trusted?
+
+**Required evidence:** negative cross-tenant read/write/export/file/job/search tests; Pro single-organization behavior; Enterprise organization-scope tests; actor attribution for user and background actions.
+
+### ADR-006 — Temporal history, provenance and correction
+
+**Status:** Proposed; decision open.  
+**Context:** Network state changes over time. The product must distinguish when a fact was valid from when it was recorded and preserve the source and reason for corrections.
+
+**Decision drivers**
+- Historical reconstruction for assets, topology, circuits, and allocations.
+- Valid-time and transaction-time semantics where needed.
+- Trusted actor, reason, source, and approval provenance.
+- Correction without destructive rewriting of accepted history.
+- Retention and privacy policy compatibility.
+
+**Options to evaluate**
+1. Explicit domain version/effective-period records for selected critical entities.
+2. Generic event sourcing for all domain entities.
+3. Current-state-only records plus best-effort audit logs.
+
+**Initial evaluation direction:** evaluate selective temporal versioning plus append-only audit events. Do not assume full event sourcing is necessary.
+
+**Questions to resolve**
+- Which entity types require bitemporal reconstruction?
+- How are retroactive corrections represented?
+- What is immutable, amendable, or deletable?
+- How do audit retention and customer data deletion interact?
+
+**Required evidence:** backdated correction, topology reconstruction at a past date, imported record supersession, actor attribution, and audit retention scenario.
+
+### ADR-007 — Spatial geometry, CRS and positional quality
+
+**Status:** Proposed; decision open.  
+**Context:** Data may arrive in different coordinate systems and quality levels. A single hard-coded SRID or geometry field cannot express all source and asset needs.
+
+**Decision drivers**
+- Explicit CRS identity and transformation provenance.
+- Geometry purpose and authority (surveyed, design, as-built, generalized).
+- Positional quality, dimensionality, validity, and precision.
+- Interoperable import/export and spatial querying.
+- Separation of spatial intersection from network connectivity.
+
+**Options to evaluate**
+1. CRS-aware spatial feature model with purpose and quality metadata.
+2. One geometry and one fixed CRS per asset.
+3. Unmanaged source geometry with display-time transformation only.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- Which CRS registry and identifier policy will be supported?
+- Which transformation operations are approved and recorded?
+- Can an asset have multiple simultaneous geometry representations?
+- What positional accuracy metadata is mandatory by workflow?
+- Which geometry validation rules are core versus customer profile?
+
+**Required evidence:** multi-CRS import, transformation audit, invalid geometry, precision/accuracy exception, and spatial crossing without graph connection.
+
+### ADR-008 — Import, validation and reconciliation
+
+**Status:** Proposed; decision open.  
+**Context:** Import is a controlled domain operation, not a direct bulk write. Incoming data may be incomplete, duplicated, stale, or spatially inconsistent.
+
+**Decision drivers**
+- Preview and mapping before commit.
+- Idempotency and duplicate handling.
+- Validation at attribute, geometry, topology, and business-rule levels.
+- Reconciliation against authoritative records.
+- Clear partial-failure and rollback semantics.
+
+**Options to evaluate**
+1. Staged import pipeline with validation and explicit commit.
+2. Direct import with compensating cleanup.
+3. Per-format custom import logic with no shared governance contract.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- What is the canonical import job lifecycle?
+- How are match candidates and uncertain identity resolution presented?
+- Are partial commits permitted, and at what transaction boundary?
+- How are rejected records corrected and resubmitted?
+- How are source licences and dataset versions retained?
+
+**Required evidence:** duplicate source IDs, partial invalid batch, CRS mismatch, conflicting asset update, idempotent retry, and approved correction.
+
+### ADR-009 — Evidence and file storage abstraction
+
+**Status:** Proposed; decision open.  
+**Context:** Attachments and evidence must work in local, air-gapped, and cloud deployments without embedding filesystem paths or one cloud vendor.
+
+**Decision drivers**
+- Portable storage contract and deployment adapters.
+- Integrity, access control, retention, and backup.
+- Large files and resumable transfer where needed.
+- Metadata/provenance separate from binary storage.
+- Air-gapped operation without mandatory external services.
+
+**Options to evaluate**
+1. Platform storage interface with local filesystem and object-storage adapters.
+2. Direct filesystem paths embedded in domain records.
+3. Mandatory cloud object-storage dependency.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- What metadata is authoritative in the domain store?
+- How are hashes, MIME/type validation, malware scanning, and retention handled?
+- How are files linked to assets, work, approvals, and audit?
+- What are backup, restore, export, and legal-hold semantics?
+
+**Required evidence:** local-only install, disconnected enterprise install, file integrity failure, unauthorized access, backup/restore, and large attachment transfer.
+
+### ADR-010 — Offline synchronization and conflict lifecycle
+
+**Status:** Proposed; decision open.  
+**Context:** Field work may be performed offline. A PWA or local cache alone does not define safe synchronization of authoritative network data.
+
+**Decision drivers**
+- Idempotent operations and resumable batches.
+- Device/user identity and revocation.
+- Version checks, concurrency, tombstones, and conflict classification.
+- No silent last-write-wins for critical topology.
+- Explicit review and approval where required.
+
+**Options to evaluate**
+1. Operation-based sync with stable client operation IDs, server validation, and explicit conflict resolution.
+2. Whole-record last-write-wins replication.
+3. Manual file export/import without synchronization state.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- What data is eligible for offline editing versus read-only access?
+- How long may offline authorization remain valid?
+- Which conflicts can auto-resolve safely?
+- What is the state machine for queued, uploaded, accepted, rejected, conflicted, and resolved operations?
+- How are attachments and partial acknowledgements synchronized?
+
+**Required evidence:** retry duplicate, interrupted batch, revoked device, stale permission, concurrent topology edit, attachment retry, and conflict approval.
+
+### ADR-011 — Optional modules and edition entitlements
+
+**Status:** Proposed; decision open.  
+**Context:** Work management, OTDR, analytics, raster, mobile, and 3D extend core data but must not compromise core ownership or create product forks.
+
+**Decision drivers**
+- Explicit bounded contexts and dependency contracts.
+- Consistent core semantics across editions.
+- Server-side entitlement enforcement.
+- Optional module absence must not break core workflows.
+- Commercial packaging separated from domain invariants.
+
+**Options to evaluate**
+1. Modular monolith modules with explicit contracts and server-side entitlements.
+2. Edition-specific forks.
+3. One undifferentiated module with feature hiding only in the UI.
+
+**Initial evaluation direction:** Option 1 is the leading candidate.
+
+**Questions to resolve**
+- Which modules are optional versus core for each release?
+- What dependencies can optional modules add?
+- How are entitlements provisioned in air-gapped installations?
+- How are data retained if a module is disabled or unlicensed?
+
+**Required evidence:** optional module disabled, entitlement revoked, module upgrade, and core operation without optional module tables/services.
+
+### ADR-012 — Persistence and implementation technology strategy
+
+**Status:** Proposed; decision deferred until domain ADRs are stable.  
+**Context:** Technology choices must support the approved domain model and deployment profiles, not dictate domain semantics prematurely.
+
+**Decision drivers**
+- Relational integrity and spatial support.
+- Explicit graph traversal and path validation.
+- Pro portability and low operational burden.
+- Enterprise air-gapped packaging.
+- Cloud tenant isolation and operational scale.
+- Migration, backup, restore, and upgrade reliability.
+
+**Options to evaluate**
+- Relational/spatial database with graph traversal implemented in application/domain services.
+- Relational/spatial database plus selected graph extensions.
+- Separate graph store, only if validated requirements justify operational complexity.
+
+**Decision rule:** no graph database, microservice decomposition, Kubernetes dependency, cloud vendor, or database extension is selected by this roadmap. Choose only after representative workload benchmarks, portability tests, and operational evaluation.
+
+**Required evidence:** representative topology query benchmarks, data integrity tests, Pro installation/upgrade/restore, Enterprise disconnected install, Cloud isolation tests, and migration rehearsal.
+
+## 4. Approval workflow
+
+For each ADR:
+1. Review the context and decision drivers.
+2. Add concrete alternatives and consequences.
+3. Run the linked domain validation scenarios.
+4. Record the chosen option and rejected alternatives.
+5. Mark the ADR Accepted only after explicit approval.
+6. Update the canonical domain model and traceability matrix if the decision changes their semantics.
+
+**No implementation begins solely because a candidate direction is described here.**
