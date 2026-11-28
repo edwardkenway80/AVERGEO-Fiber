@@ -241,31 +241,101 @@ References:
 
 ### ADR-003 — Cable construction, fiber endpoints and connectivity
 
-**Status:** Proposed; decision open.  
-**Context:** Cable construction varies. Fiber continuity depends on explicit endpoint and splice/termination relationships, not merely on cable membership or geometric proximity.
+**Status:** Architectural decisions approved by the product owner; ADR remains Open pending detailed domain modelling, scenario refinement, and review of validation evidence. No implementation is implied.
+
+**Context:** Cable construction varies by technology and manufacturer. Optical continuity is established by explicit, compatible physical endpoint relationships and internal passive-component paths—not by cable membership, shared containment, geometric proximity, or a generic undifferentiated connection. The model must support traceable physical connectivity while preserving the distinction between physical infrastructure and logical service relationships.
 
 **Decision drivers**
-- Construction-dependent hierarchy without assuming all cables use tubes.
-- Valid endpoint typing and referential integrity.
-- Explicit splice, termination, and cross-connection semantics.
-- Historical reconstruction of connectivity changes.
-- Compatibility with multiple cable/equipment catalogues.
+- Construction-dependent cable hierarchy without assuming that every cable contains tubes.
+- Stable identity and enforceable referential integrity for fibers and connection endpoints.
+- Explicit, technically meaningful semantics for splicing, termination, patching, and passive optical components.
+- Historical reconstruction of connectivity and changes.
+- Compatibility with multiple cable, connector, equipment, and passive-component catalogues.
+- Separation of physical connectivity from logical circuit assignment and service activation.
 
-**Options to evaluate**
+**Options considered**
 1. Typed endpoint model with explicit connection records and governed compatibility.
 2. Separate connection tables for every endpoint pair/type.
 3. Polymorphic endpoint references without enforceable referential integrity.
 
-**Initial evaluation direction:** compare typed endpoint strategies; reject unconstrained polymorphic references unless integrity is guaranteed by an explicit, testable mechanism.
+**Decision:** Adopt a typed endpoint model with explicit, separately governed physical connection relationships. Unconstrained polymorphic references are not acceptable. The following seven decisions are approved.
 
-**Questions to resolve**
-- What is the canonical endpoint abstraction?
-- Which cable constructions and sub-resource levels are supported in the first release?
-- Can a splice connect more than two endpoints in the domain model?
-- How are splitters, passive components, patch panels, and equipment ports represented?
-- How are re-splices and reversals recorded historically?
+**Approved decision 1 — Construction-dependent cable structure**
+- A **Cable** is an independently identified physical asset.
+- Its internal construction is represented according to the actual cable design/specification and may include construction-dependent elements such as tubes, ribbons, bundles, micro-modules, slotted cores, or directly enumerated fibers.
+- The model must not require a Tube level where the physical cable has no such structure, nor impose one universal vendor-specific hierarchy or terminology.
+- A versioned cable construction specification/catalogue describes the expected construction. The actual instantiated structure of an individual cable must remain representable and traceable against that specification; a catalogue template must not be mistaken for proof of the as-installed structure.
 
-**Required evidence:** continuous fiber path, disconnected splice, incompatible endpoint, multi-fiber closure, termination to equipment port, and historical splice replacement.
+**Approved decision 2 — Fiber identity and ends**
+- Each optical **Fiber** is an independently identifiable transmission resource within its owning cable and applicable construction context.
+- Each fiber has two explicitly identifiable physical ends, conventionally designated A-end and B-end for orientation and traceability. These labels do not imply a universal geographic direction.
+- Fiber number, colour, ribbon membership, sequence, and physical position are identification/classification attributes governed by applicable identification schemes; they are not substitutes for stable fiber identity.
+- A ribbon or bundle is a construction/organization element containing multiple fibers; it is not itself one fiber and does not collapse its constituent fibers into one continuity resource.
+- Additional sub-resources such as cores are introduced only where the relevant cable technology/specification gives them a distinct technical meaning.
+
+**Approved decision 3 — Canonical typed connection point**
+- Adopt a canonical **ConnectionPoint** abstraction for physical connection endpoints, with explicitly typed and referentially enforceable endpoint kinds, including at minimum **FiberEnd**, **EquipmentPort**, and **PassiveComponentPort**; further endpoint kinds may be added through governed domain extensions.
+- A connection must reference real, identifiable endpoint records and satisfy endpoint-type and technical compatibility rules.
+- Do not use unconstrained polymorphic references that can point to unrelated tables without enforceable integrity. If an implementation uses a shared endpoint abstraction, its subtype ownership and referential integrity must be guaranteed by an explicit, testable mechanism.
+- Connector/interface characteristics and compatibility are governed by versioned catalogues or profiles; endpoint identity is distinct from connector type, polish, form factor, or other technical attributes.
+
+**Approved decision 4 — Splicing semantics**
+- A physical **Splice** joins exactly two compatible FiberEnd endpoints. A generic n-ary splice connecting an unlimited number of fiber ends is not part of the canonical model.
+- A separately identified **SpliceOperation** groups one or more individual splice relationships performed as one field operation. This supports multi-fiber and ribbon mass-splicing without representing multiple pairwise optical joins as one ambiguous multi-endpoint splice.
+- Splice records and their associated operation context must be capable of recording splice method/type, location or enclosure context, performer, time, applicable measurements, evidence, and governed state/history. Detailed attributes are deferred to the canonical domain-model stage.
+- Compatibility and acceptance criteria depend on the applicable fiber, splice method, equipment, and technical specification; no universal numeric loss or mechanical threshold is hard-coded by this ADR.
+
+**Approved decision 5 — Splitters and other passive optical components**
+- Splitters, couplers, WDM devices, and other passive optical components are distinct domain components with their own identity, typed ports, and applicable technical specification.
+- They are not modelled as Splice records.
+- Their internal optical transfer/continuity behavior is represented explicitly according to the component's type and versioned specification. This allows supported 1:N, N:1, or N:N optical relationships without inventing a multi-endpoint splice.
+- Equipment ports and passive-component ports remain explicit endpoints. Active equipment behavior is not assumed to be a fixed passive internal optical path; its connectivity and service behavior are governed by the relevant equipment and logical-network models.
+
+**Approved decision 6 — Termination, patching, and cross-connection**
+- **Termination** represents an explicit, compatible physical termination of a fiber end or other supported resource endpoint at a defined equipment/interface port or termination point.
+- A physical connector mating/adapter relationship is distinct from a splice. Connector compatibility is validated against the applicable connector/interface specifications and profiles.
+- A **Patch Connection** is an explicit physical connection established through a patch cord and its connector interfaces. The patch cord remains an identifiable cable/resource with its own ends; the model must not reduce the patch cord to an untraceable label between ports.
+- **Cross-Connection** represents an explicit, compatible physical cross-connect between identified endpoints or interfaces. It is never inferred from co-location, shared rack/panel, or geometric proximity.
+- Physical termination and patching do not by themselves establish a logical circuit assignment, service activation, or operational authorization; those remain separate domain decisions, including ADR-004.
+
+**Approved decision 7 — Connectivity history, tracing, and optical tests**
+- Physical connection relationships have stable identities and governed lifecycle/history. A re-splice, reconnection, reversal, or replacement is recorded as a new or superseding relationship/event with effective-time and transaction-time provenance as required; historical facts are not destructively overwritten.
+- Where an endpoint is physically disconnected or a previous connection is removed, the applicable relationship is closed/superseded with attributable actor, time, reason/source, and evidence where required.
+- Fiber continuity tracing follows explicit fiber identity, fiber ends, splice relationships, terminations, patch connections, and versioned internal paths through passive components. It must not infer continuity from cable membership, geometry, shared ducts, shared network segments, or co-location.
+- Optical inspection and measurement records—including continuity, polarity, insertion-loss/OLTS, OTDR, connector inspection, and other applicable tests—are separate evidence/measurement records associated with the tested resource, path, connection, or representation version. A test result does not create, repair, or imply a physical connection.
+- Test method, instrument identity/calibration where relevant, result, time, scope, and applicable specification/profile version must be traceable. Required tests and acceptance limits are selected by the governing technology, project, and workflow requirements rather than imposed as one universal rule.
+
+**Consequences and constraints**
+- The model can represent different cable constructions without forcing a single internal hierarchy.
+- Physical continuity becomes explicit and traceable, while splices, terminations, connector mating, patching, and passive-component transfer remain semantically distinct.
+- Ribbon mass-splicing is represented as a field operation containing multiple pairwise splice relationships.
+- Referential integrity and compatibility must be enforceable; configuration may specialize technical rules but cannot bypass core identity and relationship integrity.
+- The exact entity attributes, relationship cardinalities beyond the approved semantics, endpoint occupancy constraints, lifecycle transitions, and detailed catalogue/profile structures are intentionally deferred to the canonical domain-model refinement.
+- This ADR does not define logical circuit allocation, service activation, or a physical database schema.
+
+**Standards alignment and scope**
+The following references inform the engineering concepts and interoperability direction. They do not prescribe AVERGEO's internal entity schema, universal endpoint taxonomy, or exact relationship implementation; those remain explicit product architecture decisions:
+- ITU-T L.100 (01/2024), *Optical fibre cables for duct and tunnel application*: cable core make-up and construction forms, including tubes, ribbons, bundles, and other structures: https://www.itu.int/rec/T-REC-L.100
+- IEC 60794-1-1:2023, *Optical fibre cables — Generic specification — General*: general cable elements and performance characteristics: https://webstore.iec.ch/
+- ITU-T L.400 / L.12 (02/2022), *Optical fibre splices*: splice technologies and characteristics, including single-fiber and ribbon splicing: https://www.itu.int/rec/T-REC-L.12
+- ITU-T G.671 (11/2025), *Transmission characteristics of optical components and subsystems*: optical connectors, splices, branching components, and related optical components: https://www.itu.int/rec/T-REC-G.671
+- ITU-T G.657 (08/2024), *Characteristics of a bending-loss insensitive single-mode optical fibre and cable*: fiber-specific bending performance: https://www.itu.int/rec/T-REC-G.657
+- IEC 61280-4-2:2024, *Fibre-optic communication subsystem test procedures — Installed cabling plant — Single-mode attenuation and optical return loss measurement*: installed single-mode cabling measurement: https://webstore.iec.ch/
+- ITU-T L.402 / L.36, *Optical fibre cable connectors*: connector characteristics and applications: https://www.itu.int/rec/T-REC-L.36
+- IEC 61300-1, *Fibre optic interconnecting devices and passive components — Basic test and measurement procedures*: general test and measurement framework: https://webstore.iec.ch/
+
+**Required domain-validation evidence**
+- Cable with tube-based construction and cable with direct fiber enumeration, both represented without forcing the same hierarchy.
+- Valid continuous fiber path across compatible splice relationships.
+- Co-located but unconnected fiber ends correctly produce a discontinuity.
+- Incompatible endpoint/connector/splice combinations are rejected or explicitly quarantined for governed review.
+- Multi-fiber closure and ribbon mass-splicing represented as an operation grouping individual pairwise splices.
+- Fiber termination to equipment/ODF port and patch-cord connection across compatible interfaces.
+- Splitter or other passive component trace follows its specified internal optical paths without inventing splice records.
+- Historical trace before and after splice replacement/reversal returns the correct connectivity for the selected effective time.
+- Optical test records remain separate from connectivity and do not create a connection when no valid physical relationship exists.
+
+**Status note:** The seven architectural decisions above have explicit product-owner approval. ADR-003 remains Open until the canonical domain model is refined, representative scenarios are reviewed, and the required domain-validation evidence is defined and reviewed. No code, database schema, migration, or runtime test is claimed by this decision record.
 
 ### ADR-004 — Logical circuits, resource allocation and capacity
 
