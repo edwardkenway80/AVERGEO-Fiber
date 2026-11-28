@@ -1,7 +1,7 @@
 # AVERGEO Fiber — Canonical Domain Model
 
 **Document status:** Proposed domain baseline (v0.1)  
-**Branch:** `foundation/technical-baseline`  
+**Baseline branch:** `main` (current documentation baseline).  
 **Scope:** Product-wide conceptual domain model; no physical database schema or implementation specification.  
 **Implementation status:** Not implemented or runtime-verified.
 
