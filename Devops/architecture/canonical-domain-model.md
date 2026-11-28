@@ -70,33 +70,33 @@ Optional capabilities remain separately scoped: incidents and work orders; proje
 
 ### 4.2 Asset identity and lifecycle
 
-**Asset** is the stable identity of a managed physical or logical resource. It is an abstract domain concept; specialized asset types add their own semantics.
+**Asset** is the canonical identity of a managed real-world resource within the product domain. The concept may cover physical infrastructure and other explicitly governed asset classes, but it does not absorb logical Circuit or Service identity, which remain distinct under ADR-004.
 
-Candidate asset specializations include sites, facilities, poles, ducts, chambers, handholes, routes, cables, equipment, closures, racks, and other network infrastructure.
+Each managed Asset has one stable product identity, distinct from external identifiers, aliases, source-system record identifiers, classification, geometry and descriptive attributes.
 
-Each managed asset may have:
-- A stable product identifier.
-- A customer-visible identifier or alias, unique only within a declared scope.
-- A type/classification reference from a versioned catalogue.
-- A lifecycle state and permitted transition history.
-- Ownership, operation, maintenance, and organizational responsibility links.
-- Parent/child or containment relationships where physically meaningful.
+Candidate asset specializations include sites, facilities, poles, ducts, chambers, handholes, routes, cables, equipment, closures, racks and other managed infrastructure. The exact catalogue remains governed separately.
+
+Each managed Asset may have:
+- An opaque, immutable product identifier that is never reassigned.
+- External identifiers in explicit namespaces, including owning organization and source system.
+- Customer-visible aliases with declared uniqueness scope.
+- A type/classification reference from a governed catalogue.
+- Separate lifecycle, operational, condition, construction/representation, approval and data-quality states.
+- Explicit ownership, operation, maintenance, custody and organizational responsibility relationships.
+- Parent/child, containment, aggregation, replacement or derivation relationships where physically/domain appropriate.
 - One or more spatial representations, each with an explicit purpose and CRS.
 - Source/provenance and quality metadata.
 - Effective time and recorded time where temporal reconstruction is required.
 
-**Lifecycle model (proposed, configurable where workflow policy varies):**
-- Draft / Proposed
-- Designed
-- Approved
-- Under Construction
-- As-Built / Accepted
-- In Service
-- Suspended / Out of Service
-- Retired
+**Identity resolution:** Matching uses scoped identifiers and governed evidence. Geometry or proximity may support a candidate but never independently proves identity. Ambiguous matches require authorized resolution and must not silently create or merge authoritative assets.
 
-This is a candidate state vocabulary, not a universal mandatory workflow. Legal, engineering, and customer approval rules must be configured through governed workflow definitions. State transitions must be explicit and attributable. Retirement must not erase historical relationships or evidence.
+**Merge and split:** A duplicate merge is permitted only when records are established to represent the same real-world asset; one existing identity survives and predecessor identities remain traceable. Physical aggregation of distinct assets and physical replacement are not duplicate merges: the resulting asset receives a new identity and explicit lineage. A split creates distinct successor identities while preserving the predecessor. Administrative grouping does not merge identities. Cable construction hierarchy is governed by ADR-003, not by Asset identity split semantics.
 
+**Ownership:** Owner, operator, maintainer, custodian and responsible organization are distinct roles. Ownership change does not change product identity, tenant membership, authorization scope, operator or physical connectivity by implication. Access and cross-tenant transfer are governed by ADR-005.
+
+**Lifecycle:** Lifecycle is not one universal status field. It is distinct from operational state, construction/As-Built acceptance, condition, data quality and approval status. Lifecycle vocabularies and transitions are governed/versioned and may vary by asset class and organization. Retirement preserves identity and required history; temporal storage, retention and deletion rules belong to ADR-006.
+
+The detailed decisions and proposed validation requirements are maintained in [ADR-001](decisions/adr-001-asset-identity-ownership-lifecycle.md).
 ### 4.3 Physical network graph
 
 The physical network is represented as an explicit graph, separate from its GIS rendering and from optical fiber continuity.
@@ -340,10 +340,10 @@ The following relationships express the approved conceptual boundaries. Cardinal
 These invariants should become executable acceptance rules only after their detailed semantics are approved.
 
 ### Identity and ownership
-- Product identifiers are stable and never reused for a different real-world entity.
-- Customer-visible identifiers are scoped and may change without changing product identity.
-- Ownership, operation, maintenance, and responsibility are distinct roles.
-- Tenant/organization scope is derived from trusted context and enforced for all applicable access paths.
+- Asset product identifiers are stable, immutable and never reused for another real-world entity.
+- External identifiers are namespace-scoped; customer-visible aliases may change without changing product identity.
+- Ownership, operation, maintenance, custody and responsibility are distinct roles.
+- Ownership changes do not grant access or transfer tenant membership; tenant/organization access is governed by ADR-005.
 
 ### Physical network, cable structure, and connectivity
 - Every traversable Network Segment has exactly two valid explicit Network Node endpoints in its representation/version.
@@ -412,9 +412,9 @@ The model must not embed cloud-provider services, local filesystem paths, a spec
 
 The following are deliberately unresolved:
 
-1. Asset identity, external identifiers, alias scope, and merge/split handling.
+1. Product Owner approval and closure of ADR-001's proposed identity, identifier, merge/split, ownership and lifecycle decisions; implementation validation remains deferred.
 2. Asset type catalogue governance and extensible attributes.
-3. Lifecycle state machine, valid-time semantics, approvals, and retirement policy.
+3. Temporal-history implementation, valid-time semantics, retention, correction and deletion policy under ADR-006.
 4. Physical graph semantics: nodes, segments, route composition, branching, and cable-to-segment cardinality.
 5. Detailed cable construction catalogues and compatibility-profile governance beyond the approved core endpoint/termination/patching invariants.
 6. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
@@ -453,7 +453,7 @@ No source table, function, trigger, view, seed record, local role, local thresho
 | Modular monolith first | Existing architectural direction |
 | Conceptual entities and relationships in this document | Proposed domain model; updated to reflect approved ADR-003 semantics |
 | Domain invariants in this document | Proposed; ADR-003-derived invariants recorded, with acceptance evidence still pending |
-| ADR-001 | Partially approved; remaining merge/split mechanics and lifecycle policy are open |
+| ADR-001 | Two decisions previously approved; complete D1–D12 proposal documented in a standalone ADR; remaining decisions pending explicit Product Owner approval |
 | ADR-002 | Approved design decisions; implementation/domain-validation evidence remains pending |
 | ADR-003 | Design baseline approved; implementation validation deferred |
 | ADR-004 | Twelve architectural decisions accepted; implementation validation deferred |
@@ -465,7 +465,7 @@ No source table, function, trigger, view, seed record, local role, local thresho
 ## 12. Exit criteria for the next design stage
 
 Before producing a logical data model or implementation schema:
-- Resolve all remaining P0 decision gaps: ADR-001 lifecycle/merge-split mechanics and explicit approval of ADR-005.
+- Obtain explicit Product Owner approval for the proposed completion of ADR-001 and the proposed decisions in ADR-005; keep implementation validation as a separate gate.
 - Preserve the design approvals already recorded for ADR-002, ADR-003, and ADR-004; do not confuse deferred implementation validation with an unapproved design decision.
 - Review and approve the core entity boundaries and relationship semantics.
 - Define representative end-to-end domain scenarios and expected outcomes.
