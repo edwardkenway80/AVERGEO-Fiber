@@ -73,8 +73,9 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 **Status:** Partially approved; ADR remains Open pending the remaining graph and route decisions.  
 **Context:** GIS geometry and physical connectivity are different models. A network must support path traversal, branching, route changes, and explicit endpoints.
 
-**Approved decision (explicit user approval)**
+**Approved decisions (explicit user approval)**
 1. **Network Node is an explicit domain entity** with a stable identity, a defined node type, and governed connection rules. It is not merely a coordinate or a temporary/untyped connection reference. Geometry describes its spatial position but does not itself establish connectivity.
+2. **Network Segment–Cable uses an explicit many-to-many installation/traversal association.** One segment may be traversed by multiple cables, and one cable may extend across multiple consecutive segments. This is a domain relationship, not an assertion that all industry standards prescribe one universal cardinality.
 
 **Decision drivers**
 - Explicit graph connectivity independent of geometry.
@@ -90,17 +91,22 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 **Initial evaluation direction:** Option 1 is the leading candidate. Option 3 must not be used as the authority for network connectivity.
 
-****Proposed decision direction — cable/segment cardinality (pending explicit approval)**
+**Approved modelling decision — segment/cable relationship and separation of concerns**
 
-- Model the relationship between a physical network segment and installed cables as an explicit many-to-many association: one segment may be traversed/occupied by multiple cables, and one cable may extend across multiple consecutive network segments.
-- Do not model a segment as the physical container of a cable. A segment is a topological edge between two explicit nodes; a duct, subduct, tray, or other pathway is a physical containment structure. A pathway may contain multiple cables, and nested containment may be supported where the infrastructure requires it.
-- Keep three relationships distinct: (1) graph connectivity between nodes and segments, (2) cable installation/traversal over segments, and (3) physical containment of cables within ducts/pathways. A shared route or segment does not imply that cables are spliced, connected, or logically related.
-- Represent installation associations explicitly so that installation method, sequence/order where relevant, occupancy/status, and effective history can be governed without embedding customer-specific assumptions in the core model.
-- Validate physical compatibility and capacity (for example, duct fill/occupancy) through configurable rules; do not assume that every segment or pathway can accept unlimited cables.
+- Represent cable traversal/installation across network segments through an explicit many-to-many association (for example, a `CableSegmentInstallation` relationship). A segment may carry multiple cables; a cable may traverse multiple consecutive segments. The association must preserve ordering/sequence where needed to reconstruct the cable route, and may carry installation status, method, and effective-time/history attributes as governed by later ADRs.
+- A `Network Segment` remains a topological edge between explicit `Network Node` entities. It is not itself a duct, subduct, tray, or other physical container.
+- Keep these concepts and relationships separate:
+  1. **Topology:** node-to-segment connectivity.
+  2. **Route representation:** the geographic/engineering alignment or alternative path representation associated with network infrastructure; route geometry does not create connectivity by spatial intersection.
+  3. **Cable traversal/installation:** the segments followed by a particular cable, represented explicitly and in sequence where relevant.
+  4. **Physical containment:** a cable's placement inside a duct, microduct, subduct, tray, or other pathway/container. A pathway may contain multiple cables; nested containment may be supported where required.
+- A shared segment, route, or containment pathway does not imply that cables are spliced, electrically/optically connected, or logically related. Such connectivity must be represented by the appropriate explicit connection/splice/termination model under ADR-003.
+- Validate physical compatibility and capacity (for example, duct fill/occupancy, cable dimensions, and installation constraints) through configurable rules and profiles. Many-to-many cardinality does not mean unlimited physical capacity.
+- The exact attributes and cardinality constraints of containment relationships remain subject to the physical infrastructure types and later detailed modelling; do not collapse containment into the cable-to-segment traversal association.
 
-**Rationale / standards input:** ITU-T L.250 (2024) explicitly notes that several optical fibre cables may be installed in one cable duct and distinguishes cables, ducts/microducts, and network components. INSPIRE Utility Networks describes one-to-many Duct-to-Cable containment. Esri Utility Network documents containment patterns including a duct containing multiple cables/fibers and a cable spanning multiple duct banks. These are supporting modelling references, not a claim that AVERGEO must adopt any vendor-specific schema.
+**Standards and interoperability rationale**
 
-
+This decision follows a standards-aware separation of network topology, cable installation, and physical pathway containment. ITU-T L.250 (2024) describes multiple optical fibre cables installed in a cable duct and distinguishes ducts/microducts from cables and other network components. The INSPIRE Utility Networks model provides explicit duct/cable containment relationships, while Esri Utility Network documentation illustrates containment patterns such as ducts containing multiple cables/fibres and cables extending through multiple duct-bank/pathway elements. These references support the modelling concepts and interoperability direction; they do not prescribe one universal many-to-many schema for every deployment. AVERGEO's explicit many-to-many traversal association is the approved product-domain choice.
 **Questions to resolve**
 - Are nodes explicit domain entities or typed connection references?
 - Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
