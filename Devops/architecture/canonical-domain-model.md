@@ -190,10 +190,10 @@ A passive component is not modelled as a Splice. Optical tracing may enter and l
 
 - Every physical connection references existing, explicitly identified endpoint records and passes governed endpoint/technology compatibility checks.
 - A Splice connects exactly two compatible FiberEnds. A SpliceOperation may group multiple Splices but does not change their pairwise semantics.
-- Fiber continuity follows Fiber identity, FiberEnds, explicit Splices, Terminations, MatedConnections/PatchConnections, and valid Internal Optical Paths through passive components.
+- Fiber continuity follows Fiber identity and FiberEnds, explicit Splices, MatedConnections between connectorized interfaces, the Patch Cord's own internal fiber continuity, and valid versioned Internal Optical Paths through passive components. FiberTermination records connectorized preparation only; it is not a continuity edge. PatchConnection and Cross-Connection are grouping/work records and are not traversed as physical edges.
 - Geometry, co-location, cable membership, shared ducts, shared Network Segments, and shared enclosures do not establish optical continuity.
 - Re-splice, reconnection, reversal, and replacement preserve prior connection history; historical traces resolve according to the selected effective time and representation/version.
-- A FiberEnd may have at most one active physical termination state at a time: it cannot simultaneously participate in an active Splice and an active FiberTermination. Re-termination or re-splicing requires the prior relationship to be closed/superseded with history preserved.
+- A FiberEnd may have at most one active physical joining/termination state at a time: it cannot simultaneously participate in an active Splice and an active FiberTermination. FiberTermination records preparation of the end, not a mating edge. Re-termination or re-splicing requires the prior relationship to be closed/superseded with history preserved.
 - Connector mating is represented after/through a connectorized interface; it does not create a second termination on the FiberEnd. A mated interface must satisfy the applicable connector/interface compatibility profile.
 - Occupancy and cardinality rules for EquipmentPort, PassivePanelPort, and PassiveComponentPort are endpoint-type and technology-profile governed; no universal one-connection rule is imposed on every port.
 - Physical continuity is separate from logical circuit assignment, allocation, and service activation, which remain in the Logical Network and Capacity & Allocation capabilities.
@@ -351,6 +351,7 @@ These invariants should become executable acceptance rules only after their deta
 - Each Fiber has exactly two identified FiberEnds; identification attributes do not replace Fiber identity.
 - Every physical connection references valid typed endpoints and satisfies the applicable versioned compatibility rules.
 - Every Splice joins exactly two compatible FiberEnds; multi-fiber operations group individual pairwise Splices.
+- FiberTermination records connectorized endpoint preparation and does not itself create a connection edge; a physical mating requires an explicit MatedConnection.
 - A FiberEnd cannot simultaneously have an active Splice and an active FiberTermination; changes close/supersede prior relationships and preserve history.
 - Active EquipmentPorts, PassivePanelPorts (including ODF/patch-panel ports), and PassiveComponentPorts are distinct typed endpoints with separately governed compatibility and occupancy policies.
 - Connector mating is an explicit MatedConnection between compatible ConnectorInterfaces, optionally through an identified adapter/coupler; it is not a splice or termination.
