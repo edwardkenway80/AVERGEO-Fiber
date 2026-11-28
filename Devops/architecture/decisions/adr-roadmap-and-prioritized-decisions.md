@@ -274,7 +274,7 @@ References:
 - Additional sub-resources such as cores are introduced only where the relevant cable technology/specification gives them a distinct technical meaning.
 
 **Approved decision 3 — Canonical typed connection point**
-- Adopt a canonical **ConnectionPoint** abstraction for physical connection endpoints, with explicitly typed and referentially enforceable endpoint kinds, including at minimum **FiberEnd**, **EquipmentPort**, and **PassiveComponentPort**; further endpoint kinds may be added through governed domain extensions.
+- Adopt a canonical **ConnectionPoint** abstraction for physical connection endpoints, with explicitly typed and referentially enforceable endpoint kinds, including at minimum **FiberEnd**, **EquipmentPort**, **PassivePanelPort**, and **PassiveComponentPort**; further endpoint kinds may be added through governed domain extensions.
 - A connection must reference real, identifiable endpoint records and satisfy endpoint-type and technical compatibility rules.
 - Do not use unconstrained polymorphic references that can point to unrelated tables without enforceable integrity. If an implementation uses a shared endpoint abstraction, its subtype ownership and referential integrity must be guaranteed by an explicit, testable mechanism.
 - Connector/interface characteristics and compatibility are governed by versioned catalogues or profiles; endpoint identity is distinct from connector type, polish, form factor, or other technical attributes.
@@ -292,8 +292,9 @@ References:
 - Equipment ports and passive-component ports remain explicit endpoints. Active equipment behavior is not assumed to be a fixed passive internal optical path; its connectivity and service behavior are governed by the relevant equipment and logical-network models.
 
 **Approved decision 6 — Termination, patching, and cross-connection**
-- **Termination** represents an explicit, compatible physical termination of a fiber end or other supported resource endpoint at a defined equipment/interface port or termination point.
-- A physical connector mating/adapter relationship is distinct from a splice. Connector compatibility is validated against the applicable connector/interface specifications and profiles.
+- **FiberTermination** records the preparation/termination of a FiberEnd with a defined connector or termination interface; it does not by itself assert mating to another interface.
+- **MatedConnection** records the explicit physical mating of two compatible ConnectorInterfaces, directly or through an identified adapter/coupler. It is distinct from both Splice and FiberTermination.
+- Connector compatibility is validated against the applicable connector/interface specifications and profiles.
 - A **Patch Connection** is an explicit physical connection established through a patch cord and its connector interfaces. The patch cord remains an identifiable cable/resource with its own ends; the model must not reduce the patch cord to an untraceable label between ports.
 - **Cross-Connection** represents an explicit, compatible physical cross-connect between identified endpoints or interfaces. It is never inferred from co-location, shared rack/panel, or geometric proximity.
 - Physical termination and patching do not by themselves establish a logical circuit assignment, service activation, or operational authorization; those remain separate domain decisions, including ADR-004.
@@ -332,15 +333,16 @@ The following references inform the engineering concepts and interoperability di
 - Cross-Connection groups/describes its physical realization; the underlying physical relationships remain authoritative and are not duplicated by the grouping record.
 
 **Scenario catalogue approval (product-owner approval)**
-- The product owner has approved the ADR-003 domain-validation scenario coverage, including DM-012–016 and DM-040–047, as the conceptual acceptance basis for the approved domain decisions and refinements.
+- The product owner has approved the ADR-003 domain-validation scenario coverage, including DM-012–016 and DM-040–048, as the conceptual acceptance basis for the approved domain decisions and refinements.
 - This approval confirms the scenario scope and expected domain outcomes only. It does not claim execution, passing results, implementation, or closure of ADR-003.
 
 **Validation execution plan approval (product-owner approval)**
-- The product owner has approved `Devops/architecture/adr-003-validation-execution-plan.md` as the planning basis for later execution of DM-012–016 and DM-040–047.
+- The product owner has approved `Devops/architecture/adr-003-validation-execution-plan.md` as the planning basis for later execution of DM-012–016 and DM-040–048.
 - Approval covers synthetic fixtures, execution sequence, assertions, evidence requirements, outcome criteria, and completion gates. It does not authorize implementation or database work, does not claim test execution, and does not close ADR-003.
 
 **Required domain-validation evidence**
 - Cable with tube-based construction and cable with direct fiber enumeration, both represented without forcing the same hierarchy.
+- A Fiber retains its stable identity and exactly two stable FiberEnd identities when colour, number, ribbon membership/position, sequence, or physical-position identification attributes change under governed history.
 - Valid continuous fiber path across compatible splice relationships.
 - Co-located but unconnected fiber ends correctly produce a discontinuity.
 - Incompatible endpoint/connector/splice combinations are rejected or explicitly quarantined for governed review.
@@ -356,7 +358,7 @@ The following references inform the engineering concepts and interoperability di
 - Patch-cord continuity is traced through its two explicit mated ends and internal fiber resource once; PatchConnection/Cross-Connection grouping records do not create duplicate physical edges.
 - Connector mating through direct connection or adapter is accepted only when the versioned interface compatibility rules permit it.
 
-**Status note:** The seven architectural decisions and five subsequent domain-model refinements have explicit product-owner approval. The canonical domain model and representative P0 scenarios now record these semantics. ADR-003 remains Open until the scenarios and required domain-validation evidence are reviewed and executed; no code, database schema, migration, or runtime test is claimed by this decision record.
+**Status note:** The seven architectural decisions and five subsequent domain-model refinements, together with the approved clarifications to Fiber identity, FiberTermination/MatedConnection semantics, and typed endpoint coverage, have explicit product-owner approval. The canonical domain model and representative P0 scenarios now record these semantics. ADR-003 remains Open until the scenarios and required domain-validation evidence are reviewed and executed; no code, database schema, migration, or runtime test is claimed by this decision record.
 
 ### ADR-004 — Logical circuits, resource allocation and capacity
 
