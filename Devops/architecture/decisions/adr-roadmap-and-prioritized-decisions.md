@@ -90,6 +90,17 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 **Initial evaluation direction:** Option 1 is the leading candidate. Option 3 must not be used as the authority for network connectivity.
 
+**Proposed decision direction — cable/segment cardinality (pending explicit approval)**
+
+- Model the relationship between a physical network segment and installed cables as an explicit many-to-many association: one segment may be traversed/occupied by multiple cables, and one cable may extend across multiple consecutive network segments.
+- Do not model a segment as the physical container of a cable. A segment is a topological edge between two explicit nodes; a duct, subduct, tray, or other pathway is a physical containment structure. A pathway may contain multiple cables, and nested containment may be supported where the infrastructure requires it.
+- Keep three relationships distinct: (1) graph connectivity between nodes and segments, (2) cable installation/traversal over segments, and (3) physical containment of cables within ducts/pathways. A shared route or segment does not imply that cables are spliced, connected, or logically related.
+- Represent installation associations explicitly so that installation method, sequence/order where relevant, occupancy/status, and effective history can be governed without embedding customer-specific assumptions in the core model.
+- Validate physical compatibility and capacity (for example, duct fill/occupancy) through configurable rules; do not assume that every segment or pathway can accept unlimited cables.
+
+**Rationale / standards input:** ITU-T L.250 (2024) explicitly notes that several optical fibre cables may be installed in one cable duct and distinguishes cables, ducts/microducts, and network components. INSPIRE Utility Networks describes one-to-many Duct-to-Cable containment. Esri Utility Network documents containment patterns including a duct containing multiple cables/fibers and a cable spanning multiple duct banks. These are supporting modelling references, not a claim that AVERGEO must adopt any vendor-specific schema.
+
+
 **Questions to resolve**
 - Are nodes explicit domain entities or typed connection references?
 - Can one segment carry multiple cables, and can one cable span multiple segments?
