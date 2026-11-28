@@ -70,7 +70,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 ### ADR-002 — Physical graph, routes and network segments
 
-**Status:** Partially approved; ADR remains Open pending the remaining graph and route decisions.  
+**Status:** Decisions recorded with explicit user approval; ADR remains Open pending execution and review of the required domain-validation evidence.  
 **Context:** GIS geometry and physical connectivity are different models. A network must support path traversal, branching, route changes, and explicit endpoints.
 
 **Approved decisions (explicit user approval)**
