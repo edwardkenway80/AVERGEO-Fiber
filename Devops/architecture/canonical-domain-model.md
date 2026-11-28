@@ -453,7 +453,11 @@ No source table, function, trigger, view, seed record, local role, local thresho
 | Modular monolith first | Existing architectural direction |
 | Conceptual entities and relationships in this document | Proposed domain model; updated to reflect approved ADR-003 semantics |
 | Domain invariants in this document | Proposed; ADR-003-derived invariants recorded, with acceptance evidence still pending |
-| ADRs listed above | Open; ADR-003 architectural decisions approved, detailed validation pending |
+| ADR-001 | Partially approved; remaining merge/split mechanics and lifecycle policy are open |
+| ADR-002 | Approved design decisions; implementation/domain-validation evidence remains pending |
+| ADR-003 | Design baseline approved; implementation validation deferred |
+| ADR-004 | Twelve architectural decisions accepted; implementation validation deferred |
+| ADR-005 | Proposed; fourteen decisions pending explicit product-owner approval |
 | Physical database schema / migrations | Not specified |
 | Application code implementing this model | Not established |
 | Runtime, security, performance, and synchronization verification | Not performed |
@@ -461,8 +465,9 @@ No source table, function, trigger, view, seed record, local role, local thresho
 ## 12. Exit criteria for the next design stage
 
 Before producing a logical data model or implementation schema:
+- Resolve all remaining P0 decision gaps: ADR-001 lifecycle/merge-split mechanics and explicit approval of ADR-005.
+- Preserve the design approvals already recorded for ADR-002, ADR-003, and ADR-004; do not confuse deferred implementation validation with an unapproved design decision.
 - Review and approve the core entity boundaries and relationship semantics.
-- Resolve the highest-risk ADRs for physical topology, connectivity, allocation, tenancy, and audit.
 - Define representative end-to-end domain scenarios and expected outcomes.
 - Define validation fixtures for no-path, disconnected splice, conflicting allocation, invalid containment, cross-tenant access, and CRS transformation.
 - Trace each accepted domain capability to its source/requirement and identify whether it is core, optional, platform, deployment-specific, or customer-configurable.
