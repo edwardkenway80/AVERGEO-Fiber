@@ -39,8 +39,12 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 ### ADR-001 — Asset identity, external identifiers and lifecycle
 
-**Status:** Proposed; decision open.  
+**Status:** Partially approved; ADR remains Open pending the remaining lifecycle decisions.  
 **Context:** Assets need stable identity across imports, edits, organizational changes, and deployment profiles. Customer identifiers and source-system identifiers may be duplicated, changed, or reused.
+
+**Approved decisions (explicit user approval)**
+1. External identifier uniqueness is scoped to the owning organization plus the source system. The same external identifier may therefore exist under a different owning organization or a different source system.
+2. Asset merge and split operations are permitted. They must preserve the identity and historical traceability of the predecessor asset(s), retain reference lineage, and avoid rewriting historical facts. The detailed merge/split mechanics remain subject to domain validation.
 
 **Decision drivers**
 - Stable product identity independent of customer naming.
@@ -54,12 +58,11 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 2. Composite identity based on organization/customer codes.
 3. Source-system identity as the primary product identity.
 
-**Initial evaluation direction:** Option 1 is the leading candidate; do not approve until merge/split, import matching, and identifier scope rules are specified.
+**Decision direction:** Adopt Option 1: one immutable internal identifier plus scoped external identifiers. The external identifier scope and permission for merge/split are approved as stated above. The remaining mechanics and lifecycle policy are still open.
 
 **Questions to resolve**
-- Are identifiers globally unique within an installation, tenant, or product namespace?
-- Can an asset be merged into another identity? How are references preserved?
-- How are split assets represented without rewriting historical facts?
+- How is the owning organization determined when an asset is imported or transferred?
+- How are merge and split lineage, surviving identity, and reference migration represented without rewriting historical facts?
 - Which lifecycle transitions require approval or evidence?
 - Are lifecycle vocabularies fixed technical states or versioned workflow policy?
 
