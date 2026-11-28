@@ -57,10 +57,10 @@ The following ID scenarios are proposed design-validation requirements reference
 **Evidence:** Merge record, relationship migration report, before/after history.
 
 ### DM-004 — Invalid lifecycle transition
-**Setup:** An asset is In Service.  
-**Action:** Attempt a transition directly to Draft where policy disallows it.  
-**Expected:** Transition is rejected with a policy-specific reason; current state and history remain unchanged.  
-**Evidence:** Rejection result and audit event.
+**Setup:** An asset is in the Proposed lifecycle phase under a versioned lifecycle policy that requires one or more intermediate phases before End of Life.  
+**Action:** Attempt to transition the lifecycle phase directly from Proposed to End of Life.  
+**Expected:** The transition is rejected with a policy-specific reason; the lifecycle phase and its history remain unchanged. Operational state, construction maturity, condition, data quality and approval status remain separate and unchanged.  
+**Evidence:** Rejection result, applicable lifecycle-policy version, unchanged lifecycle history, and audit event.
 
 ### DM-005 — Retirement preserves history
 **Setup:** A retired asset has historical cable, circuit, work, and evidence relationships.  
