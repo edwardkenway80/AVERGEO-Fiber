@@ -521,6 +521,8 @@ Relevant control families include:
 
 Reference: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
 
+**Currency note:** NIST published Release 5.2.0 in August 2025, including selected control and discussion updates to the Rev. 5 catalog. The reference is to the Rev. 5 control family baseline; implementation mapping should consult the current 5.2.0 materials rather than treating the 2020 text as the latest unchanged release.
+
 ### 7.5 Identity provisioning and interoperability
 
 **IETF RFC 7643 — System for Cross-domain Identity Management: Core Schema**
@@ -533,9 +535,12 @@ Reference: https://www.rfc-editor.org/rfc/rfc7643
 
 Defines the SCIM protocol for identity provisioning and management across administrative domains.
 
-Important limitation: SCIM does not define a universal multi-tenancy scheme or prescribe how tenants must be identified and isolated.
+Important limitation: SCIM does not define a universal multi-tenancy scheme or prescribe how tenants must be identified and isolated. RFC 7643 and RFC 7644 have subsequent updates, including RFC 9865 and RFC 9967; any SCIM implementation must consult the current updated specifications applicable to the features it adopts.
 
-Reference: https://www.rfc-editor.org/rfc/rfc7644
+References:
+- https://www.rfc-editor.org/rfc/rfc7644
+- https://www.rfc-editor.org/rfc/rfc9865
+- https://www.rfc-editor.org/rfc/rfc9967
 
 ### 7.6 Modern OAuth security
 
