@@ -90,7 +90,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 **Initial evaluation direction:** Option 1 is the leading candidate. Option 3 must not be used as the authority for network connectivity.
 
-**Proposed decision direction — cable/segment cardinality (pending explicit approval)**
+****Proposed decision direction — cable/segment cardinality (pending explicit approval)**
 
 - Model the relationship between a physical network segment and installed cables as an explicit many-to-many association: one segment may be traversed/occupied by multiple cables, and one cable may extend across multiple consecutive network segments.
 - Do not model a segment as the physical container of a cable. A segment is a topological edge between two explicit nodes; a duct, subduct, tray, or other pathway is a physical containment structure. A pathway may contain multiple cables, and nested containment may be supported where the infrastructure requires it.
@@ -103,7 +103,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 **Questions to resolve**
 - Are nodes explicit domain entities or typed connection references?
-- Can one segment carry multiple cables, and can one cable span multiple segments?
+- Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
 - How are branches, slack loops, shared ducts, and route alternatives represented?
 - How are design, construction, and accepted as-built graph versions related?
 - What topology rules are universal versus configurable?
