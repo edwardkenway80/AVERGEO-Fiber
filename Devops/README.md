@@ -14,6 +14,7 @@ The architecture is intended to support a modular product core, configurable net
 |---|---|
 | Product capabilities and architecture foundation | [Architecture Foundation & Product Capability Map](architecture/architecture-foundation-product-capability-map.md) |
 | Canonical domain model | [Canonical Domain Model](architecture/canonical-domain-model.md) |
+| ADR-001 — asset identity, ownership and lifecycle | [ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle](architecture/decisions/adr-001-asset-identity-ownership-lifecycle.md) |
 | Architecture decision register and roadmap | [ADR Roadmap & Prioritized Decisions](architecture/decisions/adr-roadmap-and-prioritized-decisions.md) |
 | Domain validation scenarios | [Domain Validation Scenarios](architecture/domain-validation-scenarios.md) |
 | ADR-003 validation planning | [ADR-003 Validation & Execution Plan](architecture/adr-003-validation-execution-plan.md) |
@@ -29,7 +30,7 @@ The following status reflects the decisions recorded in the architecture documen
 
 | ADR | Subject | Current status |
 |---|---|---|
-| ADR-001 | Identity, ownership, merge/split, and lifecycle foundations | **Partially approved; open.** The approved identity and merge/split principles are recorded. Internal identifier immutability, detailed merge/split mechanisms, ownership transfer, and lifecycle policy remain open. |
+| ADR-001 | Identity, ownership, merge/split, and lifecycle foundations | **Two decisions previously approved; complete D1–D12 proposal documented.** External identifier namespace and permission for history-preserving merge/split remain approved. The additional identity, detailed merge/split, ownership and lifecycle decisions await explicit Product Owner approval; implementation validation remains deferred. |
 | ADR-002 | Network topology, routes, segments, and physical installation | **Approved at architectural design level.** Implementation and domain validation remain pending. |
 | ADR-003 | Fiber construction, connection points, splicing, passive components, and tracing | **Approved design baseline.** Validation planning is documented; implementation validation is deferred. The approved validation-scenario scope is limited to the scenarios explicitly recorded in the ADR and its validation plan. |
 | ADR-004 | Logical circuits, resource allocation, capacity, protection, and lifecycle | **12 architectural decisions approved.** Implementation and domain validation remain pending. |
@@ -75,7 +76,7 @@ See the [Architecture Foundation & Product Capability Map](architecture/architec
 
 ## Next architecture work
 
-1. Resolve the remaining open decisions in ADR-001.
+1. Review and explicitly approve, revise or reject the complete ADR-001 proposal; then close its decision-status gap while keeping implementation validation separate.
 2. Review and explicitly approve, revise, or reject the proposed decisions in ADR-005.
 3. Define the product-edition and deployment-model compatibility matrix and its commercial boundaries.
 4. Continue the prioritized architecture decision roadmap, keeping implementation authorization separate from design approval.
