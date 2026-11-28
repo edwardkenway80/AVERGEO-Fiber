@@ -21,4 +21,4 @@ This directory contains the project's technical foundation and execution-plannin
 
 ## Status
 
-Planning workspace initialized. Detailed documents will be added incrementally after the technical baseline is established.
+The initial architecture and product-planning baseline is documented on `foundation/technical-baseline` and proposed for review through PR #1. ADR-001 is partially approved; ADR-002, ADR-003, and ADR-004 are accepted at design level with implementation validation deferred; ADR-005 remains proposed pending explicit product-owner approval. This baseline contains documentation only: no product code, database schema, migrations, or runtime tests are claimed.
