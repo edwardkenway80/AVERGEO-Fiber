@@ -13,9 +13,32 @@
 - Use synthetic identifiers and data. Do not use customer or jurisdiction-specific source records as global fixtures.
 - Every accepted ADR must link to the scenarios that prove its decision.
 
-## 2. Core identity and lifecycle
+## 2. Asset identity and lifecycle — ADR-001 decision coverage
 
-### DM-001 — Stable identity despite external identifier change
+The following ID scenarios are proposed design-validation requirements referenced by ADR-001. They are not executed tests and are not an approved acceptance catalogue until explicitly accepted.
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| ID-001 | Change an external identifier | Internal Asset identity is unchanged. |
+| ID-002 | Same value under different source systems | Both valid namespaces are supported. |
+| ID-003 | Same value under different owning organizations | No false duplicate solely from the value. |
+| ID-004 | Ambiguous import match | Review required; no automatic merge. |
+| ID-005 | Confirmed duplicate merge | One survivor; predecessor identity/history preserved. |
+| ID-006 | Physical aggregation of distinct assets | New identity and explicit predecessor lineage. |
+| ID-007 | Split an incorrectly aggregated identity | Successor identities and predecessor lineage preserved. |
+| ID-008 | Physical replacement | New identity; predecessor remains historically resolvable. |
+| ID-009 | Ownership transfer | Identity unchanged; ownership history preserved. |
+| ID-010 | Ownership change without operator change | Operator relationship remains unchanged. |
+| ID-011 | Cross-tenant ownership transfer | No implicit access or tenant transfer. |
+| ID-012 | Invalid lifecycle transition | Rejected without partial authoritative change. |
+| ID-013 | Retire an asset with historical relationships | History remains queryable subject to policy. |
+| ID-014 | Re-import the same source record | No silent duplicate creation. |
+| ID-015 | Reused external identifier over time | Temporal ambiguity is explicitly resolved. |
+| ID-016 | Geometry changes | Identity does not change solely due to geometry. |
+| ID-017 | Cable construction hierarchy | Tubes/ribbons/fibers do not cause accidental Asset merge/split. |
+| ID-018 | Reference to a superseded identity | Original reference remains resolvable and traceable. |
+
+### Existing DM-001 — Stable identity despite external identifier change
 **Setup:** One asset has a stable product identity and a customer-visible alias.  
 **Action:** Change the alias and import a record referencing the former alias.  
 **Expected:** The asset identity remains unchanged; alias history and matching provenance are retained; no duplicate asset is created silently.  
@@ -321,7 +344,8 @@
 
 | Scenario range | Domain area | ADRs primarily validated | Priority |
 |---|---|---|---|
-| DM-001–005 | Identity and lifecycle | ADR-001, ADR-006 | P0 |
+| ID-001–018 | Proposed identity, identifier namespace, merge/split, ownership and lifecycle coverage | ADR-001, ADR-005, ADR-006, ADR-008 | P0 — proposed, approval pending |
+| DM-001–005 | Existing core identity and lifecycle smoke scenarios | ADR-001, ADR-006 | P0 — proposed, approval pending |
 | DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 |
 | DM-012–016, DM-040–047 | Cable structure, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 — conceptually approved |
 | DM-048 | Fiber identity and identification-attribute stability | ADR-003 | P0 — proposed; approval pending |
@@ -343,4 +367,4 @@ The core domain design is ready to move toward logical data modelling only when:
 - P1 import and spatial governance decisions have owners and a delivery sequence.
 - Any scenario not included in the first release is explicitly deferred with a reason.
 
-**Current status:** The product owner has conceptually approved only the ADR-003 scenario coverage and acceptance intent for DM-012–016 and DM-040–047. DM-048 is a proposed extension pending separate approval. The remaining DM catalogue is a proposed validation baseline, not a fully approved acceptance catalogue. DM-024–029 provide broad tenant/security smoke scenarios; SEC-001–SEC-022 in ADR-005 remain proposed detailed security-validation scenarios. No scenarios have been executed. P0 readiness remains blocked by the unresolved ADR-001 items and pending approval of ADR-005. No database schema, migrations, or application code are specified by this document.
+**Current status:** The product owner has conceptually approved only the ADR-003 scenario coverage and acceptance intent for DM-012–016 and DM-040–047. DM-048 is a proposed extension pending separate approval. The remaining DM catalogue is a proposed validation baseline, not a fully approved acceptance catalogue. DM-024–029 provide broad tenant/security smoke scenarios; SEC-001–SEC-022 in ADR-005 remain proposed detailed security-validation scenarios. No scenarios have been executed. P0 readiness remains blocked pending explicit approval of the proposed ADR-001 completion and ADR-005 decisions. ID-001–ID-018 are proposed requirements only; no scenarios have been executed. No database schema, migrations, or application code are specified by this document.
