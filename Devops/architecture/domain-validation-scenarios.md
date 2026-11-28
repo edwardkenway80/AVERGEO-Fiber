@@ -323,7 +323,8 @@
 | DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 |
 | DM-012–016, DM-040–048 | Cable structure, fiber identity, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 |
 | DM-017–023 | Logical mapping and capacity | ADR-004 | P0 |
-| DM-024–029 | Tenant, authorization and audit | ADR-005, ADR-011 | P0 |
+| DM-024–029 | Cross-domain tenant, organization, audit, and entitlement smoke scenarios | ADR-005, ADR-011 | P0 |
+| SEC-001–022 | Detailed tenant membership, scope, protected actions, delegation, machine identity, context propagation, privileged access, and security audit scenarios | ADR-005 | P0 |
 | DM-030–034 | Spatial data and imports | ADR-007, ADR-008 | P1 |
 | DM-035–036 | History and evidence | ADR-006, ADR-009 | P1 |
 | DM-037–039 | Offline synchronization | ADR-010 | P2 |
@@ -331,7 +332,7 @@
 ## 10. Exit criteria before implementation
 
 The core domain design is ready to move toward logical data modelling only when:
-- P0 ADRs have explicit decisions and recorded consequences.
+- Every P0 ADR has an explicit decision status and recorded consequences; unresolved P0 decisions are approved or explicitly deferred with scope and rationale. In the current baseline, ADR-001 remains partial and ADR-005 remains proposed, so this gate is not yet satisfied.
 - All P0 scenarios have testable acceptance criteria and synthetic fixtures.
 - No-path, broken continuity, conflicting allocation, and cross-tenant access fail safely.
 - The authoritative source of allocation and connectivity is unambiguous.
@@ -339,4 +340,4 @@ The core domain design is ready to move toward logical data modelling only when:
 - P1 import and spatial governance decisions have owners and a delivery sequence.
 - Any scenario not included in the first release is explicitly deferred with a reason.
 
-**Current status:** Product owner has approved the ADR-003 scenario coverage and acceptance intent (DM-012–016, DM-040–048). Catalogue approval is conceptual only; no scenarios have been executed. No database schema, migrations, or application code are specified by this document.
+**Current status:** Product owner has approved the ADR-003 scenario coverage and acceptance intent (DM-012–016, DM-040–048). DM-024–029 provide broad tenant/security smoke scenarios; SEC-001–SEC-022 in ADR-005 provide the detailed proposed security-validation baseline. Catalogue approval is conceptual only; no scenarios have been executed. P0 readiness remains blocked by the unresolved ADR-001 items and pending approval of ADR-005. No database schema, migrations, or application code are specified by this document.
