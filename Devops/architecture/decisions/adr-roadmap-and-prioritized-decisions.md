@@ -108,14 +108,33 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 This decision follows a standards-aware separation of network topology, cable installation, and physical pathway containment. ITU-T L.250 (2024) describes multiple optical fibre cables installed in a cable duct and distinguishes ducts/microducts from cables and other network components. The INSPIRE Utility Networks model provides explicit duct/cable containment relationships, while Esri Utility Network documentation illustrates containment patterns such as ducts containing multiple cables/fibres and cables extending through multiple duct-bank/pathway elements. These references support the modelling concepts and interoperability direction; they do not prescribe one universal many-to-many schema for every deployment. AVERGEO's explicit many-to-many traversal association is the approved product-domain choice.
 
-**Questions to resolve**
+**Approved decision — branching, paths, route groups, and alternatives (explicit user approval)**
+
+- A branch is represented topologically through an explicit `Network Node` connected to multiple `Network Segment` edges. A geometric crossing alone never creates a branch or connection.
+- A `Network Path` is an ordered traversal of connected network segments between defined endpoint nodes. It represents one continuous path and must not contain an implicit internal branch.
+- A `Route Group` groups related paths and/or route alternatives, including parallel paths and loop/ring arrangements where applicable. It does not itself assert physical connectivity, cable installation, or service activation.
+- An alternative path is explicitly identified by its purpose and state (for example, candidate, planned, available, selected, rejected, or retired as governed by workflow policy). Its existence does not make it active, installed, or part of the operational network.
+- Keep the terminology distinct: **Topology** defines node/segment connectivity; **Network Path** defines an ordered graph traversal; **Route representation** describes geographic/engineering alignment; **Route Group** organizes related paths or alternatives. None of these concepts substitutes for cable traversal/installation or physical containment.
+
+**Approved decision — Design, Construction, and accepted As-Built representations (explicit user approval)**
+
+- Model Design, Construction, and accepted As-Built as distinct, versioned representations/states of network information, with explicit lineage and transition references; they are not competing copies and must not be conflated.
+- **Design** records the proposed/planned network and its approved design baseline.
+- **Construction** records work in progress and observed installation, including deviations from the design. A deviation must be recorded explicitly and must not silently overwrite the design baseline.
+- **As-Built** records the physically installed state only after the required verification and acceptance process. Acceptance must be supported by evidence appropriate to the governed workflow; merely completing a design or construction task does not create an accepted As-Built.
+- Preserve the relationship between versions and the history of changes. A later accepted As-Built may supersede an earlier accepted representation for current operational use, but must not erase it.
+- Operational inventory, tracing, and maintenance must use the latest applicable accepted As-Built representation as their physical baseline, while retaining access to design and construction history. Where no accepted As-Built exists, the system must not present a design or construction representation as verified operational reality.
+
+**Separation rule:** The two approved decisions describe independent dimensions. Path/branch/route-group semantics describe *how the network is connected and traversed*; Design/Construction/As-Built describe *which version or maturity state of that network representation is being described*. Each representation may contain paths, branches, loops, and alternatives. An alternative in Design does not imply installation; an As-Built path does not become active merely because it is recorded as physically installed. Service activation and logical connectivity remain governed by their appropriate domain models, including ADR-003 and ADR-004.
+
+**Questions still to resolve**
 - Which node types and connection rules belong in the canonical core, and which should be configurable?
 - Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
-- How are branches, slack loops, shared ducts, and route alternatives represented?
-- How are design, construction, and accepted as-built graph versions related?
 - What topology rules are universal versus configurable?
+- What verification evidence and acceptance authority are required for each As-Built workflow/profile?
+- How are slack loops and shared ducts represented without conflating route geometry, cable traversal, and containment?
 
-**Required evidence:** branching route, shared pathway, geometry crossing without connection, disconnected endpoint, and as-built reroute scenarios.
+**Required evidence:** branching route, parallel and loop paths, shared pathway, geometry crossing without connection, disconnected endpoint, construction deviation, rejected As-Built evidence, and accepted As-Built reroute scenarios.
 
 ### ADR-003 — Cable construction, fiber endpoints and connectivity
 
