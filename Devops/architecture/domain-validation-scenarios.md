@@ -115,6 +115,36 @@
 **Expected:** Current trace follows the new connection; historical trace before the effective time follows the previous connection.  
 **Evidence:** Two time-scoped traces and change provenance.
 
+### DM-040 — FiberEnd cannot be spliced and terminated simultaneously
+**Setup:** One FiberEnd has an active Splice; an operator attempts to create an active FiberTermination on the same end without closing the splice.  
+**Action:** Submit the termination change, then repeat after explicitly closing/superseding the splice with provenance.  
+**Expected:** The first change is rejected; the second is accepted only when the prior relationship is no longer active. Historical state remains reconstructable.  
+**Evidence:** Occupancy validation, relationship lifecycle, and time-scoped trace.
+
+### DM-041 — ODF passive port is not an active equipment port
+**Setup:** A fiber is terminated at an ODF port; a separate scenario references an active OLT port and a splitter port.  
+**Action:** Validate endpoint ownership, type, and compatibility for each connection.  
+**Expected:** ODF/patch-panel ports resolve as PassivePanelPort, active device interfaces as EquipmentPort, and splitter interfaces as PassiveComponentPort. Invalid cross-type combinations are rejected.  
+**Evidence:** Typed endpoint references and compatibility findings.
+
+### DM-042 — Patch Connection does not duplicate continuity
+**Setup:** A Patch Cord with identified ends is mated between two compatible panel/equipment interfaces; the two MatedConnections and the cord's internal fiber continuity are recorded.  
+**Action:** Create the PatchConnection grouping record and trace end-to-end continuity.  
+**Expected:** The trace traverses the two MatedConnections and the Patch Cord's internal fiber resource exactly once; PatchConnection adds no duplicate graph edge.  
+**Evidence:** Trace path, relationship identities, and duplicate-edge check.
+
+### DM-043 — Connector mating requires compatible interfaces
+**Setup:** Two connector interfaces have compatible specifications in one case and incompatible connector families/polish or optical characteristics in another.  
+**Action:** Attempt direct mating and mating through an identified adapter/coupler.  
+**Expected:** Only combinations allowed by the applicable versioned compatibility profile are accepted; adapter use is explicit and does not bypass compatibility.  
+**Evidence:** Compatibility evaluation and persisted MatedConnection/adapter references.
+
+### DM-044 — Cross-connection is a grouping, not a second physical edge
+**Setup:** A cross-connect is realized by explicit terminations, connector interfaces, mated connections, and an identified patch cord.  
+**Action:** Record the Cross-Connection and compare the continuity graph before and after adding the grouping record.  
+**Expected:** The grouping adds traceability/context but does not add a duplicate physical connection or alter the physical path.  
+**Evidence:** Stable continuity result and distinct grouping/physical relationship identities.
+
 ## 5. Logical circuits, allocation and capacity
 
 ### DM-017 — Logical circuit requires explicit endpoints
@@ -267,7 +297,7 @@
 |---|---|---|---|
 | DM-001–005 | Identity and lifecycle | ADR-001, ADR-006 | P0 |
 | DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 |
-| DM-012–016 | Cable structure and continuity | ADR-003 | P0 |
+| DM-012–016, DM-040–044 | Cable structure, endpoint typing, termination, patching and continuity | ADR-003 | P0 |
 | DM-017–023 | Logical mapping and capacity | ADR-004 | P0 |
 | DM-024–029 | Tenant, authorization and audit | ADR-005, ADR-011 | P0 |
 | DM-030–034 | Spatial data and imports | ADR-007, ADR-008 | P1 |
