@@ -1,6 +1,6 @@
 # AVERGEO Fiber — Architecture Foundation & Product Capability Map
 
-**Document status:** Proposed architectural baseline (v0.1)  
+**Document status:** Product architectural constitution and proposed baseline (v0.2)  
 **Branch:** `foundation/technical-baseline`  
 **Decision scope:** Product architecture and deployment model; not an implementation claim.  
 **Reference:** Original DAT in `docs/markdown/ANNEXE A – SCHÉMA DES RELATIONS ENTRE ENTITÉS MCD Simplifié.md` (preserved unchanged).  
@@ -12,17 +12,66 @@ AVERGEO Fiber is one configurable geospatial network-management product built on
 
 The same domain model, business rules, APIs, authorization concepts, user experience foundations, and release line must support three deployment editions:
 
-1. **Pro — Local / customer-managed:** a compact, single-organization installation operated on the customer's own workstation/server or local infrastructure. Designed for straightforward installation, operation, backup, and upgrades.
-2. **Enterprise — On-Premise:** deployment inside the enterprise's own data centre or controlled infrastructure. Supports enterprise identity, network segmentation, high availability options, integration, audit, governance, and disconnected/Air-Gapped operation where required.
-3. **Cloud — Hosted service:** centrally operated service with tenant-aware provisioning, isolation, metering/quotas where commercially needed, automated operations, and elastic scaling.
+1. **On-Premise:** customer-hosted deployment inside the customer's infrastructure, with an independently managed PostGIS database, customer control over data and permissions, enterprise integrations (including ERP, SCADA, and GIS), and support for disconnected/Air-Gapped operation where required.
+2. **Cloud:** centrally hosted SaaS with multiple companies/tenants, enforced data isolation, centralized backup and updates, tenant-aware operations, and monthly or annual subscription packaging.
+3. **Pro:** a professional-team edition for contractors, engineering/design offices, and smaller companies, providing network and asset management, interactive maps, route analysis, Fiber Tracing, topology, reports, and operational indicators. Its local deployment profile is streamlined for a small operational footprint.
 
-These are deployment and packaging profiles over the same product core, not feature forks. A capability may be edition-gated for commercial or operational reasons, but must not be reimplemented as a separate domain system.
+These are product levels and deployment/packaging profiles over the same product core, not feature forks. A capability may be edition-gated for commercial or operational reasons, but must not be reimplemented as a separate domain system.
+
+## 1.1 Product constitution — binding principles
+
+This section is the governing product-level reference for subsequent architecture decisions, domain modelling, implementation planning, and edition packaging. More detailed ADRs may refine these principles but must not silently contradict them. Any proposed exception must be explicit, justified, and approved.
+
+### One product, three levels
+
+AVERGEO Fiber is one product with one shared domain model, one core engine, and one coherent release line, offered through three levels: **On-Premise, Cloud, and Pro**. These are not three separate applications or divergent codebases. Commercial entitlements may differ, but core domain semantics and authoritative network data rules remain consistent.
+
+### Shared core engine
+
+The shared engine is designed around these capabilities:
+
+| Core engine | Responsibility |
+|---|---|
+| Fiber Inventory | Management of network assets and components |
+| Network Topology | Explicit network relationships and connectivity |
+| Fiber Tracing | End-to-end path and fiber tracing |
+| Data Quality | Validation of data integrity and quality |
+| Capacity Management | Capacity, reservation, utilization, and availability |
+| Incident Management | Faults, incidents, and interventions |
+| GIS Engine | Maps, spatial operations, and geospatial analysis |
+| API & Integration | Integration with external systems and services |
+
+The capabilities above define the shared product architecture, not a claim that every capability is already implemented. Their availability, depth, and commercial entitlement may vary by edition and release, without creating separate domain implementations.
+
+### Unified, configurable network data model
+
+The product must use one extensible canonical data model capable of representing, at minimum:
+
+- FTTH, FTTB, and FTTO access/network architectures.
+- Public and private telecommunications networks.
+- Industrial and energy-sector fiber networks.
+- Outside Plant (OSP) and Inside Plant (ISP).
+- Ducts, cables, fibers, splices, closures, cabinets, ODF, OLT, and related infrastructure/equipment.
+
+The model must not be derived exclusively from one operator, customer, country, sector, or network architecture. It must distinguish universal domain concepts from configurable catalogues, local reference data, and customer-specific extensions.
+
+### Configuration Profiles
+
+Introduce versioned **Configuration Profiles** to let each organization select and govern its network patterns, supported component catalogues, naming conventions, validation rules, and operational settings. Profiles configure the shared model; they must not fork it or redefine core identity and connectivity semantics in incompatible ways. Profile changes must be traceable and must not retroactively rewrite historical network facts.
+
+### Edition and commercial boundary
+
+- **On-Premise:** customer-hosted enterprise deployment, independent PostGIS database, customer control over data and permissions, and integrations such as ERP, SCADA, and GIS.
+- **Cloud:** hosted SaaS, multi-company/tenant operation with enforced isolation, centralized backup and updates, and subscription packaging.
+- **Pro:** professional-team edition focused on inventory, interactive mapping, route analysis, topology, Fiber Tracing, reports, and operational indicators.
+
+Edition entitlements govern packaging and access to capabilities; they do not create separate business rules or incompatible data models.
 
 ## 2. Architecture invariants
 
 The following principles are proposed as product-level constraints:
 
-- **One core, multiple deployment profiles.** Business logic and domain semantics remain consistent across Pro, Enterprise, and Cloud.
+- **One core, multiple deployment profiles.** Business logic and domain semantics remain consistent across On-Premise, Cloud, and Pro.
 - **Deployment-neutral application.** Core modules must not depend directly on a specific cloud provider, hypervisor, container orchestrator, or managed database service.
 - **Modular monolith first.** Start with clear domain modules and explicit internal contracts. Extract independently deployable services only when measured scaling, isolation, ownership, or reliability needs justify the operational cost. Do not describe one deployable monolith as microservices.
 - **API-first integration.** Expose versioned, documented interfaces; keep external-system connectors behind adapters.
@@ -34,7 +83,7 @@ The following principles are proposed as product-level constraints:
 
 ## 3. Logical platform architecture
 
-The product is organized into the following logical layers. These are domain and responsibility boundaries, not a mandate to deploy each box as a separate service.
+The product is organized into the following logical layers. All three editions use this same architecture and shared core, with deployment-specific platform services and edition entitlements. These are domain and responsibility boundaries, not a mandate to deploy each box as a separate service.
 
 ### 3.1 Experience layer
 
@@ -82,7 +131,7 @@ A module becomes part of the committed release scope only after its use cases, d
 
 ## 4. Deployment architecture: same core, different profiles
 
-| Concern | Pro — Local | Enterprise — On-Premise | Cloud |
+| Concern | Pro | On-Premise | Cloud |
 |---|---|---|---|
 | Operating model | Customer-operated local installation | Customer IT-operated enterprise environment | AVERGEO or contracted cloud operator |
 | Organization model | Normally one organization | One or more organizational units; customer-defined boundaries | Multiple isolated tenants |
@@ -106,9 +155,9 @@ Pro is not a reduced or incompatible codebase. It is a streamlined packaging and
 - Backup/restore and upgrade utilities suitable for a small IT footprint.
 - Optional internet access for updates/support, never required for normal product operation unless a clearly declared feature requires it.
 
-### 4.2 Enterprise On-Premise profile
+### 4.2 On-Premise profile
 
-Enterprise runs within infrastructure controlled by the customer:
+On-Premise runs within infrastructure controlled by the customer:
 - Support private network zones and deployment without outbound internet access.
 - Signed, versioned offline installation bundles and dependency/image registries.
 - Enterprise identity integration, fine-grained authorization, centralized audit, and security policy configuration.
@@ -129,11 +178,11 @@ Cloud uses the same domain core with cloud-oriented operational capabilities:
 
 ## 5. Multi-tenancy and data isolation strategy
 
-Cloud must be tenant-aware from the beginning, but Pro and Enterprise must not be forced into shared-database tenancy.
+Cloud must be tenant-aware from the beginning, but Pro and On-Premise must not be forced into shared-database tenancy.
 
 Proposed isolation options:
 - **Pro:** one installation boundary and one organization context.
-- **Enterprise:** default dedicated environment/database per customer; optional organizational partitioning inside that boundary.
+- **On-Premise:** customer-controlled deployment and independently managed PostGIS database; optional organizational partitioning inside that boundary.
 - **Cloud:** selectable isolation tiers, initially a shared application platform with rigorously enforced tenant-scoped data access; dedicated database or dedicated environment for higher-assurance customers.
 
 Required safeguards:
