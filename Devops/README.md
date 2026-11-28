@@ -8,7 +8,7 @@ This directory contains the project's technical foundation and execution-plannin
 - Architecture principles and system boundaries
 - Development, branching, CI/CD, and release workflows
 - Infrastructure, deployment, observability, security, backup, and disaster recovery planning
-- Environment strategy for Pro, Cloud, and Enterprise deployments
+- Product-edition strategy (e.g. Pro and Enterprise) and deployment models (On-Premises, Cloud SaaS, Dedicated / Private Cloud)
 - Phased implementation roadmap and acceptance criteria
 
 ## Documentation rules
