@@ -79,7 +79,7 @@ Option C incorrectly conflates commercial/security isolation with organizational
 
 **Decision:** Tenant is an independent domain and security entity with a stable identity, distinct from organizations, users, and deployment instances.
 
-Approved design rules:
+Proposed design rules:
 
 1. A Tenant represents an independently governed customer or customer environment within the product's tenancy model.
 2. Tenant identity is stable and does not depend on organization names, customer codes, domains, or database identifiers.
@@ -98,7 +98,7 @@ Approved design rules:
 
 **Decision:** The product shall use one tenant-aware security model while supporting deployment-specific isolation profiles.
 
-Approved design rules:
+Proposed design rules:
 
 1. **Pro:** A single-tenant deployment is the default profile. Its internal tenant context remains explicit even if there is only one tenant.
 2. **Enterprise:** Customer-controlled deployment supports the customer's approved isolation and organizational requirements. It may operate as a single tenant or support multiple tenant boundaries where explicitly required.
@@ -117,7 +117,7 @@ Approved design rules:
 
 **Decision:** Organization is an independent organizational entity within a tenant. Organizational hierarchy is explicitly represented and does not automatically grant access.
 
-Approved design rules:
+Proposed design rules:
 
 1. An Organization has its own stable identity and belongs to a tenant.
 2. A tenant may contain multiple organizations.
@@ -137,7 +137,7 @@ Approved design rules:
 
 **Decision:** Identity, product user principal, and tenant membership are separate concepts.
 
-Approved design rules:
+Proposed design rules:
 
 1. An authenticated identity represents an individual or machine recognized by an authentication authority.
 2. A User Principal represents the corresponding identity within AVERGEO's security domain.
@@ -158,7 +158,7 @@ Approved design rules:
 
 **Decision:** Authentication establishes the identity of the caller; authorization determines what that caller may do. Tenant context must be resolved through trusted server-side mechanisms.
 
-Approved design rules:
+Proposed design rules:
 
 1. Authentication establishes the verified identity of a human user, service account, or external system.
 2. Authentication success does not automatically grant access to any tenant or resource.
@@ -179,7 +179,7 @@ Approved design rules:
 
 **Decision:** Authorization shall use a hybrid model combining Role-Based Access Control (RBAC) and Attribute-Based Access Control (ABAC).
 
-Approved design rules:
+Proposed design rules:
 
 1. RBAC provides understandable permission bundles through named roles.
 2. ABAC evaluates relevant attributes of the subject, resource, requested action, and environment.
@@ -209,7 +209,7 @@ Approved design rules:
 
 **Decision:** Authorization is evaluated against explicit resource scope and governed relationships. Organizational or geographical proximity alone does not grant access.
 
-Approved design rules:
+Proposed design rules:
 
 1. Supported authorization scopes include:
    - Platform.
@@ -234,7 +234,7 @@ Approved design rules:
 
 **Decision:** Permissions are defined as explicit actions over typed resource categories, with sensitive operations separately controlled.
 
-Approved design rules:
+Proposed design rules:
 
 1. Permissions represent actions such as:
    - Read.
@@ -273,7 +273,7 @@ Approved design rules:
 
 **Decision:** Delegated authority and separation of duties are explicit authorization relationships and workflow constraints.
 
-Approved design rules:
+Proposed design rules:
 
 1. A user may receive delegated authority only through an explicit, attributable, and scope-limited assignment.
 2. Delegation must specify the delegator, delegate, scope, permitted actions, validity period, and reason where required.
@@ -292,7 +292,7 @@ Approved design rules:
 
 **Decision:** Non-human actors have independent identities, explicit authorization, and traceable ownership.
 
-Approved design rules:
+Proposed design rules:
 
 1. Service accounts and integration identities are distinct from human User Principals.
 2. Every non-human identity must have an identifiable owner or responsible organization.
@@ -312,7 +312,7 @@ Approved design rules:
 
 **Decision:** A validated security context must be consistently propagated across all operations that access or modify protected resources.
 
-Approved design rules:
+Proposed design rules:
 
 1. The security context includes, as applicable:
    - Authenticated subject.
@@ -341,7 +341,7 @@ Approved design rules:
 
 **Decision:** Security audit is an independent, attributable record of security-relevant activity and decisions, complementary to the business audit and domain history defined in ADR-004.
 
-Approved design rules:
+Proposed design rules:
 
 1. Security audit records must capture relevant authentication, authorization, identity, membership, role, policy, delegation, privileged-access, and administrative events.
 2. Audit events must identify the actor:
@@ -370,7 +370,7 @@ Approved design rules:
 
 **Decision:** Privileged administrative access is separately governed and cannot bypass core tenant and domain integrity constraints.
 
-Approved design rules:
+Proposed design rules:
 
 1. Platform administration, tenant administration, and organizational administration are distinct privilege categories.
 2. A platform operator must not automatically receive unrestricted access to customer business data.
@@ -390,7 +390,7 @@ Approved design rules:
 
 **Decision:** Authorization policies are governed, versioned, and configurable within non-overridable security invariants.
 
-Approved design rules:
+Proposed design rules:
 
 1. Tenant isolation is a core invariant, not a configurable business preference.
 2. Deny-by-default is mandatory.
