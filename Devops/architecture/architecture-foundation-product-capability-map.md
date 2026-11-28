@@ -129,52 +129,52 @@ A module becomes part of the committed release scope only after its use cases, d
 - Backup, restore, migration, and upgrade services.
 - Integration adapters and webhooks.
 
-## 4. Deployment architecture: same core, different profiles
+## 4. Deployment architecture: same core, three deployment models
 
-| Concern | Pro | On-Premise | Cloud |
+| Concern | On-Premises | Cloud SaaS | Dedicated / Private Cloud |
 |---|---|---|---|
-| Operating model | Customer-operated local installation | Customer IT-operated enterprise environment | AVERGEO or contracted cloud operator |
-| Organization model | Normally one organization | One or more organizational units; customer-defined boundaries | Multiple isolated tenants |
-| Network access | LAN/local; internet not required for runtime | Private network; Air-Gapped mode supported where required | Secure internet/private connectivity |
-| Installation | Simplified installer and documented upgrade path | Controlled deployment package, infrastructure runbooks, staged upgrades | Automated provisioning and release rollout |
-| Scaling | Vertical / single-site baseline | Vertical and optional horizontal scale | Horizontal and elastic scale |
-| Identity | Local identity; optional supported federation | Local and enterprise identity providers / SSO | Tenant-aware identity and optional federation |
-| Data isolation | Dedicated installation and database | Dedicated customer environment; optional stronger isolation | Enforced tenant isolation; stronger isolation tiers may be offered |
-| Integrations | Local files and configured APIs | Enterprise systems, internal GIS/OSS/BSS, identity and monitoring | Public/private APIs and managed integration services |
-| Operations | Customer administrator | Customer infrastructure / security teams | Platform operations and tenant administration |
-| Backup and recovery | Local backup and tested restore | Customer-controlled backup, retention, DR and recovery procedures | Automated backups, tested restore, service-level objectives |
-| Disconnected operation | Supported for local runtime | Full disconnected/Air-Gapped deployment profile | Not applicable to the hosted control plane; offline field clients may synchronize later |
+| Operating model | Customer installs and operates the platform | AVERGEO or contracted operator hosts and operates a shared service | AVERGEO, cloud provider, customer, or agreed shared-responsibility operator manages a customer-dedicated environment |
+| Organization model | Customer-defined organization boundary; single or multiple organizational units | Multiple isolated customer tenants | One customer per dedicated environment/data plane; internal organization structure remains customer-defined |
+| Network access | Customer LAN/private network; Air-Gapped operation where required | Secure internet and/or private connectivity | Private connectivity and controlled customer access; internet exposure is configurable |
+| Installation | Customer-controlled installation package, runbooks, and staged upgrades | Automated service provisioning and release rollout | Dedicated environment provisioning and controlled release rollout |
+| Scaling | Customer infrastructure capacity; vertical and optional horizontal scale | Shared-platform horizontal and elastic scaling | Dedicated capacity and scaling policy agreed per customer |
+| Identity | Local identity and supported enterprise identity providers/SSO | Tenant-aware identity and optional federation | Customer-specific identity integration and federation options |
+| Data isolation | Customer-controlled environment and database boundary | Enforced tenant isolation across shared service components | Dedicated customer environment/data plane; exact database and control-plane boundaries are defined contractually |
+| Integrations | Internal GIS/OSS/BSS, ERP, SCADA, and customer APIs | Public/private APIs and managed integration services | Customer-specific private integrations and dedicated connectivity |
+| Operations | Customer infrastructure/security teams | AVERGEO or contracted platform operations | Dedicated operations under the agreed responsibility model |
+| Backup and recovery | Customer-controlled backup, retention, DR, and recovery procedures | Service-managed backups and tested restore procedures | Dedicated backup, key custody, retention, and recovery responsibilities agreed contractually |
+| Disconnected operation | Private-network and Air-Gapped profile where required | Hosted control plane requires connectivity; offline field clients may synchronize later | Private-cloud connectivity model is customer-specific; full Air-Gapped operation is a separate requirement to validate |
 
-### 4.1 Pro profile
+### 4.1 On-Premises model
 
-Pro is not a reduced or incompatible codebase. It is a streamlined packaging and operations profile:
-- Single-organization defaults, with no requirement for multi-tenant infrastructure.
-- Minimal operational dependencies and a documented local installation.
-- Local database and file storage options.
-- Local authentication by default; federation only where justified.
-- Backup/restore and upgrade utilities suitable for a small IT footprint.
-- Optional internet access for updates/support, never required for normal product operation unless a clearly declared feature requires it.
-
-### 4.2 On-Premise profile
-
-On-Premise runs within infrastructure controlled by the customer:
-- Support private network zones and deployment without outbound internet access.
-- Signed, versioned offline installation bundles and dependency/image registries.
-- Enterprise identity integration, fine-grained authorization, centralized audit, and security policy configuration.
+On-Premises runs within infrastructure controlled by the customer:
+- Support private network zones and deployment without outbound internet access where required.
+- Signed, versioned installation bundles and dependency/image registries.
+- Customer-selected identity integration, fine-grained authorization, audit, and security policy configuration.
 - Configurable HA, database resilience, object/file storage, monitoring, backup, and disaster recovery.
 - Integration with internal systems through controlled adapters.
 - Documented infrastructure sizing and validated operational procedures.
 - Hypervisor, container runtime, and orchestration choices remain deployment decisions; Proxmox, VMware, Docker Compose, Kubernetes, or other technologies are not product-level assumptions until selected and tested for a target profile.
 
-### 4.3 Cloud profile
+### 4.2 Cloud SaaS model
 
-Cloud uses the same domain core with cloud-oriented operational capabilities:
+Cloud SaaS uses the same domain core with centrally operated service capabilities:
 - Tenant provisioning, lifecycle, configuration, and isolation.
 - Tenant context enforced server-side on every applicable request and data access path.
 - Automated deployment, migration, monitoring, backup, restore, and incident response.
-- Horizontal scaling of stateless application workloads and separately managed data workloads where needed.
+- Horizontal scaling of shared application workloads and separately managed data workloads where needed.
 - Tenant-aware quotas, usage controls, billing hooks, and support diagnostics when commercially required.
-- Region, residency, encryption-key, and retention options to be designed against actual customer and regulatory requirements.
+- Region, residency, encryption-key, and retention options designed against actual customer and regulatory requirements.
+
+### 4.3 Dedicated / Private Cloud model
+
+Dedicated / Private Cloud provides a cloud-hosted environment dedicated to one customer:
+- Separate customer environment/data plane and explicitly defined isolation boundaries.
+- Dedicated database, compute, storage, or encryption keys where required by the service contract and risk profile; these are not implied universally by the label.
+- Customer-specific network connectivity, identity integration, residency, retention, backup, and recovery options.
+- A documented responsibility model identifying who provisions, patches, monitors, backs up, restores, and responds to incidents.
+- The control plane may be shared or dedicated only if explicitly specified; customer data-plane isolation must remain enforceable.
+- This model is distinct from Cloud SaaS shared tenancy by its dedicated customer environment, not merely by an Enterprise edition label.
 
 ## 5. Multi-tenancy and data isolation strategy
 
