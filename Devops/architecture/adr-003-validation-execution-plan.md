@@ -2,7 +2,7 @@
 
 **Status:** Product-owner approved execution plan  
 **Scope:** ADR-003 only — cable construction, fiber identity, physical endpoints, splicing, termination, connector mating, patching, passive optical paths, continuity history, and optical measurements.  
-**Planning baseline:** Product-owner-approved scenarios DM-012–016 and DM-040–048. The product owner has approved this execution plan as the planning basis.  
+**Planning baseline:** Product-owner-approved scenarios DM-012–016 and DM-040–047. The product owner has approved this execution plan as the planning basis for that scope. DM-048 is a proposed extension and is excluded from the approved execution scope pending separate approval.  
 **Implementation status:** Planning only. No code, database, migrations, runtime tests, or customer data are included or implied.
 
 ## 1. Purpose and boundaries
@@ -40,7 +40,7 @@ Prepare one reusable, isolated fixture set with stable synthetic IDs:
 | Cable A | Tube-based cable, tubes, fibers, individually identified FiberEnds | DM-012 |
 | Cable B | Cable with directly enumerated fibers and no tube level | DM-012 |
 | Compatible fibers | Two or more compatible fibers with identifiable A/B ends | DM-013, DM-016 |
-| Fiber identity metadata | One Fiber with stable Fiber/FiberEnd identities and versioned colour, number, ribbon position, sequence, and physical-position attributes | DM-048 |
+| Fiber identity metadata | One Fiber with stable Fiber/FiberEnd identities and versioned colour, number, ribbon position, sequence, and physical-position attributes | DM-048 — proposed extension, not approved for execution |
 | Co-located fibers | FiberEnds sharing a synthetic location but with no connection relationship | DM-014 |
 | Incompatible endpoints | Deliberately incompatible endpoint/specification pair | DM-015 |
 | Closure and operation | Closure context and one SpliceOperation containing multiple pairwise Splices | DM-013, DM-047 |
@@ -63,7 +63,7 @@ All identifiers, locations, names, and measurements in these fixtures must be sy
 | A1 | DM-012 | Instantiate tube-based and direct-fiber cable structures | Both structures valid; no mandatory tube in Cable B |
 | A2 | DM-015 | Attempt an incompatible endpoint connection | Typed rejection; no authoritative relationship or partial write |
 | A3 | DM-041 | Validate FiberTermination, ConnectorInterface, ODF PassivePanelPort, EquipmentPort, and PassiveComponentPort distinctions | Correct endpoint types and separate termination/mating records |
-| A4 | DM-048 | Change Fiber identification attributes and resolve the Fiber and its two ends before/after | Fiber and FiberEnd identities remain stable; only versioned identification metadata changes |
+| A4 (proposed; approval pending) | DM-048 | Change Fiber identification attributes and resolve the Fiber and its two ends before/after | Fiber and FiberEnd identities remain stable; only versioned identification metadata changes |
 
 ### Phase B — Splicing and continuity
 
@@ -145,7 +145,7 @@ A failure must identify the violated invariant and affected scenario. A blocked 
 Requires separate product-owner authorization to select the test harness and implement executable tests. This gate does not authorize database creation unless explicitly included in that later approval.
 
 ### Gate 3 — Scenario execution
-- Execute all scenarios DM-012–016 and DM-040–048.
+- Execute the approved scenarios DM-012–016 and DM-040–047. Add DM-048 only after separate explicit product-owner approval.
 - Preserve run reports and reproducible fixtures.
 - Resolve or explicitly disposition every FAIL and BLOCKED item.
 - Re-run affected scenarios after corrections.
@@ -160,7 +160,7 @@ ADR-003 may be proposed for closure only after:
 ## 9. Current status
 
 **Planning baseline:** approved by the product owner. Approval covers the preparation, sequencing, fixtures, assertions, and evidence approach only.  
-**Scenario approval:** conceptual approval recorded for DM-012–016 and DM-040–048.  
+**Scenario approval:** conceptual approval recorded for DM-012–016 and DM-040–047 only. DM-048 remains a proposed extension.  
 **Execution:** NOT RUN.  
 **Implementation:** not authorized by this plan.  
 **Database/schema:** none created or specified here.  
