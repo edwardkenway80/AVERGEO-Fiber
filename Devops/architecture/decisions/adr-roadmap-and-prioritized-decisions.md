@@ -339,6 +339,9 @@ The following references inform the engineering concepts and interoperability di
 - Multi-fiber closure and ribbon mass-splicing represented as an operation grouping individual pairwise splices.
 - Fiber termination to equipment/ODF port and patch-cord connection across compatible interfaces.
 - Splitter or other passive component trace follows its specified internal optical paths without inventing splice records.
+- Ribbon mass-splicing is represented by one SpliceOperation grouping individually validated pairwise Splice records.
+- OTDR/OLTS/continuity measurements remain evidence and do not create connectivity when no valid physical relationship exists.
+- FiberTermination and connector mating to an ODF/patch-panel port are distinct relationships with distinct identities and validation.
 - Historical trace before and after splice replacement/reversal returns the correct connectivity for the selected effective time.
 - Optical test records remain separate from connectivity and do not create a connection when no valid physical relationship exists.
 - A FiberEnd cannot be simultaneously spliced and terminated; ODF/patch-panel, active equipment, and passive-component ports retain distinct endpoint types.
