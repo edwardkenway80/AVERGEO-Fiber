@@ -107,8 +107,9 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 **Standards and interoperability rationale**
 
 This decision follows a standards-aware separation of network topology, cable installation, and physical pathway containment. ITU-T L.250 (2024) describes multiple optical fibre cables installed in a cable duct and distinguishes ducts/microducts from cables and other network components. The INSPIRE Utility Networks model provides explicit duct/cable containment relationships, while Esri Utility Network documentation illustrates containment patterns such as ducts containing multiple cables/fibres and cables extending through multiple duct-bank/pathway elements. These references support the modelling concepts and interoperability direction; they do not prescribe one universal many-to-many schema for every deployment. AVERGEO's explicit many-to-many traversal association is the approved product-domain choice.
+
 **Questions to resolve**
-- Are nodes explicit domain entities or typed connection references?
+- Which node types and connection rules belong in the canonical core, and which should be configurable?
 - Which installation-association attributes are essential in the canonical core, and which should remain configurable extensions?
 - How are branches, slack loops, shared ducts, and route alternatives represented?
 - How are design, construction, and accepted as-built graph versions related?
