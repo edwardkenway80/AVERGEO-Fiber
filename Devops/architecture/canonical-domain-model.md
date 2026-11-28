@@ -402,7 +402,7 @@ The following are deliberately unresolved:
 3. Lifecycle state machine, valid-time semantics, approvals, and retirement policy.
 4. Physical graph semantics: nodes, segments, route composition, branching, and cable-to-segment cardinality.
 5. Detailed cable construction catalogues, endpoint-specific cardinality/occupancy policies, and compatibility-profile governance beyond the approved ADR-003 semantics.
-6. 7. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
+6. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
 8. Canonical allocation ownership and resource exclusivity semantics.
 9. Capacity calculation contract, reserve policy, incomplete-data behavior, and reproducibility.
 10. Tenant and organization isolation strategy across Pro, Enterprise, and Cloud.
