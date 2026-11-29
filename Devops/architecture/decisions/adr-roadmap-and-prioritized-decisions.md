@@ -32,7 +32,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 | P0 | ADR-005 | Tenant, organization, authorization and audit context | Security boundary must precede data access implementation | ADR-001 |
 | P1 | ADR-006 | Temporal history and provenance | Enables reconstruction, correction and trusted lineage | ADR-001, ADR-005 |
 | P1 | ADR-007 | Spatial representation, CRS and positional-quality governance | Establishes explicit spatial semantics, transformation provenance and fitness-for-use controls | ADR-001, ADR-005, ADR-006 |
-| P1 | ADR-008 | Import, validation and reconciliation | Governs all external data entering the core | ADR-001, ADR-006, ADR-007 |
+| P1 | ADR-008 | Import, validation and reconciliation | Governs all external data entering the core | ADR-001, ADR-005, ADR-006, ADR-007 |
 | P1 | ADR-009 | Evidence and file storage abstraction | Required for portable local, air-gapped and cloud operation | ADR-005, ADR-006 |
 | P2 | ADR-010 | Offline synchronization protocol | Complex field behavior; requires authoritative concurrency rules | ADR-005, ADR-006, ADR-008 |
 | P2 | ADR-011 | Optional module and edition entitlement boundaries | Avoids coupling optional workflows to core domain | Core ADRs |
@@ -402,31 +402,27 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ### ADR-008 — Import, validation and reconciliation
 
-**Status:** Proposed; decision open.  
-**Context:** Import is a controlled domain operation, not a direct bulk write. Incoming data may be incomplete, duplicated, stale, or spatially inconsistent.
+**Status:** Accepted at architectural-design level — D1–D24 and 26 cross-decision invariants approved by Product Owner direction on 2026-11-29. Implementation validation remains deferred; ADR closure is pending evidence review.  
+**Detailed decision record:** [ADR-008 — Import, Validation and Reconciliation](adr-008-import-validation-reconciliation.md)
 
-**Decision drivers**
-- Preview and mapping before commit.
-- Idempotency and duplicate handling.
-- Validation at attribute, geometry, topology, and business-rule levels.
-- Reconciliation against authoritative records.
-- Clear partial-failure and rollback semantics.
+**Accepted architectural baseline**
+1. All external and field-originated data that may affect authoritative domain records passes through a governed ingestion contract; successful receipt or parsing never makes data authoritative.
+2. Source System, Source Dataset, Source Delivery, Source Record, Import Operation, and canonical Product Record/Asset remain distinct identities with explicit namespaces.
+3. Source origin is distinct from scoped source authority. Authority is versioned and may vary by tenant, organization, domain, attribute, representation purpose, geography, and effective period.
+4. Source packages and delivery metadata are preserved or integrity-verifiably referenced; mappings, transformations, validation profiles, and policy versions remain identifiable.
+5. The canonical lifecycle separates receipt, inspection, staging, mapping, validation, matching, reconciliation, readiness, commit, partial commit, rejection/quarantine, cancellation, and expiry.
+6. Identity matching is evidence-based and uncertainty-preserving. Geometry/proximity alone never proves identity; imports cannot implicitly merge, split, or supersede Assets.
+7. Validation is layered across package, schema, references, domain, spatial, temporal/provenance, security, batch, and reconciliation rules, using versioned profiles and explainable findings.
+8. Missing, null, unknown, invalid, and not-applicable values remain distinct. Invalid or unresolved records are isolated from authoritative state.
+9. Reconciliation compares incoming assertions with authoritative state and classifies conflicts explicitly. No implicit authoritative overwrite or general last-write-wins behavior is permitted.
+10. Commit is a separately authorized, server-side action that rechecks concurrency and policy assumptions. Atomicity boundaries are declared before execution; partial success is never an implicit fallback.
+11. Stable idempotency identities prevent duplicate effects on retry and detect changed payloads under reused keys.
+12. Accepted effects preserve ADR-006 temporal history and provenance, ADR-007 spatial source/operation lineage, and ADR-005 tenant/security context.
+13. Source rights, classification, retention, quarantine, cancellation, and disposition remain governed; the ADR does not select implementation technology.
 
-**Options to evaluate**
-1. Staged import pipeline with validation and explicit commit.
-2. Direct import with compensating cleanup.
-3. Per-format custom import logic with no shared governance contract.
+**Cross-ADR boundaries:** ADR-001 owns canonical identity and identity succession; ADR-005 owns trusted security context and authorization; ADR-006 owns temporal history, provenance, correction, and retention; ADR-007 owns spatial/CRS semantics. ADR-008 applies these contracts to ingestion and reconciliation without redefining them.
 
-**Initial evaluation direction:** Option 1 is the leading candidate.
-
-**Questions to resolve**
-- What is the canonical import job lifecycle?
-- How are match candidates and uncertain identity resolution presented?
-- Are partial commits permitted, and at what transaction boundary?
-- How are rejected records corrected and resubmitted?
-- How are source licences and dataset versions retained?
-
-**Required evidence:** duplicate source IDs, partial invalid batch, CRS mismatch, conflicting asset update, idempotent retry, and approved correction.
+**Validation boundary:** IM-001–IM-030 are future validation requirements, not executed tests. No application code, API, schema, migration, ETL technology, runtime test, integration test, or conformance-test authorization is granted. ADR-008 remains open pending separately authorized implementation validation and evidence review.
 
 ### ADR-009 — Evidence and file storage abstraction
 
