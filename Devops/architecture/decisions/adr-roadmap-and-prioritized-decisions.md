@@ -31,7 +31,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 | P0 | ADR-004 | Logical circuit mapping, allocation and capacity | Prevents conflicting allocation and invalid capacity claims | ADR-002, ADR-003 |
 | P0 | ADR-005 | Tenant, organization, authorization and audit context | Security boundary must precede data access implementation | ADR-001 |
 | P1 | ADR-006 | Temporal history and provenance | Enables reconstruction, correction and trusted lineage | ADR-001, ADR-005 |
-| P1 | ADR-007 | Spatial representation and CRS governance | Protects geometry quality and interoperability | ADR-001 |
+| P1 | ADR-007 | Spatial representation, CRS and positional-quality governance | Establishes explicit spatial semantics, transformation provenance and fitness-for-use controls | ADR-001, ADR-005, ADR-006 |
 | P1 | ADR-008 | Import, validation and reconciliation | Governs all external data entering the core | ADR-001, ADR-006, ADR-007 |
 | P1 | ADR-009 | Evidence and file storage abstraction | Required for portable local, air-gapped and cloud operation | ADR-005, ADR-006 |
 | P2 | ADR-010 | Offline synchronization protocol | Complex field behavior; requires authoritative concurrency rules | ADR-005, ADR-006, ADR-008 |
@@ -380,33 +380,25 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 **Approval and validation boundary:** D1–D20 and all 24 cross-decision invariants are accepted at design level. TH-001–TH-024 remain proposed validation requirements and have not been executed. No implementation, schema, migration, or runtime-test authorization is granted.
 
-### ADR-007 — Spatial geometry, CRS and positional quality
+### ADR-007 — Spatial representation, CRS and positional quality governance
 
-**Status:** Proposed; decision open.  
-**Context:** Data may arrive in different coordinate systems and quality levels. A single hard-coded SRID or geometry field cannot express all source and asset needs.
+**Status:** Accepted at architectural-design level — D1–D20 and 24 cross-decision invariants approved by the Product Owner on 2026-11-29. Implementation validation remains deferred.  
+**Detailed decision record:** [ADR-007 — Spatial Representation, CRS and Positional Quality Governance](adr-007-spatial-representation-crs-governance.md)
 
-**Decision drivers**
-- Explicit CRS identity and transformation provenance.
-- Geometry purpose and authority (surveyed, design, as-built, generalized).
-- Positional quality, dimensionality, validity, and precision.
-- Interoperable import/export and spatial querying.
-- Separation of spatial intersection from network connectivity.
+**Approved architectural direction**
+- Separate domain Asset identity, Spatial Feature, and Geometry Representation; allow multiple concurrent, versioned representations for distinct purposes and authorities.
+- Govern geometry purpose, authority, acceptance, applicability, provenance, and temporal history independently; newest or most detailed geometry is not automatically authoritative.
+- Make CRS definitions explicit and resolvable through a governed, versioned registry abstraction, including offline/local registry snapshots and scoped local engineering CRSs.
+- Preserve source coordinates and distinguish CRS assignment/correction from coordinate transformation. Record coordinate-operation identity, parameters, area of use, epoch, required grids/resources, software/version, accuracy, and execution provenance.
+- Preserve axis order, units, dimensionality, vertical reference, and coordinate epoch where applicable; do not guess missing CRS, epoch, or vertical-datum information.
+- Evaluate geometry validity separately from spatial relationships, network topology, optical continuity, and logical connectivity. Spatial intersection, proximity, snapping, or shared coordinates never create network connectivity.
+- Describe positional quality and uncertainty with evidence; apply acceptance thresholds through declared product/customer/workflow specifications rather than a universal product-wide tolerance.
+- Preserve derived/display geometry lineage and apply ADR-006 temporal history and ADR-005 authorization/tenant boundaries.
+- Treat raster, point-cloud, 3D, CAD/BIM, and linear-reference resources through appropriate spatial abstractions and dedicated module/technology decisions where required; do not force them into a simple 2D vector model.
 
-**Options to evaluate**
-1. CRS-aware spatial feature model with purpose and quality metadata.
-2. One geometry and one fixed CRS per asset.
-3. Unmanaged source geometry with display-time transformation only.
+**Approved scope:** D1–D20 and all 24 cross-decision invariants. The ADR defines conceptual spatial governance, not database schema, a fixed global CRS, a mandatory EPSG-only policy, a GIS library, transformation engine, or persistence technology.
 
-**Initial evaluation direction:** Option 1 is the leading candidate.
-
-**Questions to resolve**
-- Which CRS registry and identifier policy will be supported?
-- Which transformation operations are approved and recorded?
-- Can an asset have multiple simultaneous geometry representations?
-- What positional accuracy metadata is mandatory by workflow?
-- Which geometry validation rules are core versus customer profile?
-
-**Required evidence:** multi-CRS import, transformation audit, invalid geometry, precision/accuracy exception, and spatial crossing without graph connection.
+**Validation boundary:** SP-001–SP-030 are future validation requirements and have not been executed. No implementation, schema, migration, runtime, integration, performance, or conformance-test authorization is granted. ADR-007 remains open for implementation evidence and closure review.
 
 ### ADR-008 — Import, validation and reconciliation
 
