@@ -15,6 +15,7 @@ The architecture is intended to support a modular product core, configurable net
 | Product capabilities and architecture foundation | [Architecture Foundation & Product Capability Map](architecture/architecture-foundation-product-capability-map.md) |
 | Canonical domain model | [Canonical Domain Model](architecture/canonical-domain-model.md) |
 | ADR-001 — asset identity, ownership and lifecycle | [ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle](architecture/decisions/adr-001-asset-identity-ownership-lifecycle.md) |
+| ADR-007 — spatial representation, CRS and positional quality | [ADR-007 — Spatial Representation, CRS and Positional Quality Governance](architecture/decisions/adr-007-spatial-representation-crs-governance.md) |
 | Architecture decision register and roadmap | [ADR Roadmap & Prioritized Decisions](architecture/decisions/adr-roadmap-and-prioritized-decisions.md) |
 | Domain validation scenarios | [Domain Validation Scenarios](architecture/domain-validation-scenarios.md) |
 | ADR-003 validation planning | [ADR-003 Validation & Execution Plan](architecture/adr-003-validation-execution-plan.md) |
@@ -36,6 +37,7 @@ The following status reflects the decisions recorded in the architecture documen
 | ADR-004 | Logical circuits, resource allocation, capacity, protection, and lifecycle | **12 architectural decisions approved.** Implementation and domain validation remain pending. |
 | ADR-005 | Tenant, organization, identity, authentication, authorization, and security context | **Accepted at architectural-design level: D1–D14 approved on 2026-11-29.** Implementation, schema design, and runtime validation remain deferred and are not authorized. SEC-001–SEC-022 are future validation requirements, not executed tests. |
 | ADR-006 | Temporal history, provenance, correction, and retention | **Accepted at architectural-design level: D1–D20 and 24 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. TH-001–TH-024 are future validation requirements, not executed tests. |
+| ADR-007 | Spatial representation, CRS and positional quality | **Accepted at architectural-design level: D1–D20 and 24 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. SP-001–SP-030 are future validation requirements, not executed tests. |
 
 For exact decision wording, boundaries, assumptions, and validation requirements, consult each ADR.
 
@@ -77,7 +79,7 @@ See the [Architecture Foundation & Product Capability Map](architecture/architec
 
 ## Next architecture work
 
-1. Continue the prioritized architecture decision roadmap with ADR-007 — Spatial Representation and CRS Governance.
+1. Continue the prioritized architecture decision roadmap with ADR-008 — Import, Validation and Reconciliation.
 2. Define the product-edition and deployment-model compatibility matrix and its commercial boundaries.
 3. Keep implementation authorization separate from design approval; define and execute validation only after the relevant implementation scope is explicitly authorized.
 
