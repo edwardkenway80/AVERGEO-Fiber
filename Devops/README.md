@@ -30,11 +30,12 @@ The following status reflects the decisions recorded in the architecture documen
 
 | ADR | Subject | Current status |
 |---|---|---|
-| ADR-001 | Identity, ownership, merge/split, and lifecycle foundations | **Two decisions previously approved; complete D1–D12 proposal documented.** External identifier namespace and permission for history-preserving merge/split remain approved. The additional identity, detailed merge/split, ownership and lifecycle decisions await explicit Product Owner approval; implementation validation remains deferred. |
+| ADR-001 | Identity, ownership, merge/split, and lifecycle foundations | **Accepted at architectural-design level: D1–D12 and fourteen cross-decision invariants approved on 2026-11-29.** Implementation/domain validation remains deferred. |
 | ADR-002 | Network topology, routes, segments, and physical installation | **Approved at architectural design level.** Implementation and domain validation remain pending. |
 | ADR-003 | Fiber construction, connection points, splicing, passive components, and tracing | **Approved design baseline.** Validation planning is documented; implementation validation is deferred. The approved validation-scenario scope is limited to the scenarios explicitly recorded in the ADR and its validation plan. |
 | ADR-004 | Logical circuits, resource allocation, capacity, protection, and lifecycle | **12 architectural decisions approved.** Implementation and domain validation remain pending. |
 | ADR-005 | Tenant, organization, identity, authentication, authorization, and security context | **Accepted at architectural-design level: D1–D14 approved on 2026-11-29.** Implementation, schema design, and runtime validation remain deferred and are not authorized. SEC-001–SEC-022 are future validation requirements, not executed tests. |
+| ADR-006 | Temporal history, provenance, correction, and retention | **Accepted at architectural-design level: D1–D20 and 24 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. TH-001–TH-024 are future validation requirements, not executed tests. |
 
 For exact decision wording, boundaries, assumptions, and validation requirements, consult each ADR.
 
@@ -70,16 +71,15 @@ See the [Architecture Foundation & Product Capability Map](architecture/architec
 
 - The initial architecture and technical-planning documentation baseline was merged into **main** through [PR #1](https://github.com/edwardkenway80/AVERGEO-Fiber/pull/1).
 - Merge commit: 27f5ab21002a28a44aadaf6d50a7cdb630656aaa.
-- The initial merge established a documentation and architecture baseline. ADR-005 was subsequently accepted at architectural-design level (D1–D14) on 2026-11-29; its implementation validation remains deferred. ADR-001's current approval scope is recorded in its standalone ADR and the roadmap.
+- The initial merge established a documentation and architecture baseline. ADR-001 (D1–D12), ADR-005 (D1–D14), and ADR-006 (D1–D20 plus 24 cross-decision invariants) have subsequently been accepted at architectural-design level on 2026-11-29. Their implementation validation remains deferred; no implementation authorization is implied.
 - The baseline is documentation and planning. No production application implementation, database schema, migrations, CI validation, or runtime test execution is claimed by this status.
 - Static/document review must not be described as successful runtime or integration testing. Validation scenarios are planned specifications until executed and evidenced.
 
 ## Next architecture work
 
-1. Review and explicitly approve, revise or reject the complete ADR-001 proposal; then close its decision-status gap while keeping implementation validation separate.
+1. Continue the prioritized architecture decision roadmap with ADR-007 — Spatial Representation and CRS Governance.
 2. Define the product-edition and deployment-model compatibility matrix and its commercial boundaries.
-3. Continue the prioritized architecture decision roadmap, keeping implementation authorization separate from design approval.
-4. Define and execute implementation validation only when the relevant domain design and implementation scope are authorized.
+3. Keep implementation authorization separate from design approval; define and execute validation only after the relevant implementation scope is explicitly authorized.
 
 ## Source-study boundary
 
