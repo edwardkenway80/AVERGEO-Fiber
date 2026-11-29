@@ -429,7 +429,7 @@ The architectural decisions listed below have already been assigned to and accep
 
 - The owning ADR is authoritative for each accepted domain rule; this conceptual model is a navigable synthesis, not a competing decision register.
 - Scenario families and their current approval state are recorded in the Implementation Readiness & Validation Plan and the owning ADRs. Only DM-012–DM-016 and DM-040–DM-047 have explicit scenario approval; all other scenarios remain proposed/future requirements unless a separate approval record states otherwise.
-- The remaining per-invariant-to-scenario crosswalk and evidence mapping are tracked as G0 traceability work. Their absence does not authorize implementation or scenario execution.
+- The first-pass [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md) maps decision groups to canonical concepts and scenario families; row-level mapping for every cross-decision invariant and its evidence remains outstanding. Its presence does not authorize implementation or scenario execution.
 - Product-release choices, including commercial edition combinations, customer-specific profiles, and quantified workload targets, remain separate release decisions.
 
 ## 10. Relationship to source review and known risks
