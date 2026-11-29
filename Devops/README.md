@@ -15,6 +15,11 @@ The architecture is intended to support a modular product core, configurable net
 | Product capabilities and architecture foundation | [Architecture Foundation & Product Capability Map](architecture/architecture-foundation-product-capability-map.md) |
 | Canonical domain model | [Canonical Domain Model](architecture/canonical-domain-model.md) |
 | ADR-001 — asset identity, ownership and lifecycle | [ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle](architecture/decisions/adr-001-asset-identity-ownership-lifecycle.md) |
+| ADR-002 — physical topology and route semantics | [ADR-002 decision brief](architecture/decisions/adr-roadmap-and-prioritized-decisions.md#adr-002--physical-graph-routes-and-network-segments) |
+| ADR-003 — cable construction and optical connectivity | [ADR-003 decision brief](architecture/decisions/adr-roadmap-and-prioritized-decisions.md#adr-003--cable-construction-fiber-endpoints-and-connectivity) |
+| ADR-004 — logical circuits, allocation and capacity | [ADR-004 — Logical Circuits, Resource Allocation and Capacity](architecture/decisions/adr-004-logical-circuits-allocation-capacity.md) |
+| ADR-005 — tenant, organization, authorization and audit context | [ADR-005 — Tenant, Organization, Authorization and Audit Context](architecture/decisions/adr-005-tenant-organization-authorization-audit-context.md) |
+| ADR-006 — temporal history, provenance and correction | [ADR-006 — Temporal History, Provenance, Correction and Retention](architecture/decisions/adr-006-temporal-history-provenance-correction.md) |
 | ADR-007 — spatial representation, CRS and positional quality | [ADR-007 — Spatial Representation, CRS and Positional Quality Governance](architecture/decisions/adr-007-spatial-representation-crs-governance.md) |
 | ADR-008 — import, validation and reconciliation | [ADR-008 — Import, Validation and Reconciliation](architecture/decisions/adr-008-import-validation-reconciliation.md) |
 | ADR-009 — evidence and file storage abstraction | [ADR-009 — Evidence and File Storage Abstraction](architecture/decisions/adr-009-evidence-file-storage-abstraction.md) |
@@ -91,10 +96,10 @@ See [ADR-011](architecture/decisions/adr-011-optional-modules-edition-entitlemen
 
 ## Next architecture work
 
-1. Perform a cross-ADR consistency and traceability review across ADR-001–ADR-012, the canonical domain model, and the deployment/traceability matrix.
-2. Prepare a separately scoped implementation-readiness and validation plan, prioritizing tenant/security, identity, topology/optical integrity, temporal/spatial semantics, and migration safety.
+1. Convert the completed cross-ADR documentation review into a controlled implementation-readiness and validation plan, with explicit owners, prerequisites, evidence, and approval gates.
+2. Resolve remaining traceability gaps in the canonical domain model and DAT matrix without changing approved ADR semantics implicitly.
 3. Define the commercial edition/module/deployment compatibility matrix as a product release artifact under ADR-011.
-4. Keep implementation authorization separate from design approval; no code, schema, migration, installation, benchmark, or runtime validation is authorized by ADR acceptance.
+4. Seek separate authorization before any code, schema, migration, installation, benchmark, security test, or runtime validation.
 
 ## Source-study boundary
 
