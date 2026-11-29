@@ -2,7 +2,7 @@ AVERGEO Fiber — ADR-006: Temporal History, Provenance, Correction and Retentio
 Status: Accepted at architectural-design level — D1–D20 and 24 cross-decision invariants approved by the Product Owner on 2026-11-29; implementation validation deferred
 Priority: P1
 Date: 2026-11-29
-Publication target: main (not published by this document)
+Publication branch: main
 Decision owner: Product Owner
 Scope: Temporal semantics, historical records, provenance, correction, reconstruction, retention, archival, legal hold, and controlled erasure.
 Dependencies: ADR-001, ADR-005
