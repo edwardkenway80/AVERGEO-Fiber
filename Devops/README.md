@@ -17,6 +17,7 @@ The architecture is intended to support a modular product core, configurable net
 | ADR-001 — asset identity, ownership and lifecycle | [ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle](architecture/decisions/adr-001-asset-identity-ownership-lifecycle.md) |
 | ADR-007 — spatial representation, CRS and positional quality | [ADR-007 — Spatial Representation, CRS and Positional Quality Governance](architecture/decisions/adr-007-spatial-representation-crs-governance.md) |
 | ADR-008 — import, validation and reconciliation | [ADR-008 — Import, Validation and Reconciliation](architecture/decisions/adr-008-import-validation-reconciliation.md) |
+| ADR-009 — evidence and file storage abstraction | [ADR-009 — Evidence and File Storage Abstraction](architecture/decisions/adr-009-evidence-file-storage-abstraction.md) |
 | Architecture decision register and roadmap | [ADR Roadmap & Prioritized Decisions](architecture/decisions/adr-roadmap-and-prioritized-decisions.md) |
 | Domain validation scenarios | [Domain Validation Scenarios](architecture/domain-validation-scenarios.md) |
 | ADR-003 validation planning | [ADR-003 Validation & Execution Plan](architecture/adr-003-validation-execution-plan.md) |
@@ -40,6 +41,7 @@ The following status reflects the decisions recorded in the architecture documen
 | ADR-006 | Temporal history, provenance, correction, and retention | **Accepted at architectural-design level: D1–D20 and 24 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. TH-001–TH-024 are future validation requirements, not executed tests. |
 | ADR-007 | Spatial representation, CRS and positional quality | **Accepted at architectural-design level: D1–D20 and 24 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. SP-001–SP-030 are future validation requirements, not executed tests. |
 | ADR-008 | Import, validation and reconciliation | **Accepted at architectural-design level: D1–D24 and 26 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. IM-001–IM-030 are future validation requirements, not executed tests. |
+| ADR-009 | Evidence and file storage abstraction | **Accepted at architectural-design level: D1–D24 and 26 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. EV-001–EV-030 are future validation requirements, not executed tests. |
 
 For exact decision wording, boundaries, assumptions, and validation requirements, consult each ADR.
 
@@ -75,13 +77,13 @@ See the [Architecture Foundation & Product Capability Map](architecture/architec
 
 - The initial architecture and technical-planning documentation baseline was merged into **main** through [PR #1](https://github.com/edwardkenway80/AVERGEO-Fiber/pull/1).
 - Merge commit: 27f5ab21002a28a44aadaf6d50a7cdb630656aaa.
-- The initial merge established a documentation and architecture baseline. ADR-001 (D1–D12), ADR-005 (D1–D14), ADR-006 (D1–D20 plus 24 cross-decision invariants), ADR-007 (D1–D20 plus 24 cross-decision invariants), and ADR-008 (D1–D24 plus 26 cross-decision invariants) have subsequently been accepted at architectural-design level on 2026-11-29. Their implementation validation remains deferred; no implementation authorization is implied.
+- The initial merge established a documentation and architecture baseline. ADR-001 (D1–D12), ADR-005 (D1–D14), ADR-006 (D1–D20 plus 24 cross-decision invariants), ADR-007 (D1–D20 plus 24 cross-decision invariants), and ADR-008 (D1–D24 plus 26 cross-decision invariants), and ADR-009 (D1–D24 plus 26 cross-decision invariants) have subsequently been accepted at architectural-design level on 2026-11-29. Their implementation validation remains deferred; no implementation authorization is implied.
 - The baseline is documentation and planning. No production application implementation, database schema, migrations, CI validation, or runtime test execution is claimed by this status.
 - Static/document review must not be described as successful runtime or integration testing. Validation scenarios are planned specifications until executed and evidenced.
 
 ## Next architecture work
 
-1. Continue the prioritized architecture decision roadmap with ADR-009 — Evidence and File Storage Abstraction.
+1. Continue the prioritized architecture decision roadmap with ADR-010 — Offline Synchronization and Conflict Lifecycle.
 2. Define the product-edition and deployment-model compatibility matrix and its commercial boundaries.
 3. Keep implementation authorization separate from design approval; define and execute validation only after the relevant implementation scope is explicitly authorized.
 
