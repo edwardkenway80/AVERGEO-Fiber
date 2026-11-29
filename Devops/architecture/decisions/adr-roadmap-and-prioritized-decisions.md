@@ -42,16 +42,14 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 ### ADR-001 — Asset identity, external identifiers, ownership and lifecycle
 
-**Status:** Accepted at architectural-design level; Product Owner approval of D1–D12 and the fourteen cross-decision invariants recorded on 2026-11-29. Implementation/domain validation remains deferred.  
+**Status:** Accepted at architectural-design level; Product Owner approval of D1–D12 and all fourteen cross-decision invariants recorded on 2026-11-29. Implementation/domain validation remains deferred.  
 **Detailed decision record:** [ADR-001 — Asset Identity, External Identifiers, Ownership and Lifecycle](adr-001-asset-identity-ownership-lifecycle.md)
 
 **Previously approved decisions (explicit user approval)**
 1. External identifier uniqueness is scoped to the owning organization plus the source system. The same value may therefore exist under a different owning organization or a different source system.
 2. Asset merge and split operations are permitted while preserving predecessor identities, historical traceability and lineage without rewriting historical facts.
 
-**Complete proposed decision set:** D1–D12 in the standalone ADR covers distinct internal identity; immutable opaque product identifiers; scoped external namespaces; alias and evidence-based matching; duplicate merge versus physical aggregation; split/decomposition; typed identity-succession lineage kept separate from structural containment/composition; ownership versus operational responsibility; independent lifecycle/state dimensions; governed lifecycle transitions; import/reconciliation boundaries; and retirement/deletion/history boundaries.
-
-**Important approval boundary:** The immutable internal identifier, detailed merge/split semantics, ownership/responsibility rules, lifecycle policy and cross-decision invariants are proposed for explicit approval. The standalone ADR records validation requirements as proposed, not executed or approved acceptance tests.
+**Accepted decision set:** D1–D12 and the fourteen cross-decision invariants are approved. The standalone ADR records the accepted identity, external-identifier, merge/split, ownership/responsibility, lifecycle, import-boundary, and retirement/history rules. Validation requirements remain proposed and unexecuted.
 
 **Cross-ADR boundaries:** ADR-002 owns topology and physical network relationships; ADR-003 owns cable construction and optical continuity; ADR-004 owns logical circuit/service identity and allocation; ADR-005 owns tenant and authorization; ADR-006 owns temporal-history implementation and retention; ADR-007 owns geometry/CRS; ADR-008 owns import/reconciliation.
 
@@ -367,32 +365,20 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 **Validation boundary:** SEC-001–SEC-022 are accepted future validation requirements, not executed tests. Implementation, schema design, migrations, and runtime validation remain separate and are not authorized by architectural approval.
 
-### ADR-006 — Temporal history, provenance and correction
+### ADR-006 — Temporal history, provenance, correction and retention
 
-**Status:** Proposed; decision open.  
-**Context:** Network state changes over time. The product must distinguish when a fact was valid from when it was recorded and preserve the source and reason for corrections.
+**Status:** Accepted at architectural-design level; D1–D20 and 24 cross-decision invariants approved by the Product Owner on 2026-11-29. Implementation validation remains deferred.  
+**Detailed decision record:** [ADR-006 — Temporal History, Provenance, Correction and Retention](adr-006-temporal-history-provenance-correction.md)
 
-**Decision drivers**
-- Historical reconstruction for assets, topology, circuits, and allocations.
-- Valid-time and transaction-time semantics where needed.
-- Trusted actor, reason, source, and approval provenance.
-- Correction without destructive rewriting of accepted history.
-- Retention and privacy policy compatibility.
+**Approved architectural direction**
+- Governed temporal records with explicit provenance, correction links, and policy-governed retention.
+- Distinguish valid/effective time, platform-controlled transaction/recorded time, event time, observation time, receipt time, and processing time where applicable.
+- Apply bitemporal semantics to information classes requiring reconstruction of both effective history and platform knowledge; do not impose bitemporal storage on every field or object.
+- Preserve source origin separately from authority; distinguish domain history, security audit, operational logs, and evidence records.
+- Preserve prior assertions through attributable corrections and supersession, subject to lawful retention, legal hold, privacy, and erasure requirements.
+- Support qualified historical reconstruction and derivation lineage without mandating universal event sourcing or a particular storage technology.
 
-**Options to evaluate**
-1. Explicit domain version/effective-period records for selected critical entities.
-2. Generic event sourcing for all domain entities.
-3. Current-state-only records plus best-effort audit logs.
-
-**Initial evaluation direction:** evaluate selective temporal versioning plus append-only audit events. Do not assume full event sourcing is necessary.
-
-**Questions to resolve**
-- Which entity types require bitemporal reconstruction?
-- How are retroactive corrections represented?
-- What is immutable, amendable, or deletable?
-- How do audit retention and customer data deletion interact?
-
-**Required evidence:** backdated correction, topology reconstruction at a past date, imported record supersession, actor attribution, and audit retention scenario.
+**Approval and validation boundary:** D1–D20 and all 24 cross-decision invariants are accepted at design level. TH-001–TH-024 remain proposed validation requirements and have not been executed. No implementation, schema, migration, or runtime-test authorization is granted.
 
 ### ADR-007 — Spatial geometry, CRS and positional quality
 
