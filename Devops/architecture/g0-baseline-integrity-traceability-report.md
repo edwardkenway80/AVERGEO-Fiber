@@ -60,6 +60,8 @@ A priority label such as P0/P1/P2 is sequencing information, not scenario approv
 
 ## 5. Traceability findings
 
+The detailed first-pass mapping is maintained in the [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md). It maps decision groups—not yet every individual cross-decision invariant—to canonical model sections and scenario families, and records coverage gaps.
+
 ### 5.1 What is present
 
 - ADR-001–ADR-012 have decision records and documented validation requirement families.
@@ -125,4 +127,4 @@ All validation IDs remain specifications until their approval and execution are 
 3. Extend DAT source-row traceability with owning ADR, canonical concept, scenario and evidence references where material.
 4. Complete per-scenario deterministic synthetic fixture specifications and evidence contracts F-01–F-11.
 5. Prepare the G1 P0 scenario approval package; scenario approval remains a separate Product Owner action.
-5. Seek separate authorization before any implementation or test execution.
+6. Seek separate authorization before any implementation or test execution.
