@@ -539,7 +539,7 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ## 4. Implementation readiness and validation plan
 
-The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The G0 baseline review is recorded in [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md). These documents supplement, and do not replace, the priority order and individual ADRs in this register.
+The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The G0 baseline review is recorded in [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md), with the [ADR Invariant-to-Scenario Traceability Crosswalk](../adr-invariant-scenario-traceability-crosswalk.md) as its detailed decision-group mapping supplement. These documents supplement, and do not replace, the priority order and individual ADRs in this register.
 
 The plan defines:
 - workstreams WS-0 through WS-7, preserving the dependency order and treating ADR-005 security/tenant boundaries as cross-cutting prerequisites;
