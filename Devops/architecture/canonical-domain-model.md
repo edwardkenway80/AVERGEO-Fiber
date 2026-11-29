@@ -452,12 +452,13 @@ No source table, function, trigger, view, seed record, local role, local thresho
 | Shared core and three deployment profiles | Existing architectural direction |
 | Modular monolith first | Existing architectural direction |
 | Conceptual entities and relationships in this document | Proposed domain model; updated to reflect approved ADR-003 semantics |
-| Domain invariants in this document | Proposed; ADR-003-derived invariants recorded, with acceptance evidence still pending |
+| Domain invariants in this document | Conceptual domain guidance; authority for accepted rules remains in the relevant ADRs; this model is not an implementation or test-evidence record |
 | ADR-001 | D1–D12 and fourteen cross-decision invariants accepted by Product Owner on 2026-11-29; implementation/domain validation deferred |
 | ADR-002 | Approved design decisions; implementation/domain-validation evidence remains pending |
 | ADR-003 | Design baseline approved; implementation validation deferred |
 | ADR-004 | Twelve architectural decisions accepted; implementation validation deferred |
-| ADR-005 | Proposed; fourteen decisions pending explicit product-owner approval |
+| ADR-006–ADR-012 | Accepted at architectural-design level as recorded in their ADRs; implementation validation remains deferred and unauthorized |
+| ADR-005 | D1–D14 accepted at architectural-design level on 2026-11-29; implementation/schema/runtime validation not authorized |
 | Physical database schema / migrations | Not specified |
 | Application code implementing this model | Not established |
 | Runtime, security, performance, and synchronization verification | Not performed |
@@ -465,11 +466,10 @@ No source table, function, trigger, view, seed record, local role, local thresho
 ## 12. Exit criteria for the next design stage
 
 Before producing a logical data model or implementation schema:
-- ADR-001 design decisions are accepted; keep its implementation/domain validation as a separate gate. Obtain explicit Product Owner approval for the proposed decisions in ADR-005 before implementation/schema design.
-- Preserve the design approvals already recorded for ADR-002, ADR-003, and ADR-004; do not confuse deferred implementation validation with an unapproved design decision.
-- Review and approve the core entity boundaries and relationship semantics.
-- Define representative end-to-end domain scenarios and expected outcomes.
-- Define validation fixtures for no-path, disconnected splice, conflicting allocation, invalid containment, cross-tenant access, and CRS transformation.
-- Trace each accepted domain capability to its source/requirement and identify whether it is core, optional, platform, deployment-specific, or customer-configurable.
+- Treat ADR-001–ADR-012 as accepted design decisions only to the extent explicitly recorded in each ADR; do not infer implementation authorization.
+- Reconcile the conceptual entities and relationships in this model against the approved ADR boundaries, especially identity, topology, optical connectivity, logical allocation, tenant isolation, temporal history, spatial representation, ingestion, evidence, offline operation, entitlements, and persistence.
+- Trace each material domain concept to its owning ADR and distinguish normative domain rules from illustrative or proposed modelling notes.
+- Define representative end-to-end scenarios, synthetic fixtures, expected outcomes, and evidence requirements; keep scenario approval and execution status explicit.
+- Complete a separately approved logical data-modelling scope before producing physical schema, migrations, or application code.
 
-**Next deliverable:** refine remaining P0 domain decisions and align the scenario catalogue with the approved cable/connectivity model. No SQL, migrations, or application code should be generated before these decisions and validation criteria are reviewed.
+**Next deliverable:** maintain this conceptual model as a traceable view of ADR-001–ADR-012 and prepare the separately authorized validation/readiness plan. No SQL, migrations, or application code are authorized by this document.
