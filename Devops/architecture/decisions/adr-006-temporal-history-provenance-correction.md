@@ -1,5 +1,5 @@
 AVERGEO Fiber — ADR-006: Temporal History, Provenance, Correction and Retention
-Status: Proposed — complete decision set submitted for Product Owner review; no decisions are recorded as accepted yet
+Status: Accepted at architectural-design level — D1–D20 and 24 cross-decision invariants approved by the Product Owner on 2026-11-29; implementation validation deferred
 Priority: P1
 Date: 2026-11-29
 Publication target: main (not published by this document)
@@ -85,7 +85,7 @@ Assessment: Recommended. This ADR adopts Option C.
 D1 — Separate business facts, records, events, and projections
 Decision: The architecture shall distinguish domain facts/assertions, records that capture them, domain events describing business occurrences or transitions, and derived/current-state projections.
 
-Approved design rules proposed for review:
+Design rules:
 1. A domain fact/assertion is a claim about an entity, relationship, state, measurement, responsibility, or other domain subject.
 2. A record is the retained information and metadata that documents an assertion, transaction, observation, decision, or activity.
 3. A domain event describes a meaningful business occurrence or accepted state transition. Not every field edit must be modelled as a domain event.
@@ -110,6 +110,7 @@ Rules:
 4. Unknown, approximate, estimated, or disputed time values must be represented as such rather than silently converted into exact values.
 5. A date-only fact must not be silently converted into a precise instant.
 6. The domain must identify which temporal dimension governs each lifecycle, relationship, measurement, and business assertion.
+7. Platform transaction/recorded time must be assigned by the trusted platform when the assertion is committed or accepted; a client or source-provided timestamp must not backdate or replace this system-controlled time.
 Consequence: Delayed reporting and retrospective corrections can be represented without rewriting when the platform actually learned a fact.
 D3 — Support bitemporal semantics where historical questions require them
 Decision: The domain model shall support bitemporal semantics for facts and relationships whose effective history and recorded history must both be reconstructed.
@@ -530,12 +531,9 @@ This ADR does not:
 9. Authorize implementation, schema changes, migrations, code generation, or runtime tests.
 10. Claim that any validation requirement in Section 8 has been implemented or executed.
 12. Decision and approval record
-Current status: Proposed — complete decision set submitted for Product Owner review.
+Current status: Accepted at architectural-design level — D1–D20 and the 24 cross-decision invariants approved by the Product Owner on 2026-11-29; implementation validation deferred.
 
-The proposed decision set consists of D1–D20 and the 24 cross-decision invariants in Section 5.
-
-Approval must explicitly identify the accepted decision set. If the Product Owner accepts all decisions, the status may be changed to:
-Accepted at architectural-design level — D1–D20 approved; implementation validation deferred.
+The accepted decision set consists of D1–D20 and all 24 cross-decision invariants in Section 5. The temporal rules include platform-controlled transaction/recorded time, distinct from source-provided and event timestamps.
 
 Acceptance shall not imply:
 - implementation authorization;
