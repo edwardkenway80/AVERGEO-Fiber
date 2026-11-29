@@ -1,7 +1,7 @@
 # AVERGEO Fiber — Implementation Readiness & Validation Plan
 
-**Status:** Proposed execution-governance plan; prepared against `main` after PR #2.  
-**Baseline commit:** `45774f60da2f2578a3e09da554512222febc59f3`  
+**Status:** Proposed execution-governance plan; synchronized against `main` after PR #3.  
+**Baseline commit:** `5a31e1b5b45eb629f162fec5c437ed1fdc702617`  
 **Plan date:** 2026-11-29  
 **Scope:** ADR-001–ADR-012, canonical domain model, domain-validation catalogue, DAT traceability matrix, and DevOps governance index.  
 **Purpose:** Establish an evidence-led path from accepted architectural decisions to implementation readiness, controlled implementation, verification, and release.  
@@ -232,7 +232,7 @@ One person may hold multiple roles in an early product phase, but approval and r
 
 | Deliverable | Expected content | Gate |
 |---|---|---|
-| D-00 Baseline traceability report | ADR → canonical concept → invariant → scenario → evidence mapping; gaps and owners | G0 |
+| D-00 Baseline traceability report | ADR → canonical concept → invariant → scenario → evidence mapping; gaps and owners | G0 — prepared for Product Owner acceptance; remaining detailed crosswalk actions recorded |
 | D-01 Approved validation catalogue | Scenario versions, approval records, expected outcomes, evidence contracts | G1 |
 | D-02 Synthetic fixture specification | Deterministic fixture packs, generation rules, data dictionary, checksums/versioning | G1 |
 | D-03 Cross-cutting security/data design | Tenant context, authorization, temporal, spatial, import, evidence, and retention contracts | G2 |
@@ -247,9 +247,9 @@ Any change to an accepted ADR requires the normal ADR change process. A validati
 
 The first work package is documentation and acceptance preparation only:
 
-1. Produce the G0 traceability report across ADR-001–ADR-012, the canonical model, the domain scenario catalogue, and the DAT matrix.
-2. Reconcile stale or ambiguous scenario approval labels without broadening existing Product Owner approvals.
-3. Create a cross-ADR invariant-to-scenario index, identifying missing positive/negative coverage and duplicated scenarios.
+1. **Prepared:** G0 traceability report across ADR-001–ADR-012, the canonical model, the domain scenario catalogue, and the DAT matrix; Product Owner acceptance remains pending.
+2. **Prepared in this change set:** corrected stale ADR-005 approval wording and made scenario approval status explicit without broadening existing approvals.
+3. **Partially complete:** ADR-level scenario-family coverage is indexed in the plan and G0 report; a detailed invariant-to-scenario crosswalk, including positive/negative coverage and duplicate consolidation, remains an explicit follow-up.
 4. Prepare F-01–F-11 synthetic fixture specifications; do not load them into a database yet.
 5. Present the P0 scenario approval package for explicit Product Owner review.
 6. Record unresolved product decisions, deployment assumptions, and MVP target-customer questions.
@@ -260,7 +260,8 @@ No code, SQL, schema, ORM, migration, database installation, extension activatio
 ## 15. Approval and status record
 
 - **Plan status:** Proposed for Product Owner review.
-- **Prepared against:** `main` baseline after PR #2, commit `45774f60da2f2578a3e09da554512222febc59f3`.
+- **Prepared against:** `main` baseline after PR #3, commit `5a31e1b5b45eb629f162fec5c437ed1fdc702617`.
+- **G0 status:** Review and documentation corrections prepared; Product Owner acceptance and detailed invariant-to-scenario crosswalk remain pending.
 - **Architectural baseline:** ADR-001–ADR-012, each accepted to its explicitly recorded decision scope.
 - **Scenario approval:** No expansion of existing scenario approvals is implied.
 - **Implementation authorization:** Not granted.
