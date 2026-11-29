@@ -11,7 +11,7 @@
 
 The architecture decision baseline is present for ADR-001–ADR-012 and is accepted at architectural-design level only to the exact decision scope recorded by each ADR. The repository correctly separates architectural acceptance from scenario approval, implementation authorization, test execution, and release authorization.
 
-G0 identified stale status statements and weak traceability links. This change set corrects the confirmed status contradictions and records the remaining work. **G0 is prepared, not passed**: Product Owner acceptance is pending, and the detailed invariant-to-scenario crosswalk remains incomplete.
+G0 identified stale status statements and weak traceability links. This change set corrects the confirmed status contradictions and records the remaining work. **G0 is prepared, not passed**: Product Owner acceptance is pending. The row-level invariant and DAT traceability inventories are now prepared; dedicated scenario design and fixture/evidence contracts remain incomplete.
 
 No application code, SQL source, database schema, migration, deployment configuration, or test implementation was changed. No runtime, integration, security, concurrency, migration, performance, or recovery tests were executed.
 
@@ -60,7 +60,7 @@ A priority label such as P0/P1/P2 is sequencing information, not scenario approv
 
 ## 5. Traceability findings
 
-The detailed first-pass mapping is maintained in the [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md). It maps decision groups—not yet every individual cross-decision invariant—to canonical model sections and scenario families, and records coverage gaps.
+The detailed first-pass mapping is maintained in the [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md). It maps decision groups and now includes a row for each of the 223 formal numbered cross-decision invariants/consistency rules in ADR-001 and ADR-004–ADR-012, five ADR-002 core topology invariants, and all 30 structured DAT matrix source rows. Scenario-family links remain candidate traceability references, not proof of complete scenario coverage.
 
 ### 5.1 What is present
 
@@ -73,12 +73,12 @@ The detailed first-pass mapping is maintained in the [ADR Invariant-to-Scenario 
 
 ### 5.2 Remaining traceability gaps
 
-1. **Invariant-to-scenario crosswalk:** the current readiness table maps ADRs to scenario families, but does not yet provide a complete row for every approved invariant and its positive, negative, conflict, unknown-data, and evidence scenarios.
+1. **Invariant-to-scenario crosswalk:** the row-level source inventory is prepared for all formal invariants; dedicated positive, negative, conflict, unknown-data, authorization, and evidence scenarios are still incomplete.
 2. **DAT-to-owner links:** the DAT matrix maps source requirements to product capabilities and deployment profiles, but does not consistently expose the owning ADR and canonical domain concept as explicit columns for every source row.
-3. **Row-level invariant mapping:** the new crosswalk maps decision groups to scenario families and records direct/partial/indirect/gap status. It does not yet provide a distinct row for every numbered cross-decision invariant; this remains a required refinement.
+3. **Row-level invariant mapping:** complete source-row inventory is now present in crosswalk §6 (223 formal rows plus five ADR-002 core topology rows). The scenario-family links are provisional; one-to-one scenario adequacy and evidence remain open.
 4. **Scenario catalogue consolidation:** DM scenarios are centralized, while ID/SEC/TH/SP/IM/EV/OS/ENT/PM requirements remain primarily in their owning ADRs. The crosswalk links these families without duplicating or redefining their expected outcomes.
 5. **Scenario quality:** each candidate scenario still needs complete preconditions, deterministic fixture references, actor/permission context, authoritative outcome, negative behavior, evidence contract, and versioned approval record required by the readiness plan.
-6. **DAT row-level traceability:** chapter-to-ADR/domain mapping is prepared; individual source rows still need explicit owning ADR, canonical concept, scenario and evidence references where material.
+6. **DAT row-level traceability:** all 30 structured DAT matrix rows now have explicit owning ADR, canonical concept, candidate scenario, fixture, and evidence-class references in crosswalk §10.
 7. **ADR-002/ADR-003 record structure:** their detailed decision briefs remain embedded in the roadmap. Consider standalone ADR files only as a documentation-maintenance improvement; extraction must preserve approved text and must not alter decision semantics.
 
 These gaps are traceability/readiness work. They do not invalidate the recorded architectural approvals and do not authorize implementation or test execution.
@@ -103,12 +103,12 @@ These gaps are traceability/readiness work. They do not invalidate the recorded 
 | G0 criterion | Assessment |
 |---|---|
 | All 12 ADR statuses and scopes reconciled | **Prepared:** status wording reconciled in the index/roadmap; exact authority remains in each ADR. |
-| Canonical model links material concepts to owning ADRs | **Partially met:** the new crosswalk maps decision groups to model sections; per-invariant row-level mapping remains. |
+| Canonical model links material concepts to owning ADRs | **Prepared:** all formal numbered invariant rows and ADR-002 core topology rows are linked to canonical model areas; scenario adequacy remains provisional. |
 | Scenario catalogue status corrected | **Prepared:** stale ADR-005 wording corrected and approval boundaries made explicit. |
 | Open issues and dependencies registered | **Prepared:** remaining gaps and dependency boundaries recorded in this report and crosswalk. |
 | Product Owner accepts G0 report | **Pending.** |
 
-**G0 is not passed.** A first-pass decision-group crosswalk and DAT chapter mapping are prepared. Product Owner acceptance, row-level mapping of every approved cross-decision invariant, DAT source-row traceability, and fixture/evidence contracts remain outstanding. G1 cannot be considered passed until the P0 scenario scope and fixtures are separately reviewed and approved.
+**G0 is not passed.** Row-level traceability inventories are prepared for 223 formal numbered invariants, five ADR-002 core topology invariants, and all 30 structured DAT matrix rows. Product Owner acceptance, dedicated scenario adequacy review, and deterministic fixture/evidence contracts F-01–F-11 remain outstanding. G1 cannot be considered passed until the P0 scenario scope and fixtures are separately reviewed and approved.
 
 ## 8. Explicit non-authorization record
 
@@ -123,8 +123,8 @@ All validation IDs remain specifications until their approval and execution are 
 ## 9. Next actions
 
 1. Product Owner reviews and accepts or returns this G0 report.
-2. Complete row-level ADR invariant → canonical concept → scenario → fixture → evidence mapping, including positive/negative, conflict, unknown-data and authorization coverage.
-3. Extend DAT source-row traceability with owning ADR, canonical concept, scenario and evidence references where material.
+2. Review the completed row-level ADR invariant → canonical concept → candidate scenario → fixture → evidence inventory; resolve any remaining ownership or coverage gaps.
+3. Review the 30-row DAT source mapping and confirm customer-specific assumptions remain non-universal.
 4. Complete per-scenario deterministic synthetic fixture specifications and evidence contracts F-01–F-11.
 5. Prepare the G1 P0 scenario approval package; scenario approval remains a separate Product Owner action.
 6. Seek separate authorization before any implementation or test execution.
