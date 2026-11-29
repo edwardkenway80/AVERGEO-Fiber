@@ -1,6 +1,6 @@
 # AVERGEO Fiber — ADR-010: Offline Synchronization and Conflict Lifecycle
 
-**Status:** Accepted at architectural-design level — D1–D24 and 26 cross-decision invariants approved by Product Owner direction on 2026-11-29; implementation validation deferred.  
+**Status:** Accepted at architectural-design level — D1–D26 and 26 cross-decision invariants approved by Product Owner direction on 2026-11-29; implementation validation deferred.  
 **Priority:** P2  
 **Date:** 2026-11-29  
 **Decision owner:** Product Owner  
