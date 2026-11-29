@@ -1,9 +1,9 @@
 # AVERGEO Fiber — Prioritized Architecture Decision Records
 
-**Status:** Decision backlog; all decisions below remain **Open** unless explicitly updated.  
-**Baseline branch:** `main` (the initial documentation baseline was merged; subsequent changes are recorded through reviewed commits/change sets).  
-**Scope:** Decision planning derived from the canonical domain model.  
-**Important:** This document does not silently approve a design. Each ADR requires an explicit Proposed, Partially accepted, Accepted, Rejected, Superseded, or Deferred decision status before implementation; validation and closure status are tracked separately.
+**Status:** Architecture decision register and roadmap; each ADR's decision-acceptance, validation, and closure states are recorded independently below.  
+**Baseline branch:** `main`.  
+**Scope:** Accepted architectural decisions, open validation obligations, dependencies, and deferred product/implementation work across ADR-001–ADR-012.  
+**Important:** Individual ADR status entries are authoritative. Acceptance at architectural-design level does not mean implementation validation has passed, the ADR is closed, or implementation is authorized.
 
 ## 1. Decision process
 
@@ -506,7 +506,7 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 **Cross-ADR boundaries:** ADR-005 remains the authority for identity, tenant isolation, authorization, privileged administration, and security audit. ADR-006 governs temporal history/retention; ADR-009 governs evidence; ADR-010 governs offline exchange; ADR-012 governs persistence and migrations. Entitlement never replaces those controls.
 
-**Validation boundary:** ENT-001–ENT-030 are future validation requirements, not executed tests. No entitlement service, licensing API, schema, migration, module packaging, signing/key system, or runtime/security/offline/air-gap test is authorized. ADR-011 remains open pending separately authorized implementation validation and evidence review.
+**Validation boundary:** ENT-001–ENT-030 are future validation requirements, not executed tests. No entitlement service, licensing API, schema, migration, module packaging, signing/key system, or runtime/security/offline/air-gap test is authorized. ADR-011 remains accepted at architectural-design level and open for separately authorized implementation validation and evidence review.
 
 ### ADR-012 — Persistence, spatial/graph capabilities and migration strategy
 
@@ -535,16 +535,15 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 **Cross-ADR boundaries:** ADR-001–ADR-004 own domain semantics; ADR-005 owns tenant/security; ADR-006 owns temporal history; ADR-007 owns spatial meaning/CRS/quality; ADR-008 owns ingestion/reconciliation; ADR-009 owns binary evidence storage; ADR-010 owns offline operation; ADR-011 owns modules/entitlements. ADR-012 selects persistence direction and migration governance without redefining those domain contracts.
 
-**Validation boundary:** PM-001–PM-030 are future validation requirements, not executed tests. No database installation, schema/ORM, extension activation, migration tooling, benchmark, backup/restore drill, graph engine, or runtime/conformance testing is authorized. ADR-012 remains open pending separately authorized implementation validation and evidence review.
+**Validation boundary:** PM-001–PM-030 are future validation requirements, not executed tests. No database installation, schema/ORM, extension activation, migration tooling, benchmark, backup/restore drill, graph engine, or runtime/conformance testing is authorized. ADR-012 remains accepted at architectural-design level and open for separately authorized implementation validation and evidence review.
 
-## 4. Approval workflow
+## 4. Approval, validation and closure workflow
 
-For each ADR:
-1. Review the context and decision drivers.
-2. Add concrete alternatives and consequences.
-3. Run the linked domain validation scenarios.
-4. Record the chosen option and rejected alternatives.
-5. Mark the ADR Accepted only after explicit approval.
-6. Update the canonical domain model and traceability matrix if the decision changes their semantics.
+1. Record the decision scope and explicit Product Owner approval; do not infer approval from a draft, recommendation, commit, or merge.
+2. Keep accepted design decisions distinct from implementation validation requirements and execution evidence.
+3. Plan validation scenarios with prerequisites, expected outcomes, evidence, and an explicitly authorized execution scope.
+4. Record each validation result as Not Run, Passed, Failed, or Blocked; a planned scenario is not a test result.
+5. Update the canonical domain model and traceability matrix only when approved decisions change their semantics, and preserve source-study traceability.
+6. Close an ADR only after its separately defined validation/closure criteria have been reviewed and accepted.
 
-**No implementation begins solely because a candidate direction is described here.**
+**No implementation or test execution begins solely because an ADR is accepted or a validation scenario is documented.**

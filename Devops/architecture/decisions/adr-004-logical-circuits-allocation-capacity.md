@@ -2,7 +2,7 @@
 
 **Status:** Accepted at the architectural-design level; implementation validation deferred.  
 **Priority:** P0  
-**Branch:** `foundation/technical-baseline`  
+**Publication branch:** `main`  
 **Decision owner:** Product owner  
 **Decision record scope:** Logical circuits, services, physical-resource mapping, allocation, capacity, protection, lifecycle, change impact, monitoring, external integration, audit, and data integrity.
 
