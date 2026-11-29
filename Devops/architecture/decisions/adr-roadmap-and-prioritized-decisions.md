@@ -34,7 +34,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 | P1 | ADR-007 | Spatial representation, CRS and positional-quality governance | Establishes explicit spatial semantics, transformation provenance and fitness-for-use controls | ADR-001, ADR-005, ADR-006 |
 | P1 | ADR-008 | Import, validation and reconciliation | Governs all external data entering the core | ADR-001, ADR-005, ADR-006, ADR-007 |
 | P1 | ADR-009 | Evidence and file storage abstraction | Required for portable local, air-gapped and cloud operation | ADR-005, ADR-006, ADR-008 |
-| P2 | ADR-010 | Offline synchronization protocol | Complex field behavior; requires authoritative concurrency rules | ADR-005, ADR-006, ADR-008 |
+| P2 | ADR-010 | Offline synchronization and conflict lifecycle | Protects field operations across disconnected and connected workflows | ADR-005, ADR-006, ADR-008, ADR-009 |
 | P2 | ADR-011 | Optional module and edition entitlement boundaries | Avoids coupling optional workflows to core domain | Core ADRs |
 | P2 | ADR-012 | Persistence, spatial/graph capabilities and migration strategy | Selects implementation technologies only after domain semantics | ADR-001–009 |
 
@@ -449,32 +449,35 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ### ADR-010 — Offline synchronization and conflict lifecycle
 
-**Status:** Proposed; decision open.  
-**Context:** Field work may be performed offline. A PWA or local cache alone does not define safe synchronization of authoritative network data.
+**Status:** Accepted at architectural-design level — D1–D26 and 26 cross-decision invariants approved by Product Owner direction on 2026-11-29. Implementation validation remains deferred; ADR closure is pending evidence review.  
+**Detailed decision record:** [ADR-010 — Offline Synchronization and Conflict Lifecycle](adr-010-offline-synchronization-conflict-lifecycle.md)
 
-**Decision drivers**
-- Idempotent operations and resumable batches.
-- Device/user identity and revocation.
-- Version checks, concurrency, tombstones, and conflict classification.
-- No silent last-write-wins for critical topology.
-- Explicit review and approval where required.
+**Accepted architectural baseline**
+1. Offline clients maintain local working state distinct from authoritative server state; sync transmits explicit typed operations, not blind database snapshots.
+2. Each logical operation has a stable opaque idempotency identity distinct from session, batch, domain record, evidence, and acknowledgement identities.
+3. Device/client identity is governed and distinct from user, tenant membership, and service identity.
+4. Offline capabilities are scoped, bounded, and revalidated server-side at synchronization; revoked users/devices or changed permissions cannot commit queued protected operations.
+5. Operation eligibility is declared by type and risk; observations, drafts, proposals, approvals, and online-only actions are distinguished.
+6. Changes to existing records carry base-version/concurrency context; client clocks never establish authoritative transaction order.
+7. Dependencies and ordering are explicit; unresolved required dependencies block affected operations.
+8. Lifecycle distinguishes draft, queued, transmitting, received, validating, accepted, committed, rejected, conflicted, deferred, cancelled, and superseded.
+9. Durable acknowledgements distinguish receipt, validation, acceptance, commit, rejection, conflict, deferral, and retryable transport failure.
+10. Batch outcomes are explicit per operation; atomic groups remain atomic and partial commit is never implicit.
+11. Authoritative effects require current server validation, ADR-008 reconciliation, and domain invariant checks.
+12. Conflicts are classified by concurrency, field, relationship, identity, topology/continuity, allocation, authority, authorization, temporal, spatial, evidence, dependency, tombstone, and schema/policy causes.
+13. No general last-write-wins or blind overwrite; automatic merge is limited to explicitly governed safe semantics.
+14. Conflict resolution is authorized, attributable, reproducible, and preserves original operations and history.
+15. Deletion propagation uses governed tombstones to prevent stale-client resurrection, subject to ADR-006.
+16. Evidence metadata/content transfer follows ADR-009 identity, version, integrity, resumability, access, and retention rules.
+17. Offline working sets/reference data are versioned and freshness-aware; current server policy and references govern commit.
+18. Retry, interruption, replay, and restart preserve operation identity and known outcomes.
+19. Queue, conflict, acknowledgement, snapshot, and tombstone retention/expiry are governed; unresolved work is not silently discarded.
+20. User-visible status distinguishes local progress, server receipt, acceptance, and authoritative commit.
+21. Air-gap package exchange uses the same operation, verification, replay, authorization, and reconciliation rules.
 
-**Options to evaluate**
-1. Operation-based sync with stable client operation IDs, server validation, and explicit conflict resolution.
-2. Whole-record last-write-wins replication.
-3. Manual file export/import without synchronization state.
+**Cross-ADR boundaries:** ADR-005 owns trusted security context and authorization; ADR-006 owns temporal history, provenance, retention, and erasure; ADR-008 owns ingestion, validation, reconciliation, and commit; ADR-009 owns evidence identity, content, integrity, and storage lifecycle. ADR-010 coordinates offline exchange without redefining those responsibilities.
 
-**Initial evaluation direction:** Option 1 is the leading candidate.
-
-**Questions to resolve**
-- What data is eligible for offline editing versus read-only access?
-- How long may offline authorization remain valid?
-- Which conflicts can auto-resolve safely?
-- What is the state machine for queued, uploaded, accepted, rejected, conflicted, and resolved operations?
-- How are attachments and partial acknowledgements synchronized?
-
-**Required evidence:** retry duplicate, interrupted batch, revoked device, stale permission, concurrent topology edit, attachment retry, and conflict approval.
-
+**Validation boundary:** OS-001–OS-030 are future validation requirements, not executed tests. No client implementation, sync engine, API, schema, migration, transport, device-management system, CRDT, automatic-merge implementation, or runtime/security/concurrency testing is authorized. ADR-010 remains open pending separately authorized implementation validation and evidence review.
 ### ADR-011 — Optional modules and edition entitlements
 
 **Status:** Proposed; decision open.  
