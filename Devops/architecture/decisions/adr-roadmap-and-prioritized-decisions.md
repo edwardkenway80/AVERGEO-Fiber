@@ -537,7 +537,24 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 **Validation boundary:** PM-001–PM-030 are future validation requirements, not executed tests. No database installation, schema/ORM, extension activation, migration tooling, benchmark, backup/restore drill, graph engine, or runtime/conformance testing is authorized. ADR-012 remains accepted at architectural-design level and open for separately authorized implementation validation and evidence review.
 
-## 4. Approval, validation and closure workflow
+## 4. Implementation readiness and validation plan
+
+The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). It supplements, and does not replace, the priority order and individual ADRs in this register.
+
+The plan defines:
+- workstreams WS-0 through WS-7, preserving the dependency order and treating ADR-005 security/tenant boundaries as cross-cutting prerequisites;
+- a validation coverage register for ID, DM, SEC, TH, SP, IM, EV, OS, ENT, and PM scenario families;
+- deterministic synthetic fixture packs F-01 through F-11;
+- validation evidence layers L0 through L5;
+- approval gates G0 through G6 from baseline integrity through release authorization;
+- a candidate MVP boundary and deployment-profile validation strategy;
+- accountable roles, risk controls, deliverables, and the immediate documentation-only backlog.
+
+**Current execution state:** G0 is the next planned gate. The plan itself does not mark G0 as passed, approve new scenarios, authorize implementation, authorize test execution, or authorize release. Existing ADR-003 scenario approval remains limited to DM-012–016 and DM-040–047; DM-048 remains proposed. Other validation requirements retain the approval status recorded in their owning ADR/catalogue.
+
+**No code, schema, migration, installation, benchmark, runtime/security test, or production configuration is authorized by the plan.** Each such activity requires its own explicit scope and authorization.
+
+## 5. Approval, validation and closure workflow
 
 1. Record the decision scope and explicit Product Owner approval; do not infer approval from a draft, recommendation, commit, or merge.
 2. Keep accepted design decisions distinct from implementation validation requirements and execution evidence.
