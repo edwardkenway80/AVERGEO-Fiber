@@ -31,6 +31,7 @@ The architecture is intended to support a modular product core, configurable net
 | Cross-ADR consistency review | [Cross-ADR Consistency Review and Documentation Corrections](architecture/cross-adr-consistency-review.md) |
 | ADR-003 validation planning | [ADR-003 Validation & Execution Plan](architecture/adr-003-validation-execution-plan.md) |
 | Traceability and deployment matrix | [DAT Traceability & Deployment Matrix](architecture/dat-traceability-deployment-matrix.md) |
+| Implementation readiness and validation | [Implementation Readiness & Validation Plan](architecture/implementation-readiness-and-validation-plan.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
 | Source GIS study and technical extraction | [Data/GIS Review](../data-gis-review/README.md) |
 
@@ -97,7 +98,7 @@ See [ADR-011](architecture/decisions/adr-011-optional-modules-edition-entitlemen
 
 ## Next architecture work
 
-1. Convert the completed cross-ADR documentation review into a controlled implementation-readiness and validation plan, with explicit owners, prerequisites, evidence, and approval gates.
+1. Execute G0 baseline integrity and traceability under the [Implementation Readiness & Validation Plan](architecture/implementation-readiness-and-validation-plan.md); prepare the scenario-approval package without expanding existing approvals.
 2. Resolve remaining traceability gaps in the canonical domain model and DAT matrix without changing approved ADR semantics implicitly.
 3. Define the commercial edition/module/deployment compatibility matrix as a product release artifact under ADR-011.
 4. Seek separate authorization before any code, schema, migration, installation, benchmark, security test, or runtime validation.
