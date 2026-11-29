@@ -1,7 +1,7 @@
 # AVERGEO Fiber — DAT Traceability & Deployment Applicability Matrix
 
-**Status:** Architecture analysis / proposed product mapping (v0.1)  
-**Branch:** `foundation/technical-baseline`  
+**Status:** Architecture traceability input / proposed product mapping (v0.1); later ADRs establish the accepted product-level decision baseline.  
+**Baseline branch:** `main`  
 **Source document:** `docs/markdown/ANNEXE A – SCHÉMA DES RELATIONS ENTRE ENTITÉS MCD Simplifié.md`  
 **Source blob SHA:** `995f7d219f3eda2ee8c464fa74dd0c77e5e86bfc`  
 **Related baseline:** `Devops/architecture/architecture-foundation-product-capability-map.md`
@@ -118,9 +118,9 @@ The following source statements must not be copied into product marketing, SLAs,
 | Automatic alternate optical route | A graph path may violate optical, capacity, equipment, or operational constraints | Domain constraints, validated topology fixtures, engineering review, and simulation tests |
 | Air-Gapped operation | Offline install, patch, licensing, telemetry, and support processes all matter | Repeatable clean-room install/upgrade and recovery exercises with no outbound access |
 
-## 6. Architecture decisions extracted from the traceability exercise
+## 6. Architecture principles extracted from the traceability exercise
 
-These are proposed decisions for review, not yet final ADR approvals:
+The following items are historical recommendations from the original traceability exercise. Their current authority and disposition are determined by ADR-001–ADR-012; this list is not a competing decision register:
 
 1. Keep one shared domain core and one release line across On-Premises, Cloud SaaS, and Dedicated / Private Cloud.
 2. Start as a modular monolith with explicit module boundaries; extract services only when evidence justifies it.
@@ -133,9 +133,9 @@ These are proposed decisions for review, not yet final ADR approvals:
 9. Keep infrastructure choices behind deployment profiles and avoid cloud-provider or hypervisor dependencies in domain code.
 10. Convert all numeric performance/recovery targets into testable service objectives only after representative benchmarks and recovery drills.
 
-## 7. Gaps and follow-up research
+## 7. Remaining product and validation questions
 
-The DAT is a technical proposal and does not, by itself, settle the following product-wide matters:
+The original DAT is a technical proposal and does not, by itself, settle the following matters. Some architectural questions have since been assigned to and accepted through ADR-001–ADR-012; remaining release, interoperability, evidence, and validation work must be tracked separately:
 
 - The authoritative telecom asset/connectivity information model and its extension strategy.
 - The precise standards and exchange profiles required for interoperability.
@@ -148,12 +148,11 @@ The DAT is a technical proposal and does not, by itself, settle the following pr
 - Commercial edition entitlements (including Pro and Enterprise) and their supported combinations with each deployment model.
 - Quantified workload profiles, scale targets, and acceptance datasets for performance testing.
 
-## 8. Recommended sequence after this matrix
+## 8. Current follow-up sequence
 
-1. Approve or amend the shared-core and three-deployment-model principles.
-2. Define the canonical domain model: physical assets, fibers, splices, logical circuits, lifecycle, and identifiers.
-3. Write ADRs for modularity, tenant isolation, persistence, and deployment packaging.
-4. Define the first release scope around inventory, connectivity, GIS, data quality, audit, and import/export.
-5. Establish representative test datasets and acceptance tests before publishing performance or recovery targets.
+1. Maintain traceability from the DAT source requirements to the canonical domain model and the owning ADRs; do not treat the DAT's customer-specific assumptions as universal product requirements.
+2. Resolve remaining product-release questions, including standards/interoperability profiles, edition/deployment compatibility, supported integrations, and quantified workload profiles.
+3. Define representative synthetic datasets and validation evidence for the accepted architecture; execution requires a separately authorized scope.
+4. Update this matrix only when traceable source interpretation, product scope, or approved ADR semantics change.
 
 **Status reminder:** This matrix is a product architecture interpretation of the source DAT. It is not evidence that any listed feature has been implemented, deployed, or validated.
