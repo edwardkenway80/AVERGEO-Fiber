@@ -28,6 +28,7 @@ The architecture is intended to support a modular product core, configurable net
 | ADR-012 — persistence, spatial/graph capabilities and migration strategy | [ADR-012 — Persistence, Spatial/Graph Capabilities and Migration Strategy](architecture/decisions/adr-012-persistence-spatial-graph-capabilities-and-migration-strategy.md) |
 | Architecture decision register and roadmap | [ADR Roadmap & Prioritized Decisions](architecture/decisions/adr-roadmap-and-prioritized-decisions.md) |
 | Domain validation scenarios | [Domain Validation Scenarios](architecture/domain-validation-scenarios.md) |
+| Cross-ADR consistency review | [Cross-ADR Consistency Review and Documentation Corrections](architecture/cross-adr-consistency-review.md) |
 | ADR-003 validation planning | [ADR-003 Validation & Execution Plan](architecture/adr-003-validation-execution-plan.md) |
 | Traceability and deployment matrix | [DAT Traceability & Deployment Matrix](architecture/dat-traceability-deployment-matrix.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
