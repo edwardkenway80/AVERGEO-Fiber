@@ -248,8 +248,8 @@ Any change to an accepted ADR requires the normal ADR change process. A validati
 The first work package is documentation and acceptance preparation only:
 
 1. **Prepared:** G0 traceability report across ADR-001–ADR-012, the canonical model, the domain scenario catalogue, and the DAT matrix; Product Owner acceptance remains pending.
-2. **Prepared in this change set:** corrected stale ADR-005 approval wording and made scenario approval status explicit without broadening existing approvals.
-3. **Partially complete:** ADR-level scenario-family coverage is indexed in the plan and G0 report; a detailed invariant-to-scenario crosswalk, including positive/negative coverage and duplicate consolidation, remains an explicit follow-up.
+2. **Prepared:** first-pass [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md), including decision-group mapping, canonical domain ownership, scenario references, DAT chapter links, coverage gaps, and fixture/evidence requirements.
+3. **Outstanding:** convert grouped decision mappings into a row-level crosswalk for every approved cross-decision invariant; specify missing positive/negative/conflict/unknown-data cases and complete per-scenario fixture/evidence contracts. No scenario approval is expanded.
 4. Prepare F-01–F-11 synthetic fixture specifications; do not load them into a database yet.
 5. Present the P0 scenario approval package for explicit Product Owner review.
 6. Record unresolved product decisions, deployment assumptions, and MVP target-customer questions.
@@ -261,7 +261,7 @@ No code, SQL, schema, ORM, migration, database installation, extension activatio
 
 - **Plan status:** Proposed for Product Owner review.
 - **Prepared against:** `main` baseline after PR #3, commit `5a31e1b5b45eb629f162fec5c437ed1fdc702617`.
-- **G0 status:** Review and documentation corrections prepared; Product Owner acceptance and detailed invariant-to-scenario crosswalk remain pending.
+- **G0 status:** Review and documentation corrections prepared; first-pass decision-group crosswalk prepared; Product Owner acceptance and row-level cross-decision invariant mapping remain pending.
 - **Architectural baseline:** ADR-001–ADR-012, each accepted to its explicitly recorded decision scope.
 - **Scenario approval:** No expansion of existing scenario approvals is implied.
 - **Implementation authorization:** Not granted.
