@@ -478,54 +478,64 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 **Cross-ADR boundaries:** ADR-005 owns trusted security context and authorization; ADR-006 owns temporal history, provenance, retention, and erasure; ADR-008 owns ingestion, validation, reconciliation, and commit; ADR-009 owns evidence identity, content, integrity, and storage lifecycle. ADR-010 coordinates offline exchange without redefining those responsibilities.
 
 **Validation boundary:** OS-001–OS-030 are future validation requirements, not executed tests. No client implementation, sync engine, API, schema, migration, transport, device-management system, CRDT, automatic-merge implementation, or runtime/security/concurrency testing is authorized. ADR-010 remains open pending separately authorized implementation validation and evidence review.
-### ADR-011 — Optional modules and edition entitlements
+### ADR-011 — Optional modules and edition entitlement boundaries
 
-**Status:** Proposed; decision open.  
-**Context:** Work management, OTDR, analytics, raster, mobile, and 3D extend core data but must not compromise core ownership or create product forks.
+**Status:** Accepted at architectural-design level — D1–D24 and 24 cross-decision invariants approved on 2026-11-29. Implementation validation deferred; ENT-001–ENT-030 are future validation requirements, not executed tests.  
+**Detailed decision record:** [ADR-011 — Optional Modules and Edition Entitlement Boundaries](adr-011-optional-modules-edition-entitlement-boundaries.md)
 
-**Decision drivers**
-- Explicit bounded contexts and dependency contracts.
-- Consistent core semantics across editions.
-- Server-side entitlement enforcement.
-- Optional module absence must not break core workflows.
-- Commercial packaging separated from domain invariants.
+**Approved decision baseline**
+1. One product and one canonical domain model across editions and deployments; commercial packaging cannot redefine domain facts or integrity rules.
+2. Deployment profile, edition, module, entitlement, tenant, organization, user/membership, permission, and deployment-provided capability are distinct dimensions.
+3. A versioned capability catalogue defines stable capability IDs, module ownership, core/optional classification, dependencies, conflicts, version compatibility, deployment constraints, and lifecycle.
+4. Core identity, security, history, integrity, evidence references, export, and migration safeguards are not optional.
+5. Modules are bounded contexts with explicit versioned contracts; modular monolith boundaries do not imply microservices.
+6. Edition bundles are versioned catalogue mappings. Pro and Enterprise remain commercial packages, not domain or security types; the final commercial matrix remains a separate release artifact.
+7. Entitlements are explicit, attributable, tenant/deployment-scoped grants with effective time, expiry/perpetual status, compatibility, constraints, and lifecycle.
+8. Entitlement is independent of ADR-005 authentication, tenant isolation, and authorization. Protected actions require both gates and available deployment capability.
+9. Server-side enforcement covers APIs, jobs, imports, exports, integrations, reports, and offline synchronization; UI hiding is never a security or licensing boundary.
+10. Capability evaluation is deterministic and reports distinct unavailable/denied states. Unknown or unverifiable grants cannot authorize new protected effects.
+11. Mandatory dependencies are explicit, versioned, compatible, and acyclic; product/module/catalogue/API/data versions remain distinct.
+12. Grant issuance, renewal, transfer, suspension, revocation, expiry, and reinstatement are governed and attributable.
+13. Offline and air-gapped deployments can verify signed local grant artifacts under explicit trusted-time, staleness, renewal, and revocation policy.
+14. Expiry and grace behavior are explicit policies, not universal defaults. New optional effects may be blocked without destroying customer data.
+15. Module disablement, downgrade, and decommission preserve data, history, evidence, references, export, and legal-retention obligations.
+16. Customer data portability is independent of continued optional-module entitlement.
+17. Entitlement administration is tenant-safe and subject to privileged-access controls.
+18. Quotas/metering are explicit, deterministic, auditable, and transaction-safe; feature flags remain rollout controls only.
+19. Effective capability state and lifecycle changes are inspectable and audited without disclosing secrets or other tenants' data.
 
-**Options to evaluate**
-1. Modular monolith modules with explicit contracts and server-side entitlements.
-2. Edition-specific forks.
-3. One undifferentiated module with feature hiding only in the UI.
+**Cross-ADR boundaries:** ADR-005 remains the authority for identity, tenant isolation, authorization, privileged administration, and security audit. ADR-006 governs temporal history/retention; ADR-009 governs evidence; ADR-010 governs offline exchange; ADR-012 governs persistence and migrations. Entitlement never replaces those controls.
 
-**Initial evaluation direction:** Option 1 is the leading candidate.
+**Validation boundary:** ENT-001–ENT-030 are future validation requirements, not executed tests. No entitlement service, licensing API, schema, migration, module packaging, signing/key system, or runtime/security/offline/air-gap test is authorized. ADR-011 remains open pending separately authorized implementation validation and evidence review.
 
-**Questions to resolve**
-- Which modules are optional versus core for each release?
-- What dependencies can optional modules add?
-- How are entitlements provisioned in air-gapped installations?
-- How are data retained if a module is disabled or unlicensed?
+### ADR-012 — Persistence, spatial/graph capabilities and migration strategy
 
-**Required evidence:** optional module disabled, entitlement revoked, module upgrade, and core operation without optional module tables/services.
+**Status:** Accepted at architectural-design level — D1–D30 and 30 cross-decision invariants approved on 2026-11-29. Implementation validation deferred; PM-001–PM-030 are future validation requirements, not executed tests.  
+**Detailed decision record:** [ADR-012 — Persistence, Spatial/Graph Capabilities and Migration Strategy](adr-012-persistence-spatial-graph-capabilities-and-migration-strategy.md)
 
-### ADR-012 — Persistence and implementation technology strategy
+**Approved technology and architecture direction**
+1. One canonical relational transactional system of record owns committed domain state; files, caches, graph projections, search indexes, and analytics are not independent authorities.
+2. PostgreSQL is the reference relational platform; PostGIS core is the reference spatial extension. Exact supported versions/extensions require a maintained compatibility matrix and implementation validation.
+3. The initial reference planning target is PostgreSQL 18 with a compatible stable PostGIS 3.7.x release, subject to a fresh security/compatibility review before implementation. This is not a claim of tested compatibility.
+4. Canonical topology remains explicit relational domain records. Core traversal uses governed relational/application queries; geometry never creates connectivity.
+5. pgRouting is optional and workload-dependent. A separate graph database is not in the baseline and requires evidence plus a separate decision.
+6. Large raster, point-cloud, imagery, CAD/BIM, 3D, and evidence payloads follow ADR-009 storage abstractions; relational persistence holds canonical metadata and references.
+7. Tenant isolation applies to primary and derived persistence, spatial/graph queries, caches, jobs, exports, and backups under ADR-005. Physical isolation remains deployment-profile-specific.
+8. Database constraints and domain validation jointly enforce invariants; concurrent identity, topology, connection, and allocation changes require atomic integrity protection.
+9. Temporal persistence is selective under ADR-006; product-wide event sourcing is not required. Security audit, domain history, integration/sync records, and diagnostics remain distinct.
+10. Derived graph/search/spatial/analytical projections are versioned, freshness-aware, and rebuildable. Analytical results do not silently mutate authoritative facts.
+11. Schema/data migrations are versioned, attributable, ordered, preconditioned, restartable where applicable, and postcondition-validated.
+12. Expand–migrate–validate–contract is the default compatible evolution strategy; production recovery prefers governed forward correction over assumed destructive rollback.
+13. Database major upgrades are separate from application schema migrations and require exact extension compatibility review and rehearsal.
+14. Destructive/high-risk migration requires verified backup and tested restore. Tenant, offline-client, and optional-module compatibility is explicit.
+15. Installation, extension, backup, restore, and migration packages must support customer-controlled and air-gapped deployments.
+16. Partitioning, sharding, separate graph/document stores, event brokers, distributed SQL, and microservices require evidence and separate governance where they alter architecture boundaries.
 
-**Status:** Proposed; decision deferred until domain ADRs are stable.  
-**Context:** Technology choices must support the approved domain model and deployment profiles, not dictate domain semantics prematurely.
+**Official technical reference basis:** PostgreSQL's official versioning policy describes a five-year major-version support period; its 2026-11-29 release table identifies PostgreSQL 18/17/16/15 as supported and PostgreSQL 14's final release as 2026-11-12. PostGIS 3.7.0 (released 2026-10-29) documents PostgreSQL 14–19 compatibility. These are dated planning inputs only; supported combinations must be rechecked at implementation/release time. See the detailed ADR for official links and scope notes.
 
-**Decision drivers**
-- Relational integrity and spatial support.
-- Explicit graph traversal and path validation.
-- Pro portability and low operational burden.
-- Enterprise air-gapped packaging.
-- Cloud tenant isolation and operational scale.
-- Migration, backup, restore, and upgrade reliability.
+**Cross-ADR boundaries:** ADR-001–ADR-004 own domain semantics; ADR-005 owns tenant/security; ADR-006 owns temporal history; ADR-007 owns spatial meaning/CRS/quality; ADR-008 owns ingestion/reconciliation; ADR-009 owns binary evidence storage; ADR-010 owns offline operation; ADR-011 owns modules/entitlements. ADR-012 selects persistence direction and migration governance without redefining those domain contracts.
 
-**Options to evaluate**
-- Relational/spatial database with graph traversal implemented in application/domain services.
-- Relational/spatial database plus selected graph extensions.
-- Separate graph store, only if validated requirements justify operational complexity.
-
-**Decision rule:** no graph database, microservice decomposition, Kubernetes dependency, cloud vendor, or database extension is selected by this roadmap. Choose only after representative workload benchmarks, portability tests, and operational evaluation.
-
-**Required evidence:** representative topology query benchmarks, data integrity tests, Pro installation/upgrade/restore, Enterprise disconnected install, Cloud isolation tests, and migration rehearsal.
+**Validation boundary:** PM-001–PM-030 are future validation requirements, not executed tests. No database installation, schema/ORM, extension activation, migration tooling, benchmark, backup/restore drill, graph engine, or runtime/conformance testing is authorized. ADR-012 remains open pending separately authorized implementation validation and evidence review.
 
 ## 4. Approval workflow
 
