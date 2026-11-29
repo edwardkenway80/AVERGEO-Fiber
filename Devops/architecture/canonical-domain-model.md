@@ -66,7 +66,7 @@ Optional capabilities remain separately scoped: incidents and work orders; proje
 - An Enterprise installation may represent multiple organizational units and, if required, multiple organizations within a customer-controlled boundary.
 - Assets may have an owner, operator, maintainer, or responsible organization; these roles are distinct relationships, not interchangeable text labels.
 
-**Provisional security assumption pending ADR-005 approval:** Tenant context is security-critical. Where a tenant boundary applies, it must be resolved from trusted server-side identity and membership context and enforced on every applicable access path. A client-supplied tenant identifier alone is never sufficient authority. The final tenant/organization model and its enforcement design remain proposed until ADR-005 is explicitly approved.
+**Accepted architectural authority — ADR-005:** Tenant context is security-critical. Where a tenant boundary applies, it must be resolved from trusted server-side identity and membership context and enforced on every applicable access path. A client-supplied tenant identifier alone is never sufficient authority. ADR-005 D1–D14 are accepted at architectural-design level; detailed implementation, schema design, and runtime validation remain deferred and unauthorized.
 
 ### 4.2 Asset identity and lifecycle
 
@@ -408,29 +408,29 @@ The domain semantics remain the same across all profiles.
 
 The model must not embed cloud-provider services, local filesystem paths, a specific identity provider, or a specific orchestration platform. Persistence and infrastructure choices belong behind platform contracts and deployment decisions.
 
-## 9. Open decisions requiring ADRs
+## 9. Outstanding domain refinement and validation work
 
-The following are deliberately unresolved:
+The architectural decisions listed below have already been assigned to and accepted through ADR-001–ADR-012, to the exact scope recorded in each decision register. The items in this section are therefore **not open ADR decisions**; they are detailed modelling, validation, implementation-readiness, or product-release tasks that remain subject to separate approval.
 
-1. Implementation/domain validation of the accepted ADR-001 identity, identifier, merge/split, ownership and lifecycle decisions remains deferred; ID-001–ID-018 and DM-001–DM-005 are still proposed validation requirements.
-2. Asset type catalogue governance and extensible attributes.
-3. Temporal-history implementation, valid-time semantics, retention, correction and deletion policy under ADR-006.
-4. Physical graph semantics: nodes, segments, route composition, branching, and cable-to-segment cardinality.
-5. Detailed cable construction catalogues and compatibility-profile governance beyond the approved core endpoint/termination/patching invariants.
-6. Logical circuit/service model, endpoints, protection/diversity, and path versioning.
-7. Canonical allocation ownership and resource exclusivity semantics.
-8. Capacity calculation contract, reserve policy, incomplete-data behavior, and reproducibility.
-9. Tenant and organization isolation strategy across Pro, Enterprise, and Cloud.
-10. Authorization model and trusted actor propagation into audit.
-11. Temporal history, correction, retention, deletion, and legal-hold rules.
-12. CRS registry, accepted transformations, geometry authority, and positional quality.
-13. Import idempotency, reconciliation, partial failure, and rollback behavior.
-14. Offline synchronization protocol, conflict classes, and authoritative merge policy.
-15. File/evidence storage abstraction, integrity, retention, and access control.
-16. Optional module boundaries, edition entitlements, and API contracts.
-17. Supported database/spatial/graph capabilities and migration/versioning strategy.
+1. **Asset Registry — ADR-001:** complete the governed asset-type catalogue, extensible attribute policy, and domain-specific validation of identity, namespace, merge/split, ownership, and lifecycle rules.
+2. **Physical Network — ADR-002:** refine technology-specific topology profiles, node/segment compatibility, representation/version rules, route groups, cable traversal, containment, and As-Built acceptance evidence.
+3. **Optical Connectivity — ADR-003:** refine construction catalogues, actual cable-structure capture, endpoint/interface compatibility profiles, passive-component specifications, and end-to-end tracing acceptance criteria.
+4. **Logical Network and Capacity — ADR-004:** refine logical endpoint catalogues, physical mapping rules, resource classes, capacity policies, protection/diversity constraints, and concurrency acceptance criteria.
+5. **Tenant and Security — ADR-005:** translate accepted tenant, identity, membership, RBAC/ABAC, scope, delegation, service-identity, and audit decisions into implementation-ready contracts; do not weaken the accepted security invariants.
+6. **Temporal Governance — ADR-006:** define domain-specific temporal patterns, reconstruction queries, correction workflows, retention schedules, legal-hold handling, and controlled-erasure policies.
+7. **Spatial Governance — ADR-007:** maintain the CRS registry and supported coordinate-operation profiles; define purpose-specific geometry and positional-quality acceptance profiles.
+8. **Import and Reconciliation — ADR-008:** define source-specific adapters, mapping profiles, staged validation, conflict dispositions, atomicity boundaries, and explicit commit authorization.
+9. **Evidence and Storage — ADR-009:** define storage-adapter profiles, content-security controls, integrity verification points, portability, retention, and unavailable-content behavior.
+10. **Offline Synchronization — ADR-010:** define per-operation offline eligibility, device lifecycle, conflict contracts, package exchange, and air-gap operational procedures.
+11. **Modules and Entitlements — ADR-011:** complete the commercial edition/module/deployment compatibility matrix and versioned capability catalogue without making core safeguards optional.
+12. **Persistence and Migration — ADR-012:** validate the supported PostgreSQL/PostGIS compatibility matrix, relational graph workload, migration tooling, backup/restore, and customer-controlled deployment procedures before selecting implementation details.
 
-ADR sequencing should prioritize identity/lifecycle, physical graph and connectivity, logical mapping/allocation, tenant/security/audit, and spatial/data governance before implementation.
+### 9.1 Traceability and approval boundary
+
+- The owning ADR is authoritative for each accepted domain rule; this conceptual model is a navigable synthesis, not a competing decision register.
+- Scenario families and their current approval state are recorded in the Implementation Readiness & Validation Plan and the owning ADRs. Only DM-012–DM-016 and DM-040–DM-047 have explicit scenario approval; all other scenarios remain proposed/future requirements unless a separate approval record states otherwise.
+- The remaining per-invariant-to-scenario crosswalk and evidence mapping are tracked as G0 traceability work. Their absence does not authorize implementation or scenario execution.
+- Product-release choices, including commercial edition combinations, customer-specific profiles, and quantified workload targets, remain separate release decisions.
 
 ## 10. Relationship to source review and known risks
 
