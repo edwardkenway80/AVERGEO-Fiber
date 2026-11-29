@@ -33,7 +33,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 | P1 | ADR-006 | Temporal history and provenance | Enables reconstruction, correction and trusted lineage | ADR-001, ADR-005 |
 | P1 | ADR-007 | Spatial representation, CRS and positional-quality governance | Establishes explicit spatial semantics, transformation provenance and fitness-for-use controls | ADR-001, ADR-005, ADR-006 |
 | P1 | ADR-008 | Import, validation and reconciliation | Governs all external data entering the core | ADR-001, ADR-005, ADR-006, ADR-007 |
-| P1 | ADR-009 | Evidence and file storage abstraction | Required for portable local, air-gapped and cloud operation | ADR-005, ADR-006 |
+| P1 | ADR-009 | Evidence and file storage abstraction | Required for portable local, air-gapped and cloud operation | ADR-005, ADR-006, ADR-008 |
 | P2 | ADR-010 | Offline synchronization protocol | Complex field behavior; requires authoritative concurrency rules | ADR-005, ADR-006, ADR-008 |
 | P2 | ADR-011 | Optional module and edition entitlement boundaries | Avoids coupling optional workflows to core domain | Core ADRs |
 | P2 | ADR-012 | Persistence, spatial/graph capabilities and migration strategy | Selects implementation technologies only after domain semantics | ADR-001–009 |
@@ -426,30 +426,26 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ### ADR-009 — Evidence and file storage abstraction
 
-**Status:** Proposed; decision open.  
-**Context:** Attachments and evidence must work in local, air-gapped, and cloud deployments without embedding filesystem paths or one cloud vendor.
+**Status:** Accepted at architectural-design level — D1–D24 and 26 cross-decision invariants approved by Product Owner direction on 2026-11-29. Implementation validation remains deferred; ADR closure is pending evidence review.  
+**Detailed decision record:** [ADR-009 — Evidence and File Storage Abstraction](adr-009-evidence-file-storage-abstraction.md)
 
-**Decision drivers**
-- Portable storage contract and deployment adapters.
-- Integrity, access control, retention, and backup.
-- Large files and resumable transfer where needed.
-- Metadata/provenance separate from binary storage.
-- Air-gapped operation without mandatory external services.
+**Accepted architectural baseline**
+1. Evidence Record identity, Evidence Version identity, binary bytes, content digest, filename, external URL, and storage locator are distinct concepts. Evidence identifiers are stable and opaque.
+2. Governed evidence metadata and business relationships remain authoritative in the product domain; binary persistence is delegated through a deployment-neutral storage contract.
+3. Storage adapters may support local managed filesystems, customer-managed storage, object storage, optional cloud adapters, and controlled offline media. No cloud vendor is mandatory.
+4. Storage paths, object keys, and temporary access URLs are adapter details, never durable domain identity. Access links are scoped and temporary.
+5. Finalized Evidence Versions are immutable. Replacement creates a new version/record, and approval remains attached to the exact version reviewed.
+6. Content deduplication is an optimization only; it cannot collapse evidence identities, retention obligations, authorization boundaries, or leak cross-tenant content existence.
+7. Cryptographic integrity checks use explicit algorithm identifiers and lifecycle verification. Integrity is not proof of authenticity, truth, or legal admissibility.
+8. Upload, inspection, quarantine, technical validation, business review, approval, archival, and disposition are distinct lifecycle states and decisions.
+9. Content type and structure are validated defensively; declared MIME type and filename extension are not trusted. Required inspection unavailable is not treated as passed.
+10. Evidence relationships are typed and governed. Attachment alone does not prove a fact or create an Asset, topology, optical, circuit, or operational relationship.
+11. Original content and derivatives remain distinguishable with derivation provenance. Large-file/resumable transfer and metadata/content consistency are explicit.
+12. Tenant-safe authorization and security audit apply to every operation and adapter. Backup, restore, migration, retention, legal hold, and external references preserve the ADR-006 obligations.
 
-**Options to evaluate**
-1. Platform storage interface with local filesystem and object-storage adapters.
-2. Direct filesystem paths embedded in domain records.
-3. Mandatory cloud object-storage dependency.
+**Cross-ADR boundaries:** ADR-005 owns tenant/security context and security audit; ADR-006 owns temporal provenance, retention, legal hold, and disposition; ADR-008 owns ingestion and reconciliation; ADR-009 owns evidence identity, versioning, binary content abstraction, integrity, and storage lifecycle.
 
-**Initial evaluation direction:** Option 1 is the leading candidate.
-
-**Questions to resolve**
-- What metadata is authoritative in the domain store?
-- How are hashes, MIME/type validation, malware scanning, and retention handled?
-- How are files linked to assets, work, approvals, and audit?
-- What are backup, restore, export, and legal-hold semantics?
-
-**Required evidence:** local-only install, disconnected enterprise install, file integrity failure, unauthorized access, backup/restore, and large attachment transfer.
+**Validation boundary:** EV-001–EV-030 are future validation requirements, not executed tests. No storage adapter, API, schema, migration, vendor selection, security configuration, backup/restore test, migration test, or runtime validation is authorized. ADR-009 remains open pending separately authorized implementation validation and evidence review.
 
 ### ADR-010 — Offline synchronization and conflict lifecycle
 
