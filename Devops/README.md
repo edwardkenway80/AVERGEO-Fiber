@@ -33,6 +33,7 @@ The architecture is intended to support a modular product core, configurable net
 | Traceability and deployment matrix | [DAT Traceability & Deployment Matrix](architecture/dat-traceability-deployment-matrix.md) |
 | Implementation readiness and validation | [Implementation Readiness & Validation Plan](architecture/implementation-readiness-and-validation-plan.md) |
 | G0 baseline integrity and traceability | [G0 Baseline Integrity & Traceability Report](architecture/g0-baseline-integrity-traceability-report.md) |
+| ADR invariant-to-scenario crosswalk | [ADR Invariant-to-Scenario Traceability Crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
 | Source GIS study and technical extraction | [Data/GIS Review](../data-gis-review/README.md) |
 
@@ -99,8 +100,8 @@ See [ADR-011](architecture/decisions/adr-011-optional-modules-edition-entitlemen
 
 ## Next architecture work
 
-1. Obtain Product Owner acceptance of the [G0 Baseline Integrity & Traceability Report](architecture/g0-baseline-integrity-traceability-report.md); complete the detailed invariant-to-scenario crosswalk without expanding existing approvals.
-2. Prepare the G1 P0 scenario-approval package and deterministic synthetic fixtures; approval remains a separate Product Owner action.
+1. Obtain Product Owner acceptance of the [G0 Baseline Integrity & Traceability Report](architecture/g0-baseline-integrity-traceability-report.md) and the first-pass [ADR invariant-to-scenario crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md).
+2. Complete row-level cross-decision invariant mapping and scenario fixture/evidence contracts; prepare the G1 P0 scenario-approval package without expanding existing approvals.
 3. Define the commercial edition/module/deployment compatibility matrix as a product release artifact under ADR-011.
 4. Seek separate authorization before any code, schema, migration, installation, benchmark, security test, or runtime validation.
 
