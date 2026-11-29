@@ -1,6 +1,6 @@
 # AVERGEO Fiber — Domain Validation Scenario Catalogue
 
-**Status:** Proposed domain-validation catalogue (v0.1); only ADR-003 scenarios DM-012–016 and DM-040–047 are conceptually approved; remaining scenarios are not explicitly approved; execution pending  
+**Status:** Proposed domain-validation catalogue (v0.2); only ADR-003 scenarios DM-012–016 and DM-040–047 have explicit Product Owner approval; all other scenarios remain proposed/future requirements unless separately approved; no scenarios executed.  
 **Purpose:** Validate canonical domain rules and future ADR choices before schema or application implementation.  
 **Implementation status:** Scenarios are specified, not executed.
 
@@ -346,20 +346,20 @@ The following ID scenarios are proposed design-validation requirements reference
 |---|---|---|---|
 | ID-001–018 | Proposed identity, identifier namespace, merge/split, ownership and lifecycle coverage | ADR-001, ADR-005, ADR-006, ADR-008 | P0 — proposed, approval pending |
 | DM-001–005 | Existing core identity and lifecycle smoke scenarios | ADR-001, ADR-006 | P0 — proposed, approval pending |
-| DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 |
+| DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 — proposed; approval pending |
 | DM-012–016, DM-040–047 | Cable structure, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 — conceptually approved |
 | DM-048 | Fiber identity and identification-attribute stability | ADR-003 | P0 — proposed; approval pending |
-| DM-017–023 | Logical mapping and capacity | ADR-004 | P0 |
-| DM-024–029 | Cross-domain tenant, organization, audit, and entitlement smoke scenarios | ADR-005, ADR-011 | P0 |
-| SEC-001–022 | Detailed tenant membership, scope, protected actions, delegation, machine identity, context propagation, privileged access, and security audit scenarios | ADR-005 | P0 |
-| DM-030–034 | Spatial data and imports | ADR-007, ADR-008 | P1 |
-| DM-035–036 | History and evidence | ADR-006, ADR-009 | P1 |
-| DM-037–039 | Offline synchronization | ADR-010 | P2 |
+| DM-017–023 | Logical mapping and capacity | ADR-004 | P0 — proposed; approval pending |
+| DM-024–029 | Cross-domain tenant, organization, audit, and entitlement smoke scenarios | ADR-005, ADR-011 | P0 — proposed; approval pending |
+| SEC-001–022 | Detailed tenant membership, scope, protected actions, delegation, machine identity, context propagation, privileged access, and security audit scenarios | ADR-005 | P0 — future requirements; approval pending |
+| DM-030–034 | Spatial data and imports | ADR-007, ADR-008 | P1 — proposed; approval pending |
+| DM-035–036 | History and evidence | ADR-006, ADR-009 | P1 — proposed; approval pending |
+| DM-037–039 | Offline synchronization | ADR-010 | P2 — proposed; approval pending |
 
 ## 10. Exit criteria before implementation
 
 The core domain design is ready to move toward logical data modelling only when:
-- Every P0 ADR has an explicit decision status and recorded consequences; unresolved P0 decisions are approved or explicitly deferred with scope and rationale. In the current baseline, ADR-001 is accepted at design level but its validation scenarios remain proposed and unexecuted; ADR-005 remains proposed, so this gate is not yet satisfied.
+- Every P0 ADR has an explicit decision status and recorded consequences; unresolved P0 decisions are approved or explicitly deferred with scope and rationale. ADR-001–ADR-005 have accepted architectural decisions to their recorded scopes. Their validation scenarios remain proposed and unexecuted except for the explicitly approved ADR-003 subset. Scenario approval and implementation validation remain separate outstanding gates.
 - All P0 scenarios have testable acceptance criteria and synthetic fixtures.
 - No-path, broken continuity, conflicting allocation, and cross-tenant access fail safely.
 - The authoritative source of allocation and connectivity is unambiguous.
