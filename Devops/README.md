@@ -19,6 +19,8 @@ The architecture is intended to support a modular product core, configurable net
 | ADR-008 — import, validation and reconciliation | [ADR-008 — Import, Validation and Reconciliation](architecture/decisions/adr-008-import-validation-reconciliation.md) |
 | ADR-009 — evidence and file storage abstraction | [ADR-009 — Evidence and File Storage Abstraction](architecture/decisions/adr-009-evidence-file-storage-abstraction.md) |
 | ADR-010 — offline synchronization and conflict lifecycle | [ADR-010 — Offline Synchronization and Conflict Lifecycle](architecture/decisions/adr-010-offline-synchronization-conflict-lifecycle.md) |
+| ADR-011 — optional modules and edition entitlement boundaries | [ADR-011 — Optional Modules and Edition Entitlement Boundaries](architecture/decisions/adr-011-optional-modules-edition-entitlement-boundaries.md) |
+| ADR-012 — persistence, spatial/graph capabilities and migration strategy | [ADR-012 — Persistence, Spatial/Graph Capabilities and Migration Strategy](architecture/decisions/adr-012-persistence-spatial-graph-capabilities-and-migration-strategy.md) |
 | Architecture decision register and roadmap | [ADR Roadmap & Prioritized Decisions](architecture/decisions/adr-roadmap-and-prioritized-decisions.md) |
 | Domain validation scenarios | [Domain Validation Scenarios](architecture/domain-validation-scenarios.md) |
 | ADR-003 validation planning | [ADR-003 Validation & Execution Plan](architecture/adr-003-validation-execution-plan.md) |
@@ -44,6 +46,8 @@ The following status reflects the decisions recorded in the architecture documen
 | ADR-008 | Import, validation and reconciliation | **Accepted at architectural-design level: D1–D24 and 26 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. IM-001–IM-030 are future validation requirements, not executed tests. |
 | ADR-009 | Evidence and file storage abstraction | **Accepted at architectural-design level: D1–D24 and 26 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. EV-001–EV-030 are future validation requirements, not executed tests. |
 | ADR-010 | Offline synchronization and conflict lifecycle | **Accepted at architectural-design level: D1–D26 and 26 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. OS-001–OS-030 are future validation requirements, not executed tests. |
+| ADR-011 | Optional modules and edition entitlement boundaries | **Accepted at architectural-design level: D1–D24 and 24 cross-decision invariants approved on 2026-11-29.** Implementation validation remains deferred and is not authorized. ENT-001–ENT-030 are future validation requirements, not executed tests. |
+| ADR-012 | Persistence, spatial/graph capabilities and migration strategy | **Accepted at architectural-design level: D1–D30 and 30 cross-decision invariants approved on 2026-11-29.** PostgreSQL + PostGIS is the reference technology direction; implementation validation remains deferred and is not authorized. PM-001–PM-030 are future validation requirements, not executed tests. |
 
 For exact decision wording, boundaries, assumptions, and validation requirements, consult each ADR.
 
@@ -61,9 +65,11 @@ Dedicated / Private Cloud describes environment dedication and isolation; it doe
 
 ### Product editions
 
-**Pro** and **Enterprise** are candidate commercial editions, not deployment models. The complete compatibility matrix, feature boundaries, licensing, and subscription terms remain open for product and commercial definition. Do not assume that every edition is available under every deployment model.
+**Pro** and **Enterprise** are candidate commercial editions, not deployment models. ADR-011 establishes the architectural entitlement model: one canonical domain core, versioned capability catalogue, explicit tenant/deployment-scoped grants, independent server-side authorization, and governed module lifecycle/data preservation. The final commercial feature matrix, supported edition/deployment combinations, prices, and subscription terms remain separate product/commercial release decisions. Do not assume that every edition is available under every deployment model.
 
-See the [Architecture Foundation & Product Capability Map](architecture/architecture-foundation-product-capability-map.md) and [DAT Traceability & Deployment Matrix](architecture/dat-traceability-deployment-matrix.md).
+Edition/module availability cannot weaken core identity, security, domain integrity, history, evidence preservation, export, or migration safeguards. Entitlement does not replace ADR-005 authorization.
+
+See [ADR-011](architecture/decisions/adr-011-optional-modules-edition-entitlement-boundaries.md), [Architecture Foundation & Product Capability Map](architecture/architecture-foundation-product-capability-map.md), and [DAT Traceability & Deployment Matrix](architecture/dat-traceability-deployment-matrix.md).
 
 ## Engineering and documentation governance
 
@@ -79,15 +85,16 @@ See the [Architecture Foundation & Product Capability Map](architecture/architec
 
 - The initial architecture and technical-planning documentation baseline was merged into **main** through [PR #1](https://github.com/edwardkenway80/AVERGEO-Fiber/pull/1).
 - Merge commit: 27f5ab21002a28a44aadaf6d50a7cdb630656aaa.
-- The initial merge established a documentation and architecture baseline. ADR-001 (D1–D12), ADR-005 (D1–D14), ADR-006 (D1–D20 plus 24 cross-decision invariants), ADR-007 (D1–D20 plus 24 cross-decision invariants), and ADR-008 (D1–D24 plus 26 cross-decision invariants), and ADR-009 (D1–D24 plus 26 cross-decision invariants), and ADR-010 (D1–D26 plus 26 cross-decision invariants) have subsequently been accepted at architectural-design level on 2026-11-29. Their implementation validation remains deferred; no implementation authorization is implied.
+- The initial merge established a documentation and architecture baseline. ADR-001 (D1–D12), ADR-005 (D1–D14), ADR-006 (D1–D20 plus 24 cross-decision invariants), ADR-007 (D1–D20 plus 24 cross-decision invariants), ADR-008 (D1–D24 plus 26 cross-decision invariants), ADR-009 (D1–D24 plus 26 cross-decision invariants), ADR-010 (D1–D26 plus 26 cross-decision invariants), ADR-011 (D1–D24 plus 24 cross-decision invariants), and ADR-012 (D1–D30 plus 30 cross-decision invariants) have subsequently been accepted at architectural-design level on 2026-11-29. Their implementation validation remains deferred; no implementation authorization is implied.
 - The baseline is documentation and planning. No production application implementation, database schema, migrations, CI validation, or runtime test execution is claimed by this status.
 - Static/document review must not be described as successful runtime or integration testing. Validation scenarios are planned specifications until executed and evidenced.
 
 ## Next architecture work
 
-1. Continue the prioritized architecture decision roadmap with ADR-011 — Optional Modules and Edition Entitlements.
-2. Define the product-edition and deployment-model compatibility matrix and its commercial boundaries.
-3. Keep implementation authorization separate from design approval; define and execute validation only after the relevant implementation scope is explicitly authorized.
+1. Perform a cross-ADR consistency and traceability review across ADR-001–ADR-012, the canonical domain model, and the deployment/traceability matrix.
+2. Prepare a separately scoped implementation-readiness and validation plan, prioritizing tenant/security, identity, topology/optical integrity, temporal/spatial semantics, and migration safety.
+3. Define the commercial edition/module/deployment compatibility matrix as a product release artifact under ADR-011.
+4. Keep implementation authorization separate from design approval; no code, schema, migration, installation, benchmark, or runtime validation is authorized by ADR acceptance.
 
 ## Source-study boundary
 
