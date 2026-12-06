@@ -24,7 +24,7 @@ The approval preserves the existing ADR-003 approval and expands the P0 scenario
 | DM-040–DM-047 | FiberEnd occupancy, typed ports, patching, connector mating, cross-connection, passive paths, measurement separation and ribbon splicing | F-03, F-06, F-08 | Previously approved under ADR-003; reaffirmed |
 | DM-048 | Fiber identity independent of identification attributes | F-03, F-06 | Approved |
 
-**Approved scenario count:** 35 catalogue scenarios (DM-001–DM-029 = 29; DM-040–DM-048 = 9, with DM-030–DM-039 excluded; total 38? See clarification below).
+**Approved scenario count:** 38 distinct catalogue scenarios (DM-001–DM-029 = 29; DM-040–DM-048 = 9, with DM-030–DM-039 excluded; total 38? See clarification below).
 
 **Count clarification:** The approved ranges comprise 11 scenarios (DM-001–011), 13 scenarios (DM-012–016 = 5 and DM-040–047 = 8), 13 scenarios (DM-017–029), and 1 scenario (DM-048), for **38 distinct scenarios**. DM-012–DM-016 and DM-040–DM-047 were already approved; the newly approved additions are DM-001–DM-011, DM-017–DM-029, and DM-048 (25 additions).
 
