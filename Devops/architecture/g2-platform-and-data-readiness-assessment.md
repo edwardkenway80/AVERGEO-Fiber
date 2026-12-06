@@ -67,14 +67,15 @@ G2 must state which profiles are intended for the first product release and whic
 
 ## 5. Data governance and ownership deliverables
 
-Before G2 passage, create and review the following registers (they may be separate documents or controlled sections in this dossier):
+The controlled working registers are maintained in [G2 Governance Registers v0.1.0](g2-governance-registers.md). They cover:
+1. Data-domain authority and correction/commit roles.
+2. Candidate data classification vocabulary and handling questions; no final sensitivity labels assigned.
+3. Record-class retention/disposition schedules; no durations invented.
+4. Spatial CRS, coordinate-operation and positional-quality governance.
+5. Field-level integration authority and system-of-record contracts.
+6. Deployment responsibility questions across all five planning profiles.
 
-1. **Data domain authority register:** canonical domain, accountable owner, authoritative source, allowed writers, correction authority, import authority, and downstream consumers.
-2. **Data classification register:** operational, personal, security-sensitive, commercial, geospatially sensitive, evidence, and public/reference data classes; classification must be confirmed by the Product Owner and relevant customer/jurisdiction owners.
-3. **Retention and disposition register:** retention trigger, duration owner, legal-hold handling, deletion/erasure constraints, export obligations, and evidence of disposition. Do not invent universal retention periods.
-4. **Spatial governance register:** accepted CRS catalogue ownership, coordinate-operation provenance, accuracy/uncertainty acceptance authority, and jurisdiction-specific requirements.
-5. **Integration authority register:** system-of-record per field/domain, source precedence, conflict resolution, idempotency, replay and reconciliation ownership.
-6. **Deployment responsibility matrix:** platform operator, customer administrator, asset owner, network operator, security owner, backup/recovery owner, and support authority per profile.
+**Status:** DRAFT. These registers identify governing roles and unresolved decisions but do not assign named customer authorities, approve data classifications, set retention durations, choose integrations, or select deployment profiles. Product Owner and customer/jurisdiction decisions remain open. See G2-PO-01–G2-PO-10 in the register.
 
 ## 6. Database and platform compatibility evidence requirements
 
