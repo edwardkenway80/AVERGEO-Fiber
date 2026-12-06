@@ -37,6 +37,7 @@ The architecture is intended to support a modular product core, configurable net
 | G1 P0 scenario scope approval | [G1 P0 Scenario Scope Approval](architecture/g1-p0-scenario-scope-approval.md) |
 | G1 P0 scenario specification | [G1 P0 Scenario Specification v1.0.0](architecture/g1-p0-scenario-specification.md) |
 | G2 platform and data readiness | [G2 Platform and Data Readiness Assessment](architecture/g2-platform-and-data-readiness-assessment.md) |
+| G2 governance registers | [G2 Governance Registers v0.1.0](architecture/g2-governance-registers.md) |
 | ADR invariant-to-scenario crosswalk | [ADR Invariant-to-Scenario Traceability Crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
 | Source GIS study and technical extraction | [Data/GIS Review](../data-gis-review/README.md) |
