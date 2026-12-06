@@ -11,7 +11,7 @@
 
 The architecture decision baseline is present for ADR-001–ADR-012 and is accepted at architectural-design level only to the exact decision scope recorded by each ADR. The repository correctly separates architectural acceptance from scenario approval, implementation authorization, test execution, and release authorization.
 
-G0 identified stale status statements and weak traceability links. This change set corrects the confirmed status contradictions and records the remaining work. **G0 is prepared, not passed**: Product Owner acceptance is pending. The row-level invariant and DAT traceability inventories are now prepared; dedicated scenario design and fixture/evidence contracts remain incomplete.
+G0 identified stale status statements and weak traceability links. This change set corrects the confirmed status contradictions and records the remaining work. **G0 is prepared, not passed**: Product Owner acceptance is pending. The row-level invariant and DAT traceability inventories and pack-level F-01–F-11 fixture/evidence contracts are now prepared; dedicated scenario design, exact fixture-version pinning, and scenario-specific evidence assertions remain incomplete.
 
 No application code, SQL source, database schema, migration, deployment configuration, or test implementation was changed. No runtime, integration, security, concurrency, migration, performance, or recovery tests were executed.
 
@@ -74,7 +74,7 @@ The detailed first-pass mapping is maintained in the [ADR Invariant-to-Scenario 
 ### 5.2 Remaining traceability gaps
 
 1. **Invariant-to-scenario crosswalk:** the row-level source inventory is prepared for all formal invariants; dedicated positive, negative, conflict, unknown-data, authorization, and evidence scenarios are still incomplete.
-2. **DAT-to-owner links:** the DAT matrix maps source requirements to product capabilities and deployment profiles, but does not consistently expose the owning ADR and canonical domain concept as explicit columns for every source row.
+2. **DAT-to-owner links:** all 30 structured DAT source rows now have explicit owning ADR, canonical domain concept, candidate scenario, fixture-pack, and evidence-class links in crosswalk §10; the Product Owner should review the interpretation and non-universal customer assumptions.
 3. **Row-level invariant mapping:** complete source-row inventory is now present in crosswalk §6 (223 formal rows plus five ADR-002 core topology rows). The scenario-family links are provisional; one-to-one scenario adequacy and evidence remain open.
 4. **Scenario catalogue consolidation:** DM scenarios are centralized, while ID/SEC/TH/SP/IM/EV/OS/ENT/PM requirements remain primarily in their owning ADRs. The crosswalk links these families without duplicating or redefining their expected outcomes.
 5. **Scenario quality:** each candidate scenario still needs complete preconditions, actor/permission context, authoritative outcome, negative behavior, and a versioned approval record. The F-01–F-11 pack-level fixture/evidence contracts are now prepared; exact scenario-to-fixture version pinning and scenario-specific evidence assertions remain to be completed during G1 scenario specification.
@@ -123,7 +123,7 @@ All validation IDs remain specifications until their approval and execution are 
 ## 9. Next actions
 
 1. Product Owner reviews and accepts or returns this G0 report.
-2. Review the completed row-level ADR invariant → canonical concept → candidate scenario → fixture → evidence inventory; resolve any remaining ownership or coverage gaps.
+2. Review the completed row-level ADR invariant → canonical concept → candidate scenario → fixture → evidence inventory, including the corrected DAT-to-fixture allocations; resolve any remaining ownership or coverage gaps.
 3. Review the 30-row DAT source mapping and confirm customer-specific assumptions remain non-universal.
 4. Review the prepared [F-01–F-11 Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md), then pin exact fixture versions and evidence assertions to each P0 scenario.
 5. Prepare the G1 P0 scenario approval package; scenario approval remains a separate Product Owner action.
