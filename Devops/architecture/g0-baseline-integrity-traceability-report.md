@@ -1,6 +1,6 @@
 # AVERGEO Fiber — G0 Baseline Integrity & Traceability Report
 
-**Status:** Prepared for Product Owner review; G0 is not yet passed.  
+**Status:** Accepted by Product Owner; G0 passed on 2026-12-06.  
 **Review date:** 2026-11-29  
 **Reviewed branch:** `main`  
 **Baseline commit:** `5a31e1b5b45eb629f162fec5c437ed1fdc702617` (PR #3 merge)  
@@ -11,7 +11,7 @@
 
 The architecture decision baseline is present for ADR-001–ADR-012 and is accepted at architectural-design level only to the exact decision scope recorded by each ADR. The repository correctly separates architectural acceptance from scenario approval, implementation authorization, test execution, and release authorization.
 
-G0 identified stale status statements and weak traceability links. This change set corrects the confirmed status contradictions and records the remaining work. **G0 is prepared, not passed**: Product Owner acceptance is pending. The row-level invariant and DAT traceability inventories and pack-level F-01–F-11 fixture/evidence contracts are now prepared; dedicated scenario design, exact fixture-version pinning, and scenario-specific evidence assertions remain incomplete.
+G0 identified stale status statements and weak traceability links. This change set corrects the confirmed status contradictions and records the remaining work. The Product Owner accepted the completed baseline integrity package on 2026-12-06. Scenario-level design, exact fixture dataset releases, and scenario-specific evidence assertions remain G1 work and do not invalidate the accepted documentation baseline.
 
 No application code, SQL source, database schema, migration, deployment configuration, or test implementation was changed. No runtime, integration, security, concurrency, migration, performance, or recovery tests were executed.
 
@@ -106,7 +106,7 @@ These gaps are traceability/readiness work. They do not invalidate the recorded 
 | Canonical model links material concepts to owning ADRs | **Prepared:** all formal numbered invariant rows and ADR-002 core topology rows are linked to canonical model areas; scenario adequacy remains provisional. |
 | Scenario catalogue status corrected | **Prepared:** stale ADR-005 wording corrected and approval boundaries made explicit. |
 | Open issues and dependencies registered | **Prepared:** remaining gaps and dependency boundaries recorded in this report and crosswalk. |
-| Product Owner accepts G0 report | **Pending.** |
+| Product Owner accepts G0 report | **Accepted 2026-12-06**; G0 passed. |
 
 **G0 — ACCEPTED / PASSED by Product Owner on 2026-12-06.** The acceptance covers the reconciled ADR-001–ADR-012 baseline; row-level traceability for 223 formal numbered invariants, five ADR-002 core topology invariants, and all 30 structured DAT matrix rows; and the F-01–F-11 pack-level fixture/evidence specification v1.0.0. The Product Owner's acceptance is recorded in G1-P0-APPROVAL-001 and this status record. This is a documentation-baseline gate only. G1 P0 scope is approved separately, but G1 itself remains open pending scenario-level decomposition, fixture dataset releases, and evidence assertions.
 
@@ -122,7 +122,7 @@ All validation IDs remain specifications until their approval and execution are 
 
 ## 9. Next actions
 
-1. Product Owner reviews and accepts or returns this G0 report.
+1. **Completed:** Product Owner accepted this G0 report on 2026-12-06.
 2. **Accepted:** Product Owner accepted G0 on 2026-12-06 after review of the row-level ADR invariant → canonical concept → candidate scenario → fixture → evidence inventory, corrected DAT-to-fixture allocations, and F-01–F-11 contract v1.0.0.
 3. Review the 30-row DAT source mapping and confirm customer-specific assumptions remain non-universal.
 4. **Accepted at pack-contract level:** [F-01–F-11 Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md) v1.0.0. Scenario-specific seed subsets and evidence assertions remain G1 completion work.
