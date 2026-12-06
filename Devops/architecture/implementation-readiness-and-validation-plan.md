@@ -1,7 +1,7 @@
 # AVERGEO Fiber — Implementation Readiness & Validation Plan
 
-**Status:** Proposed execution-governance plan; prepared against `main` after PR #2.  
-**Baseline commit:** `45774f60da2f2578a3e09da554512222febc59f3`  
+**Status:** Product Owner-approved execution-governance plan; G0 and G1 documentation/domain-acceptance gates passed on 2026-12-06. G1-P0-SPEC-001 v1.0.0 is the accepted scenario baseline; all 78 scenario records remain Not Run. Synchronized through PR #4.  
+**Baseline commit:** `5a31e1b5b45eb629f162fec5c437ed1fdc702617`  
 **Plan date:** 2026-11-29  
 **Scope:** ADR-001–ADR-012, canonical domain model, domain-validation catalogue, DAT traceability matrix, and DevOps governance index.  
 **Purpose:** Establish an evidence-led path from accepted architectural decisions to implementation readiness, controlled implementation, verification, and release.  
@@ -40,7 +40,7 @@ The next work is therefore governed readiness and validation planning, not immed
 |---|---|---|
 | ADR-001–ADR-012 | Architectural decisions accepted to each ADR's recorded scope | Implementation/domain validation deferred |
 | Canonical domain model | Cross-ADR conceptual model exists | Traceability and completeness review required |
-| Domain validation catalogue | DM and ID scenarios documented | Only the ADR-003 scenario subset explicitly approved by the Product Owner is treated as approved |
+| Domain validation catalogue | DM and ID/SEC coverage specified | P0 DM scope and IDV/SECV decomposition approved under G1-P0-SPEC-001 v1.0.0; all remain Not Run |
 | ADR-specific requirements | ID, SEC, TH, SP, IM, EV, OS, ENT, PM catalogues exist in their ADRs | Future validation requirements; not executed |
 | Persistence direction | PostgreSQL + PostGIS reference direction; pgRouting optional/evidence-dependent | Exact support matrix and compatibility require fresh validation |
 | Product editions/deployments | Candidate editions and deployment models distinguished | Commercial compatibility matrix remains open |
@@ -48,9 +48,7 @@ The next work is therefore governed readiness and validation planning, not immed
 
 ### 3.1 Scenario approval boundary
 
-The domain-validation catalogue currently records the following ADR-003 scenario subset as conceptually approved: **DM-012–DM-016 and DM-040–DM-047**. DM-048 remains proposed and outside that approval. Other scenario groups and ADR-specific validation IDs remain proposed/future requirements unless an individual approval record explicitly states otherwise.
-
-This plan does not silently approve the remaining scenarios. Scenario approval is a separate Product Owner action after review of their setup, action, expected outcome, failure behavior, and required evidence.
+The Product Owner approved the P0 catalogue scope in [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md): **DM-001–DM-029 and DM-040–DM-048 (38 scenarios)**. This reaffirms the original ADR-003 approval and explicitly adds DM-001–DM-011, DM-017–DM-029, and DM-048. ID-001–ID-018 are decomposed as IDV-001–IDV-018 and SEC-001–SEC-022 as SECV-001–SECV-022 in G1-P0-SPEC-001 v1.0.0. P1 DM-030–DM-036 and P2 DM-037–DM-039 remain proposed. All 78 approved specification records remain Not Run.
 
 ## 4. Workstream and dependency sequence
 
@@ -106,23 +104,23 @@ Overlapping scenarios must have one canonical scenario record and multiple trace
 
 ## 6. Synthetic validation data strategy
 
-Create versioned, deterministic synthetic fixtures. The initial fixture set should be small enough for fast repeatable tests but rich enough to exercise graph, temporal, spatial, tenant, and import edge cases.
+The deterministic fixture and evidence contracts are maintained in the dedicated [Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md) document. That document is authoritative for the F-01–F-11 pack boundaries, seed requirements, positive/negative/conflict cases, expected outcomes, evidence manifests, isolation, reset, and reproducibility.
 
-| Fixture pack | Minimum contents | Primary use |
+| Fixture pack | Contract scope | Primary ADR ownership |
 |---|---|---|
-| F-01 — Identity and organizations | Two tenants; multiple organizations; overlapping external identifiers across source namespaces; duplicate and ambiguous candidates | ADR-001, ADR-005, ADR-006, ADR-008 |
-| F-02 — Physical network | Linear path, branch, loop, disconnected components, dangling segment, geometric crossing without a graph node, shared route | ADR-002, ADR-007 |
-| F-03 — Optical plant | Multiple cable construction profiles; individually identified fibers and ends; splice, termination, connector mating, patch cord, splitter paths, invalid pairings | ADR-003 |
-| F-04 — Logical services and capacity | Circuits with valid/invalid physical mappings; exclusive and shareable resources; reservations; protection groups; concurrent allocation attempts | ADR-004 |
-| F-05 — Spatial reference | Multiple CRS, axis-order cases, 2D/3D features, source and transformed geometry, known positional-quality metadata, invalid geometry | ADR-007, ADR-008, ADR-012 |
-| F-06 — Temporal history | Backdated corrections, late-arriving facts, superseded relationships, transaction-time reconstruction, retention holds | ADR-006 |
-| F-07 — Ingestion packages | Repeated deliveries, versioned mappings, stale/authoritative/conflicting source assertions, malformed and partially valid records | ADR-008, ADR-009 |
-| F-08 — Evidence objects | Valid, missing, corrupted, duplicate, oversized, unauthorized, and unavailable file references with integrity metadata | ADR-009 |
-| F-09 — Offline operations | Multiple devices/users, duplicate retries, out-of-order dependencies, stale base versions, partial batch results, conflicts | ADR-010 |
-| F-10 — Entitlement states | Core/optional capability catalogue, compatible/incompatible grants, expiry, revocation, offline verification, downgrade | ADR-011 |
-| F-11 — Persistence and migration | Representative relational/spatial/graph volumes, migration interruption points, tenant distributions, backup/restore snapshots | ADR-012 |
+| F-01 | Asset identity, external identifier namespaces, organization hierarchy, tenant isolation, aliases, ambiguity, merge/split lineage | ADR-001, ADR-005, ADR-006, ADR-008 |
+| F-02 | Physical topology, routes, segment/cable installation, containment, representation maturity and As-Built acceptance | ADR-002, ADR-007, ADR-001 |
+| F-03 | Cable construction, Fiber identity, typed endpoints, splices, mating, patching, passive paths and tracing | ADR-003, ADR-006, ADR-009 |
+| F-04 | Logical circuits, physical mapping, reservations/allocations, capacity, protection, concurrency and revalidation | ADR-004, ADR-003, ADR-005, ADR-006 |
+| F-05 | CRS, axis order/units, coordinate operations, dimensions, geometry quality and representation lineage | ADR-007, ADR-006, ADR-008, ADR-012 |
+| F-06 | Valid/transaction time, provenance, correction, reconstruction, retention and legal hold | ADR-006, ADR-001, ADR-005, ADR-009 |
+| F-07 | Staged imports, source authority, mapping/versioning, identity matching, validation, idempotency and reconciliation | ADR-008, ADR-001, ADR-005, ADR-006, ADR-009 |
+| F-08 | Evidence identity, content integrity, authorization, storage availability, portability and retention | ADR-009, ADR-005, ADR-006, ADR-010 |
+| F-09 | Offline operation lifecycle, device identity, retries, dependencies, authorization revalidation, conflicts and air-gap transfer | ADR-010, ADR-005, ADR-006, ADR-008, ADR-009 |
+| F-10 | Capability catalogue, entitlement grants, expiry/revocation, offline verification, dependencies and downgrade preservation | ADR-011, ADR-005, ADR-006, ADR-009, ADR-012 |
+| F-11 | Relational/spatial/graph persistence, tenant partitions, migrations, interruption/recovery, backup/restore and workload profiles | ADR-012, ADR-005–ADR-010 |
 
-All fixtures must use synthetic names, identifiers, coordinates, and records. Any future customer-provided dataset requires separate authorization, rights/privacy review, sanitization, and an explicit fixture classification.
+The pack IDs are stable references. Their contents are specifications only: no fixture data has been instantiated, loaded, or executed. Candidate scenario links do not grant scenario approval. All packs use synthetic names, identifiers, coordinates, and records; customer data requires separate authorization and rights/privacy review.
 
 ## 7. Validation layers and evidence
 
@@ -141,8 +139,8 @@ A result is valid only when the tested build, configuration, fixture version, en
 
 | Gate | Required exit criteria | Decision authority |
 |---|---|---|
-| G0 — Baseline integrity | All 12 ADR statuses and scopes reconciled; canonical model links each material concept to its owning ADR; scenario catalogue status corrected; open issues and dependencies registered | Architecture lead prepares; Product Owner accepts |
-| G1 — Domain acceptance | P0 scenario scope explicitly approved; all critical invariants have positive and negative acceptance criteria; synthetic fixtures reviewed; cross-ADR conflicts resolved or formally deferred | Product Owner |
+| G0 — Baseline integrity | All 12 ADR statuses and scopes reconciled; canonical model links each material concept to its owning ADR; scenario catalogue status corrected; open issues and dependencies registered | **PASSED — Product Owner accepted 2026-12-06; see G0 report** |
+| G1 — Domain acceptance | P0 scenario scope explicitly approved; all critical invariants have positive and negative acceptance criteria; scenario-level fixture subsets and evidence assertions pinned; cross-ADR conflicts resolved or formally deferred | **PASSED for documentation/domain-acceptance scope on 2026-12-06; see G1-P0-SPEC-001 v1.0.0. Fixture instantiation and execution remain unauthorized** |
 | G2 — Platform and data readiness | Tenant/security model, temporal and spatial semantics, ingestion/evidence contracts, deployment profiles, and data ownership boundaries are implementation-ready | Product Owner with architecture/security review |
 | G3 — Technical design | Logical model, API/service contracts, module boundaries, persistence constraints, migration plan, backup/restore approach, compatibility matrix, and threat model reviewed | Product Owner separately approves technical design |
 | G4 — Implementation authorization | Explicit scope, deliverables, non-goals, repository/branch strategy, acceptance criteria, and rollback/recovery boundaries approved | Product Owner |
@@ -232,9 +230,9 @@ One person may hold multiple roles in an early product phase, but approval and r
 
 | Deliverable | Expected content | Gate |
 |---|---|---|
-| D-00 Baseline traceability report | ADR → canonical concept → invariant → scenario → evidence mapping; gaps and owners | G0 |
-| D-01 Approved validation catalogue | Scenario versions, approval records, expected outcomes, evidence contracts | G1 |
-| D-02 Synthetic fixture specification | Deterministic fixture packs, generation rules, data dictionary, checksums/versioning | G1 |
+| D-00 Baseline traceability report | ADR → canonical concept → invariant → scenario → evidence mapping; gaps and owners | G0 — accepted; crosswalk synchronized in PR #4 |
+| D-01 Approved validation catalogue | Scenario versions, approval records, expected outcomes, evidence contracts | G1 — completed as specification v1.0.0 |
+| D-02 Synthetic fixture specification | Deterministic fixture packs, logical seed selectors, evidence assertions and versioning | G1 — contracts/selectors specified; dataset generation not authorized |
 | D-03 Cross-cutting security/data design | Tenant context, authorization, temporal, spatial, import, evidence, and retention contracts | G2 |
 | D-04 Logical and technical design package | Logical model, service/API contracts, module boundaries, persistence/migration and threat models | G3 |
 | D-05 Implementation authorization record | Scope, milestones, exclusions, acceptance, repository and change-control rules | G4 |
@@ -247,23 +245,23 @@ Any change to an accepted ADR requires the normal ADR change process. A validati
 
 The first work package is documentation and acceptance preparation only:
 
-1. Produce the G0 traceability report across ADR-001–ADR-012, the canonical model, the domain scenario catalogue, and the DAT matrix.
-2. Reconcile stale or ambiguous scenario approval labels without broadening existing Product Owner approvals.
-3. Create a cross-ADR invariant-to-scenario index, identifying missing positive/negative coverage and duplicated scenarios.
-4. Prepare F-01–F-11 synthetic fixture specifications; do not load them into a database yet.
-5. Present the P0 scenario approval package for explicit Product Owner review.
-6. Record unresolved product decisions, deployment assumptions, and MVP target-customer questions.
-7. Return with a G0/G1 readiness assessment and a proposed, separately scoped validation authorization request.
+1. **Accepted:** G0 traceability report across ADR-001–ADR-012, canonical model, domain scenario catalogue, DAT matrix and fixture contract v1.0.0; Product Owner acceptance recorded 2026-12-06.
+2. **Accepted:** [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md), including 223 formal invariant rows, five ADR-002 core topology rows, all 30 DAT source rows, approved P0 scenario status, and explicit coverage deferrals.
+3. **Completed:** G1-P0-SPEC-001 v1.0.0 specifies all 38 approved DM scenarios and decomposes IDV-001–018 and SECV-001–022, with logical seed selectors, actor context, acceptance boundaries and evidence assertions. All remain Not Run; no fixture datasets are instantiated.
+4. **Accepted:** dedicated [F-01–F-11 fixture/evidence contracts](synthetic-fixture-evidence-contracts.md) v1.0.0 with deterministic pack boundaries, required cases, outcomes, evidence, and isolation. Do not load them into a database without separate authorization.
+5. **Completed:** P0 scenario scope presented and approved; see [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md).
+6. Continue with G2 platform/data readiness planning; separately approve technical design (G3), implementation (G4), verification (G5), and release (G6) scopes.
 
 No code, SQL, schema, ORM, migration, database installation, extension activation, import job, offline engine, benchmark, runtime/security test, or production configuration is included in this immediate backlog.
 
 ## 15. Approval and status record
 
-- **Plan status:** Proposed for Product Owner review.
-- **Prepared against:** `main` baseline after PR #2, commit `45774f60da2f2578a3e09da554512222febc59f3`.
+- **Plan status:** Product Owner-approved execution-governance plan; G0 and G1 documentation/domain-acceptance gates passed.
+- **Baseline:** PR #3 main baseline reconciled and extended by PR #4; G1-P0-SPEC-001 v1.0.0 is the current approved scenario specification.
+- **G0 status:** **Passed — Product Owner accepted 2026-12-06**; see G0 report and approval record.
 - **Architectural baseline:** ADR-001–ADR-012, each accepted to its explicitly recorded decision scope.
-- **Scenario approval:** No expansion of existing scenario approvals is implied.
+- **Scenario approval:** G1-P0-APPROVAL-001 approves DM-001–029 and DM-040–048; G1-P0-SPEC-001 v1.0.0 decomposes IDV-001–018 and SECV-001–022. All 78 remain Not Run. P1/P2 remain proposed.
 - **Implementation authorization:** Not granted.
 - **Test execution authorization:** Not granted.
 - **Release authorization:** Not granted.
-- **Next gate:** G0 — baseline integrity and traceability.
+- **Next gate:** G2 — platform and data readiness; requires a separate scope review. G1 passed for documentation/domain-acceptance only; implementation/test authorization remains not granted.

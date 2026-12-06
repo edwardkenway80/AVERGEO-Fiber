@@ -156,3 +156,12 @@ The original DAT is a technical proposal and does not, by itself, settle the fol
 4. Update this matrix only when traceable source interpretation, product scope, or approved ADR semantics change.
 
 **Status reminder:** This matrix is a product architecture interpretation of the source DAT. It is not evidence that any listed feature has been implemented, deployed, or validated.
+
+
+## 9. ADR and scenario traceability supplement
+
+The [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md) adds a product-level mapping from DAT source chapters to owning ADRs, canonical domain sections, scenario references, and deployment qualifications. It supplements, and does not replace, the source-chapter matrix above.
+
+The crosswalk identifies primary ADR ownership for DAT chapters 1–9, canonical domain model section ownership, existing DM and ADR-specific validation requirement references, direct/partial/indirect/missing scenario coverage, and deployment-profile qualifications.
+
+**Traceability status:** Row-level product mapping is now provided for all 30 structured source rows in §2 in the [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md) §10, including owning ADRs, canonical concepts, candidate scenarios, fixture packs, and evidence classes. The original customer-study source remains unchanged. No customer-study assumption is promoted to a universal product requirement by this supplement.
