@@ -2,6 +2,7 @@
 
 **Status:** Accepted by Product Owner; G0 passed on 2026-12-06.  
 **Review date:** 2026-11-29  
+**Product Owner acceptance date:** 2026-12-06
 **Reviewed branch:** `main`  
 **Baseline commit:** `5a31e1b5b45eb629f162fec5c437ed1fdc702617` (PR #3 merge)  
 **Scope:** ADR-001–ADR-012, canonical domain model, domain-validation scenario catalogue, DAT traceability matrix, implementation-readiness plan, and DevOps index.  
