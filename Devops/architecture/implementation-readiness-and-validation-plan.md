@@ -40,7 +40,7 @@ The next work is therefore governed readiness and validation planning, not immed
 |---|---|---|
 | ADR-001–ADR-012 | Architectural decisions accepted to each ADR's recorded scope | Implementation/domain validation deferred |
 | Canonical domain model | Cross-ADR conceptual model exists | Traceability and completeness review required |
-| Domain validation catalogue | DM and ID scenarios documented | Only the ADR-003 scenario subset explicitly approved by the Product Owner is treated as approved |
+| Domain validation catalogue | DM and ID scenarios documented | P0 scope approved under G1-P0-APPROVAL-001; approved scenarios remain Not Run and ID/SEC coverage obligations require decomposition |
 | ADR-specific requirements | ID, SEC, TH, SP, IM, EV, OS, ENT, PM catalogues exist in their ADRs | Future validation requirements; not executed |
 | Persistence direction | PostgreSQL + PostGIS reference direction; pgRouting optional/evidence-dependent | Exact support matrix and compatibility require fresh validation |
 | Product editions/deployments | Candidate editions and deployment models distinguished | Commercial compatibility matrix remains open |
@@ -48,9 +48,7 @@ The next work is therefore governed readiness and validation planning, not immed
 
 ### 3.1 Scenario approval boundary
 
-The domain-validation catalogue currently records the following ADR-003 scenario subset as conceptually approved: **DM-012–DM-016 and DM-040–DM-047**. DM-048 remains proposed and outside that approval. Other scenario groups and ADR-specific validation IDs remain proposed/future requirements unless an individual approval record explicitly states otherwise.
-
-This plan does not silently approve the remaining scenarios. Scenario approval is a separate Product Owner action after review of their setup, action, expected outcome, failure behavior, and required evidence.
+The Product Owner approved the P0 catalogue scope in [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md): **DM-001–DM-029 and DM-040–DM-048 (38 scenarios)**. This reaffirms the original ADR-003 approval and explicitly adds DM-001–DM-011, DM-017–DM-029, and DM-048. ID-001–ID-018 and SEC-001–SEC-022 are approved as P0 coverage obligations, not as complete executable scenarios. P1 DM-030–DM-036 and P2 DM-037–DM-039 remain proposed. All approved scenarios remain Not Run.
 
 ## 4. Workstream and dependency sequence
 
@@ -141,8 +139,8 @@ A result is valid only when the tested build, configuration, fixture version, en
 
 | Gate | Required exit criteria | Decision authority |
 |---|---|---|
-| G0 — Baseline integrity | All 12 ADR statuses and scopes reconciled; canonical model links each material concept to its owning ADR; scenario catalogue status corrected; open issues and dependencies registered | Architecture lead prepares; Product Owner accepts |
-| G1 — Domain acceptance | P0 scenario scope explicitly approved; all critical invariants have positive and negative acceptance criteria; synthetic fixtures reviewed; cross-ADR conflicts resolved or formally deferred | Product Owner |
+| G0 — Baseline integrity | All 12 ADR statuses and scopes reconciled; canonical model links each material concept to its owning ADR; scenario catalogue status corrected; open issues and dependencies registered | **PASSED — Product Owner accepted 2026-12-06; see G0 report** |
+| G1 — Domain acceptance | P0 scenario scope explicitly approved; all critical invariants have positive and negative acceptance criteria; scenario-level fixture subsets and evidence assertions pinned; cross-ADR conflicts resolved or formally deferred | **P0 scope approved 2026-12-06; G1 gate remains OPEN pending detailed scenario/evidence completion** |
 | G2 — Platform and data readiness | Tenant/security model, temporal and spatial semantics, ingestion/evidence contracts, deployment profiles, and data ownership boundaries are implementation-ready | Product Owner with architecture/security review |
 | G3 — Technical design | Logical model, API/service contracts, module boundaries, persistence constraints, migration plan, backup/restore approach, compatibility matrix, and threat model reviewed | Product Owner separately approves technical design |
 | G4 — Implementation authorization | Explicit scope, deliverables, non-goals, repository/branch strategy, acceptance criteria, and rollback/recovery boundaries approved | Product Owner |
@@ -247,11 +245,11 @@ Any change to an accepted ADR requires the normal ADR change process. A validati
 
 The first work package is documentation and acceptance preparation only:
 
-1. **Prepared:** G0 traceability report across ADR-001–ADR-012, the canonical model, the domain scenario catalogue, and the DAT matrix; Product Owner acceptance remains pending.
+1. **Accepted:** G0 traceability report across ADR-001–ADR-012, canonical model, domain scenario catalogue, DAT matrix and fixture contract v1.0.0; Product Owner acceptance recorded 2026-12-06.
 2. **Prepared:** first-pass [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md), including decision-group mapping, 223 formal invariant rows, five ADR-002 core topology rows, all 30 DAT source rows, canonical domain ownership, candidate scenario references, coverage gaps, and fixture/evidence requirements.
-3. **Outstanding:** complete scenario-specific positive/negative/conflict/unknown-data/authorization acceptance criteria; pin each P0 scenario to exact fixture-pack versions and evidence assertions; review candidate row-level links for adequacy. The pack-level F-01–F-11 contracts are prepared separately. No scenario approval is expanded.
-4. **Prepared:** dedicated [F-01–F-11 fixture/evidence contracts](synthetic-fixture-evidence-contracts.md) with deterministic pack boundaries, required cases, outcomes, evidence, and isolation; Product Owner review remains pending. Do not load them into a database.
-5. Present the P0 scenario approval package for explicit Product Owner review.
+3. **In progress:** P0 scenario scope approved in G1-P0-APPROVAL-001. Complete scenario-specific positive/negative/conflict/unknown-data/authorization acceptance criteria; pin seed subsets and evidence assertions to each approved scenario. The pack-level F-01–F-11 contract v1.0.0 is approved; no fixture datasets are instantiated.
+4. **Accepted:** dedicated [F-01–F-11 fixture/evidence contracts](synthetic-fixture-evidence-contracts.md) v1.0.0 with deterministic pack boundaries, required cases, outcomes, evidence, and isolation. Do not load them into a database without separate authorization.
+5. **Completed:** P0 scenario scope presented and approved; see [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md).
 6. Record unresolved product decisions, deployment assumptions, and MVP target-customer questions.
 7. Return with a G0/G1 readiness assessment and a proposed, separately scoped validation authorization request.
 
@@ -261,10 +259,10 @@ No code, SQL, schema, ORM, migration, database installation, extension activatio
 
 - **Plan status:** Proposed for Product Owner review.
 - **Prepared against:** `main` baseline after PR #3, commit `5a31e1b5b45eb629f162fec5c437ed1fdc702617`.
-- **G0 status:** Review and documentation corrections prepared; first-pass decision-group crosswalk prepared; Product Owner acceptance and fixture/evidence contracts are prepared in a dedicated document and await Product Owner review; row-level invariant and DAT source inventories are prepared for review.
+- **G0 status:** **Passed — Product Owner accepted 2026-12-06**; see G0 report and approval record.
 - **Architectural baseline:** ADR-001–ADR-012, each accepted to its explicitly recorded decision scope.
-- **Scenario approval:** No expansion of existing scenario approvals is implied.
+- **Scenario approval:** P0 scope approved under G1-P0-APPROVAL-001: DM-001–DM-029 and DM-040–DM-048; ID-001–018 and SEC-001–022 approved as coverage obligations only. P1/P2 remain proposed.
 - **Implementation authorization:** Not granted.
 - **Test execution authorization:** Not granted.
 - **Release authorization:** Not granted.
-- **Next gate:** G0 — baseline integrity and traceability.
+- **Next gate:** Complete G1 scenario-level acceptance criteria and evidence pinning; G1 is not yet passed.
