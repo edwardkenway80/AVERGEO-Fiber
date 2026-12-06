@@ -186,21 +186,25 @@ This table complements the chapter-level source matrix in the DAT document. It d
 
 ## 6. Fixture and evidence linkage requirements
 
-The existing fixture packs F-01–F-11 are defined in the Implementation Readiness & Validation Plan. The next refinement must give every approved or proposed scenario a stable fixture reference and evidence contract. The following is a first-pass allocation, not a claim that fixtures already exist:
+The detailed deterministic contracts for all eleven fixture packs are maintained in [Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md). This section preserves the canonical pack-to-domain mapping used by the row-level invariant and DAT inventories. Fixture references are candidate traceability links, not evidence that a fixture exists or a scenario is approved.
 
-| Fixture pack | Primary scenario domains | Minimum evidence to specify |
+| Fixture pack | Contract scope | Primary ADR ownership |
 |---|---|---|
-| F-01 | Identity, namespaces, aliases, merge/split, lifecycle | Before/after identity graph, lineage, policy version, actor and rejection/no-change proof |
-| F-02 | Physical graph, topology, route, containment, As-Built | Node/edge graph, ordered paths, representation versions, compatibility and no-inferred-connectivity proof |
-| F-03 | Cable construction, FiberEnds, splice, patching, passive paths | Typed connection graph, endpoint occupancy, versioned construction/component profile, time-scoped trace |
-| F-04 | Circuits, allocation, capacity, protection | Resource state, allocation transaction outcomes, capacity inputs/units/policy and reproducible output |
-| F-05 | Tenant, organization, authorization, audit | Principal/membership/policy context, allow/deny result, unchanged state, security audit |
-| F-06 | Temporal history, provenance, correction, retention | Valid/recorded time, source/actor lineage, historical reconstruction and retention disposition |
-| F-07 | CRS, geometry, positional quality | Source/target CRS, operation pipeline, geometry versions, quality evidence and topology non-effect |
-| F-08 | Import, validation, reconciliation | Immutable source package, mapping/profile versions, staged findings, conflict disposition and commit result |
-| F-09 | Evidence storage and integrity | Evidence/content identities, hash verification, authorization, storage locator/version and restore outcome |
-| F-10 | Offline operations, conflicts and air-gap transfer | Device/operation/batch IDs, base versions, acknowledgements, conflict lifecycle and replay/transfer evidence |
-| F-11 | Entitlements, persistence and migrations | Capability evaluation, schema/data version, migration logs, integrity checks and recovery evidence |
+| F-01 | Asset identity, external identifier namespaces, organization hierarchy, tenant isolation, aliases, ambiguity, merge/split lineage | ADR-001, ADR-005, ADR-006, ADR-008 |
+| F-02 | Physical topology, routes, segment/cable installation, containment, representation maturity and As-Built acceptance | ADR-002, ADR-007, ADR-001 |
+| F-03 | Cable construction, Fiber identity, typed endpoints, splices, mating, patching, passive paths and tracing | ADR-003, ADR-006, ADR-009 |
+| F-04 | Logical circuits, physical mapping, reservations/allocations, capacity, protection, concurrency and revalidation | ADR-004, ADR-003, ADR-005, ADR-006 |
+| F-05 | CRS, axis order/units, coordinate operations, dimensions, geometry quality and representation lineage | ADR-007, ADR-006, ADR-008, ADR-012 |
+| F-06 | Valid/transaction time, provenance, correction, reconstruction, retention and legal hold | ADR-006, ADR-001, ADR-005, ADR-009 |
+| F-07 | Staged imports, source authority, mapping/versioning, identity matching, validation, idempotency and reconciliation | ADR-008, ADR-001, ADR-005, ADR-006, ADR-009 |
+| F-08 | Evidence identity, content integrity, authorization, storage availability, portability and retention | ADR-009, ADR-005, ADR-006, ADR-010 |
+| F-09 | Offline operation lifecycle, device identity, retries, dependencies, authorization revalidation, conflicts and air-gap transfer | ADR-010, ADR-005, ADR-006, ADR-008, ADR-009 |
+| F-10 | Capability catalogue, entitlement grants, expiry/revocation, offline verification, dependencies and downgrade preservation | ADR-011, ADR-005, ADR-006, ADR-009, ADR-012 |
+| F-11 | Relational/spatial/graph persistence, tenant partitions, migrations, interruption/recovery, backup/restore and workload profiles | ADR-012, ADR-005–ADR-010 |
+
+Every fixture pack requires a versioned manifest, deterministic synthetic identifiers and seed order, explicit tenant/actor/time context where applicable, expected positive and negative outcomes, a reproducible reset contract, and evidence metadata identifying the fixture/scenario/build/configuration/run. The dedicated contract document defines pack-specific seed contents, cases, authoritative outcomes, evidence artifacts, and cross-pack isolation.
+
+No fixtures have been instantiated or run. All referenced scenarios retain their existing approval state and remain Not Run. In particular, the only explicit scenario approval remains ADR-003 DM-012–DM-016 and DM-040–DM-047.
 
 ## 7. Coverage gaps and next actions
 
