@@ -230,9 +230,9 @@ One person may hold multiple roles in an early product phase, but approval and r
 
 | Deliverable | Expected content | Gate |
 |---|---|---|
-| D-00 Baseline traceability report | ADR → canonical concept → invariant → scenario → evidence mapping; gaps and owners | G0 — prepared for Product Owner acceptance; remaining detailed crosswalk actions recorded |
-| D-01 Approved validation catalogue | Scenario versions, approval records, expected outcomes, evidence contracts | G1 |
-| D-02 Synthetic fixture specification | Deterministic fixture packs, generation rules, data dictionary, checksums/versioning | G1 |
+| D-00 Baseline traceability report | ADR → canonical concept → invariant → scenario → evidence mapping; gaps and owners | G0 — accepted; crosswalk synchronized in PR #4 |
+| D-01 Approved validation catalogue | Scenario versions, approval records, expected outcomes, evidence contracts | G1 — completed as specification v1.0.0 |
+| D-02 Synthetic fixture specification | Deterministic fixture packs, logical seed selectors, evidence assertions and versioning | G1 — contracts/selectors specified; dataset generation not authorized |
 | D-03 Cross-cutting security/data design | Tenant context, authorization, temporal, spatial, import, evidence, and retention contracts | G2 |
 | D-04 Logical and technical design package | Logical model, service/API contracts, module boundaries, persistence/migration and threat models | G3 |
 | D-05 Implementation authorization record | Scope, milestones, exclusions, acceptance, repository and change-control rules | G4 |
@@ -246,19 +246,18 @@ Any change to an accepted ADR requires the normal ADR change process. A validati
 The first work package is documentation and acceptance preparation only:
 
 1. **Accepted:** G0 traceability report across ADR-001–ADR-012, canonical model, domain scenario catalogue, DAT matrix and fixture contract v1.0.0; Product Owner acceptance recorded 2026-12-06.
-2. **Prepared:** first-pass [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md), including decision-group mapping, 223 formal invariant rows, five ADR-002 core topology rows, all 30 DAT source rows, canonical domain ownership, candidate scenario references, coverage gaps, and fixture/evidence requirements.
+2. **Accepted:** [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md), including 223 formal invariant rows, five ADR-002 core topology rows, all 30 DAT source rows, approved P0 scenario status, and explicit coverage deferrals.
 3. **Completed:** G1-P0-SPEC-001 v1.0.0 specifies all 38 approved DM scenarios and decomposes IDV-001–018 and SECV-001–022, with logical seed selectors, actor context, acceptance boundaries and evidence assertions. All remain Not Run; no fixture datasets are instantiated.
 4. **Accepted:** dedicated [F-01–F-11 fixture/evidence contracts](synthetic-fixture-evidence-contracts.md) v1.0.0 with deterministic pack boundaries, required cases, outcomes, evidence, and isolation. Do not load them into a database without separate authorization.
 5. **Completed:** P0 scenario scope presented and approved; see [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md).
-6. Record unresolved product decisions, deployment assumptions, and MVP target-customer questions.
-7. Return with a G0/G1 readiness assessment and a proposed, separately scoped validation authorization request.
+6. Continue with G2 platform/data readiness planning; separately approve technical design (G3), implementation (G4), verification (G5), and release (G6) scopes.
 
 No code, SQL, schema, ORM, migration, database installation, extension activation, import job, offline engine, benchmark, runtime/security test, or production configuration is included in this immediate backlog.
 
 ## 15. Approval and status record
 
-- **Plan status:** Proposed for Product Owner review.
-- **Prepared against:** `main` baseline after PR #3, commit `5a31e1b5b45eb629f162fec5c437ed1fdc702617`.
+- **Plan status:** Product Owner-approved execution-governance plan; G0 and G1 documentation/domain-acceptance gates passed.
+- **Baseline:** PR #3 main baseline reconciled and extended by PR #4; G1-P0-SPEC-001 v1.0.0 is the current approved scenario specification.
 - **G0 status:** **Passed — Product Owner accepted 2026-12-06**; see G0 report and approval record.
 - **Architectural baseline:** ADR-001–ADR-012, each accepted to its explicitly recorded decision scope.
 - **Scenario approval:** G1-P0-APPROVAL-001 approves DM-001–029 and DM-040–048; G1-P0-SPEC-001 v1.0.0 decomposes IDV-001–018 and SECV-001–022. All 78 remain Not Run. P1/P2 remain proposed.
