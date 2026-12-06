@@ -102,7 +102,7 @@ See [ADR-011](architecture/decisions/adr-011-optional-modules-edition-entitlemen
 ## Next architecture work
 
 1. Obtain Product Owner acceptance of the [G0 Baseline Integrity & Traceability Report](architecture/g0-baseline-integrity-traceability-report.md) and review the completed row-level [ADR invariant-to-scenario crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) (223 formal invariants, five ADR-002 core topology invariants, and 30 DAT source rows).
-2. Complete dedicated scenario and fixture/evidence contracts; prepare the G1 P0 scenario-approval package without expanding existing approvals.
+2. Review the prepared F-01–F-11 fixture/evidence contracts, pin exact fixture versions and evidence assertions to P0 scenarios, and prepare the G1 scenario-approval package without expanding existing approvals.
 3. Define the commercial edition/module/deployment compatibility matrix as a product release artifact under ADR-011.
 4. Seek separate authorization before any code, schema, migration, installation, benchmark, security test, or runtime validation.
 
