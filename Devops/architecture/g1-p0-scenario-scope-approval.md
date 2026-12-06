@@ -3,7 +3,7 @@
 **Record ID:** G1-P0-APPROVAL-001  
 **Decision authority:** Product Owner  
 **Decision date:** 2026-12-06  
-**Decision:** P0 scenario scope approved; G1 execution-readiness gate not yet passed.  
+**Decision:** P0 scope and completed scenario specification approved; G1 documentation/domain-acceptance gate passed on 2026-12-06. Fixture generation and test execution remain unauthorized.  
 **Approval basis:** Explicit Product Owner instruction in the project conversation: “نعم انا موافق نفذ واعتمد كل شيء”.  
 **Governing baseline:** ADR-001–ADR-012 as accepted within their recorded scopes; G0 baseline integrity report accepted separately in this record set.
 
@@ -37,11 +37,11 @@ The following P0 requirement families are accepted as mandatory coverage obligat
 | ID-001–ID-018 | Asset identity, identifier namespaces, ambiguity, merge/split, ownership, lifecycle and superseded-reference coverage | F-01, F-06, F-07 |
 | SEC-001–SEC-022 | Tenant membership/scope, protected actions, delegation, service identities, context propagation, privileged access and security audit coverage | F-01, F-08, F-09, F-10 |
 
-Before any of these requirement families can be used as executable acceptance cases, each must be expanded into individually identified scenarios with setup, actor and tenant context, action, positive/negative expected outcomes, failure behavior, evidence assertions and exact fixture specification version. Product Owner approval of the P0 coverage obligation is recorded; scenario-level detail remains a G1 completion item.
+The coverage obligations have been decomposed into IDV-001–IDV-018 and SECV-001–SECV-022 in [G1 P0 Scenario Specification](g1-p0-scenario-specification.md), with setup/action, actor and tenant context, positive/negative outcomes, fixture seed selectors, evidence assertions and DM traceability. These are approved specification records, not executed tests.
 
 ## 4. Fixture/evidence specification pinning
 
-The approved catalogue scenarios reference the pack contracts in [Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md), specification version **1.0.0** as established by this approval record.
+The approved catalogue scenarios reference [Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md) v1.0.0 and exact logical seed selectors in [G1 P0 Scenario Specification](g1-p0-scenario-specification.md).
 
 This pins the *contract specification*, not generated fixture datasets. No fixture data has been instantiated. Before a future authorized test run, each scenario must additionally pin:
 - a concrete immutable fixture dataset release and manifest digest;
@@ -53,14 +53,15 @@ This pins the *contract specification*, not generated fixture datasets. No fixtu
 ## 5. G1 status and outstanding completion conditions
 
 **P0 scope approval: Approved.**  
-**G1 gate: Not passed.**
+**G1 documentation/domain-acceptance gate: PASSED on 2026-12-06.**
 
-G1 remains open until:
-1. ID-001–ID-018 and SEC-001–SEC-022 are decomposed into scenario-level records where they add coverage beyond the approved DM catalogue.
-2. Each approved DM scenario has explicit fixture subset, setup/action, positive and negative outcomes, failure/unknown behavior where applicable, and scenario-specific evidence assertions.
-3. Cross-ADR conflicts and all P0 invariant coverage gaps are resolved or explicitly deferred with owner, rationale and impact.
-4. Architecture/security review and Product Owner acceptance of the completed scenario specification baseline are recorded.
-5. A separate authorization is issued before fixture instantiation or test implementation/execution.
+G1 exit review:
+1. IDV-001–IDV-018 and SECV-001–SECV-022 are individually specified in G1-P0-SPEC-001.
+2. All 38 approved DM scenarios are linked to exact logical seed selectors, actors, acceptance boundaries and evidence requirements.
+3. Cross-ADR consistency review is recorded; non-P0/extended gaps are explicitly deferred with owners and impact.
+4. Architecture/security consistency review was performed as a static internal documentation review; no independent external reviewer is claimed.
+5. Product Owner accepted the completed specification baseline through the explicit instruction dated 2026-12-06.
+6. Fixture generation and test execution remain separate activities requiring separate authorization.
 
 P1 DM-030–DM-036 and P2 DM-037–DM-039 remain proposed and are not approved by this record. ADR-specific TH/SP/IM/EV/OS/ENT/PM future requirement families retain their recorded future/proposed status unless separately scoped and approved.
 
