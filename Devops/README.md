@@ -37,7 +37,11 @@ The architecture is intended to support a modular product core, configurable net
 | G1 P0 scenario scope approval | [G1 P0 Scenario Scope Approval](architecture/g1-p0-scenario-scope-approval.md) |
 | G1 P0 scenario specification | [G1 P0 Scenario Specification v1.0.0](architecture/g1-p0-scenario-specification.md) |
 | G2 platform and data readiness | [G2 Platform and Data Readiness Assessment](architecture/g2-platform-and-data-readiness-assessment.md) |
-| G2 governance registers | [G2 Governance Registers v0.1.0](architecture/g2-governance-registers.md) |
+| G2 governance registers | [G2 Governance Registers](architecture/g2-governance-registers.md) |
+| G2 Product Owner decisions | [G2 Product Owner Decision Record](architecture/g2-product-owner-decisions.md) |
+| G2 threat and trust boundaries | [G2 Threat and Trust-Boundary Register](architecture/g2-threat-trust-boundary-register.md) |
+| G2 platform compatibility evidence | [G2 Platform Compatibility Evidence Register](architecture/g2-platform-compatibility-evidence.md) |
+| G2 review findings and Unicode hygiene | [G2 External Review Findings and Unicode Hygiene](architecture/g2-review-findings-and-unicode-hygiene.md) |
 | ADR invariant-to-scenario crosswalk | [ADR Invariant-to-Scenario Traceability Crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
 | Source GIS study and technical extraction | [Data/GIS Review](../data-gis-review/README.md) |
@@ -107,7 +111,7 @@ See [ADR-011](architecture/decisions/adr-011-optional-modules-edition-entitlemen
 
 1. **Completed:** Product Owner accepted G0 on 2026-12-06; see the [G0 report](architecture/g0-baseline-integrity-traceability-report.md) and row-level [ADR invariant-to-scenario crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) (223 formal invariants, five ADR-002 core topology invariants, and 30 DAT source rows).
 2. **Completed:** G1 documentation/domain-acceptance gate passed on 2026-12-06. [G1 P0 Scenario Specification v1.0.0](architecture/g1-p0-scenario-specification.md) specifies 38 approved DM scenarios and decomposes IDV-001–018 and SECV-001–022. All 78 remain Not Run; no fixture datasets or tests have been instantiated/executed.
-3. **In progress:** G2 platform/data readiness assessment opened in [G2-READINESS-001](architecture/g2-platform-and-data-readiness-assessment.md). G2 is OPEN / NOT PASSED pending domain-owner registers, deployment-profile selection, architecture/security review and Product Owner acceptance.
+3. **In progress:** G2 readiness has a working governance-register package, accepted product-level first-release scope decisions, an initial threat/trust-boundary register and refreshed upstream platform evidence. Customer-specific legal/operational inputs and Architecture/Security review remain open. G2 is OPEN / NOT PASSED; see [G2-READINESS-001](architecture/g2-platform-and-data-readiness-assessment.md) and [G2 Product Owner decisions](architecture/g2-product-owner-decisions.md).
 4. Define the commercial edition/module/deployment compatibility matrix as a product release artifact under ADR-011; record it as an explicit product decision rather than assuming edition/profile compatibility.
 5. Seek separate authorization before any code, schema, migration, installation, fixture generation/loading, benchmark, security test, or runtime validation.
 
