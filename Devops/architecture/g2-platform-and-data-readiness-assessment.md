@@ -155,6 +155,7 @@ After G2 is completed and explicitly accepted, G3 technical design may be propos
 - [G2 Threat and Trust-Boundary Register](g2-threat-trust-boundary-register.md)
 - [G2 Platform Compatibility Evidence Register](g2-platform-compatibility-evidence.md)
 - [G2 External Review Findings and Unicode Hygiene](g2-review-findings-and-unicode-hygiene.md)
+- [G2 Cross-Document Consistency Review](g2-cross-document-consistency-review.md)
 
 ## 12. Change and evidence log
 
@@ -166,5 +167,6 @@ After G2 is completed and explicitly accepted, G3 technical design may be propos
 | 2026-12-06 | Threat/trust-boundary inventory drafted | G2-SEC-BOUNDARY-001; Architecture/Security review and risk assessment pending |
 | 2026-12-06 | Platform compatibility evidence refreshed | PostgreSQL 19 + PostGIS 3.7.0 added as G3 candidate; no AVERGEO compatibility validation |
 | 2026-12-06 | PR #6 review and bounded Unicode scan recorded | G2-REVIEW-001; scan covers only the three PR #6 changed files |
+| 2026-12-06 | Internal G2 cross-document consistency review completed | G2-CROSS-REVIEW-001; independent Architecture/Security review remains open |
 
 **Current gate result:** G2 = OPEN / NOT PASSED. No runtime or platform validation has been performed.
