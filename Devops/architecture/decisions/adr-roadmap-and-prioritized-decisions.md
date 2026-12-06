@@ -53,7 +53,7 @@ Do not treat an ADR title, recommendation, or scenario as an implementation comm
 
 **Cross-ADR boundaries:** ADR-002 owns topology and physical network relationships; ADR-003 owns cable construction and optical continuity; ADR-004 owns logical circuit/service identity and allocation; ADR-005 owns tenant and authorization; ADR-006 owns temporal-history implementation and retention; ADR-007 owns geometry/CRS; ADR-008 owns import/reconciliation.
 
-**Validation boundary:** ID-001–ID-018 and DM-001–DM-005 remain proposed validation requirements; they are not approved acceptance tests and none have been executed. Architectural approval does not authorize implementation or runtime testing.
+**Validation boundary:** ID-001–ID-018 are decomposed as IDV-001–IDV-018 in G1-P0-SPEC-001 v1.0.0; approved specification only, Not Run. Architectural approval does not authorize implementation or runtime testing.
 ### ADR-002 — Physical graph, routes and network segments
 
 **Status:** Accepted at architectural-design level to the explicitly approved decision scope. Domain-validation scenarios DM-006–DM-011 remain proposed; implementation validation and ADR closure are deferred pending separately authorized evidence review.  
@@ -363,7 +363,7 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 **Approved scope:** Fourteen decisions covering tenant boundaries; deployment isolation profiles; organizational hierarchy; identity, principal and membership separation; trusted authentication context; hybrid RBAC/ABAC; explicit resource scopes and inheritance; protected actions; delegation and separation of duties; machine identities; security-context propagation; security audit; privileged administration; and authorization governance.
 
-**Validation boundary:** SEC-001–SEC-022 are accepted future validation requirements, not executed tests. Implementation, schema design, migrations, and runtime validation remain separate and are not authorized by architectural approval.
+**Validation boundary:** SEC-001–SEC-022 are decomposed as SECV-001–SECV-022 in G1-P0-SPEC-001 v1.0.0; approved specification only, Not Run. Implementation, schema design, migrations, and runtime validation remain separate and are not authorized.
 
 ### ADR-006 — Temporal history, provenance, correction and retention
 
@@ -539,7 +539,7 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ## 4. Implementation readiness and validation plan
 
-The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The accepted [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md), [ADR Invariant-to-Scenario Traceability Crosswalk](../adr-invariant-scenario-traceability-crosswalk.md), [Synthetic Fixture & Evidence Contracts](../synthetic-fixture-evidence-contracts.md), and [G1 P0 Scenario Scope Approval](../g1-p0-scenario-scope-approval.md) record the current acceptance baseline. These documents supplement, and do not replace, the priority order and individual ADRs in this register.
+The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The accepted [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md), [ADR Invariant-to-Scenario Traceability Crosswalk](../adr-invariant-scenario-traceability-crosswalk.md), [Synthetic Fixture & Evidence Contracts](../synthetic-fixture-evidence-contracts.md), and [G1 P0 Scenario Scope Approval](../g1-p0-scenario-scope-approval.md), and [G1 P0 Scenario Specification](../g1-p0-scenario-specification.md) record the current acceptance baseline. These documents supplement, and do not replace, the priority order and individual ADRs in this register.
 
 The plan defines:
 - workstreams WS-0 through WS-7, preserving the dependency order and treating ADR-005 security/tenant boundaries as cross-cutting prerequisites;
@@ -550,7 +550,7 @@ The plan defines:
 - a candidate MVP boundary and deployment-profile validation strategy;
 - accountable roles, risk controls, deliverables, and the immediate documentation-only backlog.
 
-**Current execution state (2026-12-06):** G0 — Baseline Integrity is **Passed**, following explicit Product Owner acceptance. P0 scenario scope is approved under G1-P0-APPROVAL-001: DM-001–DM-029 and DM-040–DM-048 (38 catalogue scenarios); ID-001–018 and SEC-001–022 are accepted as coverage obligations only and require scenario-level decomposition. G1 — Domain Acceptance remains **Open** until scenario-level acceptance criteria, exact fixture subsets and evidence assertions are completed. P1/P2 scenarios remain proposed. Implementation, fixture instantiation, test execution, and release remain unauthorized.
+**Current execution state (2026-12-06):** G0 — Baseline Integrity is **Passed**. G1 — Domain Acceptance is **Passed for documentation/specification scope** through G1-P0-SPEC-001 v1.0.0: 38 approved DM scenarios plus 18 IDV and 22 SECV decompositions, all with logical seed selectors, actor context, acceptance boundaries and evidence assertions. All 78 remain Not Run; no fixture datasets have been instantiated. P1/P2 and other future ADR requirement families retain their proposed status. Implementation, fixture instantiation, test execution, and release remain unauthorized.
 
 **No code, schema, migration, installation, benchmark, runtime/security test, or production configuration is authorized by the plan.** Each such activity requires its own explicit scope and authorization.
 
