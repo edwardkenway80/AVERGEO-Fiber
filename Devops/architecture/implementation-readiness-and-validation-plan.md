@@ -1,6 +1,6 @@
 # AVERGEO Fiber — Implementation Readiness & Validation Plan
 
-**Status:** Proposed execution-governance plan; synchronized against `main` after PR #3.  
+**Status:** Product Owner-approved execution-governance plan; G0 passed and G1 P0 scope approved on 2026-12-06; G1 completion remains open. Synchronized against `main` after PR #3.  
 **Baseline commit:** `5a31e1b5b45eb629f162fec5c437ed1fdc702617`  
 **Plan date:** 2026-11-29  
 **Scope:** ADR-001–ADR-012, canonical domain model, domain-validation catalogue, DAT traceability matrix, and DevOps governance index.  
