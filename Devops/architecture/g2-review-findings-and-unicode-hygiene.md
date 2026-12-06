@@ -39,6 +39,12 @@ Limitations:
 
 Follow-up: if the warning persists, identify its exact file and line, inspect the code points, and remove only unintended controls. Do not normalize or strip legitimate language characters or alter original source studies.
 
+### 3.1 Follow-up scan at PR #6 head 8ddde638
+
+After the PR expanded to eleven changed Markdown/text files, the complete changed-file set was fetched from branch `docs/g2-governance-registers` at head `8ddde638a20ba5cfe3ae70c3178716e46646a0b7` and scanned.
+
+Result: all 11 changed files returned zero Unicode format characters (General Category Cf) and zero matches in the scanned bidi-control ranges. This closes the Unicode check for the current PR changed-file set only. It is not a repository-wide or historical-commit scan.
+
 ## 4. Governance and delivery safeguards
 
 1. Every gate must have a finite deliverable set, accountable owner, evidence requirement and exit criteria.
