@@ -43,6 +43,8 @@ The architecture is intended to support a modular product core, configurable net
 | G2 platform compatibility evidence | [G2 Platform Compatibility Evidence Register](architecture/g2-platform-compatibility-evidence.md) |
 | G2 review findings and Unicode hygiene | [G2 External Review Findings and Unicode Hygiene](architecture/g2-review-findings-and-unicode-hygiene.md) |
 | G2 cross-document consistency review | [G2 Cross-Document Consistency Review](architecture/g2-cross-document-consistency-review.md) |
+| G2 accountability and closure matrix | [G2 Domain Accountability and Closure Matrix](architecture/g2-domain-accountability-and-closure-matrix.md) |
+| G3–G6 controlled delivery framework | [G3–G6 Controlled Delivery Framework](architecture/g3-g6-controlled-delivery-framework.md) |
 | ADR invariant-to-scenario crosswalk | [ADR Invariant-to-Scenario Traceability Crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
 | Source GIS study and technical extraction | [Data/GIS Review](../data-gis-review/README.md) |
