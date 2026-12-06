@@ -21,7 +21,7 @@ G2 passage requires an accepted readiness dossier and explicit Product Owner acc
 
 1. ADR-001–ADR-012 are accepted at architectural-design level to their recorded scopes; this does not prove implementation readiness.
 2. G0 and G1 documentation/domain-acceptance passed on 2026-12-06. G1-P0-SPEC-001 v1.0.0 contains 38 DM scenarios and 40 IDV/SECV decompositions. All 78 remain Not Run.
-3. PostgreSQL is the reference relational platform and core PostGIS the reference spatial extension. PostgreSQL 18 plus compatible PostGIS 3.7.x is a planning target only, not a verified compatibility claim.
+3. PostgreSQL is the reference relational platform and core PostGIS the reference spatial extension. The earlier PostgreSQL 18 + PostGIS 3.7.x planning target has been refreshed: PostgreSQL 19 + PostGIS 3.7.0 is now a leading G3 evaluation candidate, with PostgreSQL 18 + PostGIS 3.7.0 as an alternate. Upstream compatibility is not AVERGEO compatibility; see the [G2 Platform Compatibility Evidence Register](g2-platform-compatibility-evidence.md).
 4. pgRouting is optional and evidence-dependent. A separate graph database is not in the baseline.
 5. Tenant isolation, explicit graph/connectivity semantics, temporal provenance, evidence integrity, import reconciliation, and offline conflict governance are mandatory domain constraints; deployment-specific implementations remain open.
 6. No customer source data may be used as a global acceptance fixture. Preserve the original GIS/customer study unchanged.
@@ -53,7 +53,7 @@ Status meanings:
 
 ## 4. Deployment profile baseline
 
-The following profiles are planning categories, not claims of product support. Product editions are a separate dimension under ADR-011.
+The first-release product direction is recorded in [G2-PO-DEC-001](g2-product-owner-decisions.md): customer-controlled On-Premises is the primary target; Compact/local is evaluation-only; Dedicated/Private Cloud, Shared SaaS and full air-gap are deferred. These are product-scope decisions, not validated support claims. Product editions remain a separate dimension under ADR-011.
 
 | Profile | G2 questions to resolve | Support claim |
 |---|---|---|
@@ -75,7 +75,7 @@ The controlled working registers are maintained in [G2 Governance Registers v0.1
 5. Field-level integration authority and system-of-record contracts.
 6. Deployment responsibility questions across all five planning profiles.
 
-**Status:** DRAFT. These registers identify governing roles and unresolved decisions but do not assign named customer authorities, approve data classifications, set retention durations, choose integrations, or select deployment profiles. Product Owner and customer/jurisdiction decisions remain open. See G2-PO-01–G2-PO-10 in the register.
+**Status:** controlled working baseline. Product-level scope decisions are recorded in G2-PO-DEC-001. Customer-specific authorities, actual classification, retention durations, legal basis, data residency, key custody and contractual obligations remain open and must be supplied by the relevant customer/jurisdiction authority.
 
 ## 6. Database and platform compatibility evidence requirements
 
@@ -90,7 +90,7 @@ The ADR-012 reference direction remains PostgreSQL + core PostGIS. G2 records re
 - Application/runtime compatibility, migration path, backup format and restore compatibility.
 - Security advisory monitoring and end-of-support upgrade policy.
 
-No version combination is approved as supported merely because upstream projects document compatibility. AVERGEO compatibility requires reproducible installation, extension activation, migration, backup/restore, security and workload evidence under a separately authorized validation plan.
+Upstream evidence has materially changed since the initial planning baseline: PostgreSQL 19 was released on 2026-11-19; PostGIS 3.7.0 documents PostgreSQL 14–19 compatibility and official Windows bundles list PostgreSQL 19 and 18 with PostGIS 3.7.0. PostgreSQL 19 + PostGIS 3.7.0 is therefore the first G3 candidate to evaluate, not an approved support combination. See [G2 Platform Compatibility Evidence](g2-platform-compatibility-evidence.md). No version combination is approved as supported merely because upstream projects document compatibility. AVERGEO compatibility requires reproducible installation, extension activation, migration, backup/restore, security and workload evidence under a separately authorized validation plan.
 
 ## 7. G2 risks and blockers
 
@@ -100,7 +100,7 @@ No version combination is approved as supported merely because upstream projects
 | Customer source data becomes a universal fixture | Product core inherits customer-specific structure and sensitive data | Synthetic fixtures only; source-study preservation |
 | CRS/accuracy policies are treated as globally uniform | Invalid spatial acceptance across jurisdictions and use cases | Configurable, purpose-aware governance; no universal threshold |
 | Retention periods are invented centrally | Legal and contractual non-compliance | Jurisdiction/customer-owned retention schedule |
-| PostgreSQL/PostGIS versions are hard-coded from dated ADR research | Unsupported or unpackageable deployment | Fresh official compatibility and security review in G3 |
+| PostgreSQL/PostGIS versions are hard-coded from dated ADR research | Unsupported or unpackageable deployment | Refresh upstream evidence at each G3 decision; evaluate PostgreSQL 19 + PostGIS 3.7.0 first and retain an evidence-based alternate |
 | Air-gapped operation is treated as disconnected UI mode | Unverifiable packages, stale authorization, unsafe replay | Explicit signed package, trust, time, key, replay and support workflow |
 | Backup is equated with snapshots | Unrecoverable data or missing evidence | Defined backup scope and restore evidence |
 | SaaS support bypasses tenant authorization | Privileged cross-tenant access | Explicit support identity, scope, time limit, approval and audit |
@@ -128,14 +128,14 @@ A deferred item is not automatically a blocker if its impact is bounded, its own
 
 | Work item | Deliverable | Current state |
 |---|---|---|
-| G2-A — Deployment profile scope | First-release profile selection and exclusions | Open |
-| G2-B — Tenant/security trust boundaries | Identity, context, privileged access and data-flow inventory | Open |
-| G2-C — Data authority and classification | Authority, classification and ownership registers | Open |
-| G2-D — Temporal/evidence governance | Retention, legal hold, evidence and disposition requirements | Open |
-| G2-E — Spatial and integration governance | CRS/quality and source authority registers | Open |
-| G2-F — Platform compatibility requirements | Version/dependency/support matrix requirements | Open; no compatibility test |
-| G2-G — Operations and resilience | Backup/restore, monitoring, incident, upgrade and support requirements | Open |
-| G2-H — Cross-review and acceptance | Architecture/security findings and Product Owner decision | Not started |
+| G2-A — Deployment profile scope | First-release profile selection and exclusions | Product direction recorded; responsibility review pending |
+| G2-B — Tenant/security trust boundaries | Identity, context, privileged access and data-flow inventory | Initial threat-boundary register drafted; Architecture/Security review pending |
+| G2-C — Data authority and classification | Authority, classification and ownership registers | Working registers drafted; customer-specific assignments pending |
+| G2-D — Temporal/evidence governance | Retention, legal hold, evidence and disposition requirements | Governance approach recorded; customer schedules and legal inputs pending |
+| G2-E — Spatial and integration governance | CRS/quality and source authority registers | Product scope recorded; customer CRS and field-level contracts pending |
+| G2-F — Platform compatibility requirements | Version/dependency/support matrix requirements | Upstream evidence refreshed; AVERGEO qualification not performed |
+| G2-G — Operations and resilience | Backup/restore, monitoring, incident, upgrade and support requirements | Responsibility baseline recorded; operational evidence and customer contract inputs pending |
+| G2-H — Cross-review and acceptance | Architecture/security findings and Product Owner decision | Open; independent review and explicit G2 acceptance not completed |
 
 ## 10. Explicit non-authorization and next gate
 
@@ -148,11 +148,23 @@ This assessment does not authorize:
 
 After G2 is completed and explicitly accepted, G3 technical design may be proposed as a separate scope. G3 must translate accepted domain and readiness constraints into reviewed logical/physical models, service/API contracts, module boundaries, database constraints, compatibility matrix, migration/recovery design, and threat model. G3 acceptance still does not authorize implementation.
 
-## 11. Change and evidence log
+## 11. Supporting G2 records
+
+- [G2 Governance Registers](g2-governance-registers.md)
+- [G2 Product Owner Decision Record](g2-product-owner-decisions.md)
+- [G2 Threat and Trust-Boundary Register](g2-threat-trust-boundary-register.md)
+- [G2 Platform Compatibility Evidence Register](g2-platform-compatibility-evidence.md)
+- [G2 External Review Findings and Unicode Hygiene](g2-review-findings-and-unicode-hygiene.md)
+
+## 12. Change and evidence log
 
 | Date | Change | Evidence / authority |
 |---|---|---|
 | 2026-12-06 | Assessment baseline opened from merged PR #4 | Main commit `43bbf7e0c8e38222044851c4384354cca939b438` |
 | 2026-12-06 | G2 readiness assessment v0.1.0 drafted | Documentation-only; pending review and Product Owner acceptance |
+| 2026-12-06 | Product-level first-release scope decisions recorded | G2-PO-DEC-001; customer-specific legal and operational inputs remain deferred |
+| 2026-12-06 | Threat/trust-boundary inventory drafted | G2-SEC-BOUNDARY-001; Architecture/Security review and risk assessment pending |
+| 2026-12-06 | Platform compatibility evidence refreshed | PostgreSQL 19 + PostGIS 3.7.0 added as G3 candidate; no AVERGEO compatibility validation |
+| 2026-12-06 | PR #6 review and bounded Unicode scan recorded | G2-REVIEW-001; scan covers only the three PR #6 changed files |
 
 **Current gate result:** G2 = OPEN / NOT PASSED. No runtime or platform validation has been performed.
