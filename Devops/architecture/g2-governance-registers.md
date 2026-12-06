@@ -20,7 +20,7 @@ This document converts the G2 governance deliverables into explicit working regi
 - Tenant isolation and least privilege apply to every register, workflow, integration, file, job, export and derived view under ADR-005.
 - Domain authority, tenant security scope, organizational responsibility, commercial entitlement and deployment responsibility are separate dimensions.
 
-No first-release deployment profile, data classification, retention duration, legal basis, RPO/RTO, service level, data residency, encryption/key custody model or customer responsibility is approved by this draft.
+Product-level first-release scope is recorded in [G2 Product Owner Decision Record](g2-product-owner-decisions.md). That record does not assign customer-specific legal authorities, actual data classifications, retention durations, residency, key custody or contractual service levels.
 
 ## 2. Data-domain authority register
 
@@ -169,30 +169,39 @@ A responsibility is not assigned merely because a profile name implies ownership
 11. Derived data remains non-authoritative, tenant-safe, versioned and freshness-aware.
 12. Core security and data-integrity safeguards cannot be made optional by edition or deployment profile.
 
-## 9. Outstanding Product Owner and customer decisions
+## 9. Product Owner decisions and customer-specific inputs
 
-| Decision ID | Decision required | Candidate choices / input needed | Authority | State |
-|---|---|---|---|---|
-| G2-PO-01 | Select first-release deployment profile(s) | Compact/local; Customer-controlled On-Premises; Dedicated/Private Cloud; Shared Cloud SaaS; Air-gapped overlay (which may be a later profile) | Product Owner | OPEN |
-| G2-PO-02 | Define first-release customer and operating model | Single-organization customer-controlled product; multi-tenant service; or bounded combination | Product Owner | OPEN |
-| G2-PO-03 | Approve product classification vocabulary | Candidate classes in §3; final labels and handling policy | Product Owner + Security | OPEN |
-| G2-PO-04 | Assign domain authority roles | Named owner/operator/steward/correction/commit authority per selected customer profile | Product Owner + customer | OPEN |
-| G2-PO-05 | Approve retention governance approach | Customer/jurisdiction schedules, legal-hold and disposition approval workflow; no universal durations | Product Owner + customer legal/data authority | OPEN |
-| G2-PO-06 | Set first-release spatial scope | CRS catalogue, formats, vertical/dynamic CRS, positional-quality profiles and local grids | Product Owner + GIS/customer authority | OPEN |
-| G2-PO-07 | Select integration scope and source-of-record contracts | First integrations and field-level authority mappings | Product Owner + integration owners | OPEN |
-| G2-PO-08 | Assign operations/support responsibilities | RACI and support-access model for each selected profile | Product Owner + customer/provider | OPEN |
-| G2-PO-09 | Define operational service objectives | Workload envelope, backup scope, restore objectives, monitoring and incident response; values require evidence | Product Owner + operator | OPEN |
-| G2-PO-10 | Decide offline/air-gap release scope | Connected offline client, controlled transfer, full air-gapped deployment, or deferred | Product Owner + Security/Operations | OPEN |
+Product-level decisions are recorded in [G2-PO-DEC-001](g2-product-owner-decisions.md). The decision record accepts or explicitly defers all ten G2-PO items; the remaining customer-specific inputs are tracked separately and must not be invented centrally.
+
+| Decision ID | Disposition | Remaining input / closure condition |
+|---|---|---|
+| G2-PO-01 | ACCEPTED | Customer-controlled On-Premises is the primary first-release target; Compact/local is evaluation-only; Dedicated/Private Cloud, Shared SaaS and full air-gap are deferred. |
+| G2-PO-02 | ACCEPTED | Single-customer, customer-controlled deployment initially; tenant security invariants remain mandatory; multi-tenant SaaS deferred. |
+| G2-PO-03 | ACCEPTED — vocabulary only | Actual labels and handling obligations require customer/jurisdiction classification. Unknown data is not Public. |
+| G2-PO-04 | DEFERRED — customer-specific | Named Asset Owner, Network Operator, stewards, approvers and tenant administrators must be appointed for each customer. |
+| G2-PO-05 | ACCEPTED — governance approach | Record-class schedules and legal-hold/disposition controls; actual durations and legal basis remain customer/jurisdiction inputs. |
+| G2-PO-06 | ACCEPTED — product scope | 2D fiber-network GIS core; advanced 3D, point-cloud, full CAD/BIM authoring and specialist spatial workflows deferred. |
+| G2-PO-07 | ACCEPTED — integration boundary | Governed file-based GIS exchange and documented API contracts first; prebuilt OSS/BSS/NMS/EMS/SDN/ERP/CRM connectors deferred. |
+| G2-PO-08 | ACCEPTED — responsibility baseline | Customer controls infrastructure and data operations; product supplier controls product artifacts and product maintenance; exact contract/support boundary remains customer-specific. |
+| G2-PO-09 | ACCEPTED — no unsupported promises | No numeric SLA/RPO/RTO/performance promise until workload and recovery evidence exists. |
+| G2-PO-10 | ACCEPTED — deferred capability | Full air-gap and field-device offline sync are outside first release; no vendor-hosted runtime dependency is required for core on-prem operations. |
 
 ## 10. Evidence and closure requirements
 
-To close this register package:
-- Product Owner decisions G2-PO-01 through G2-PO-10 must be accepted or explicitly deferred with rationale, owner, impact and release exclusion.
-- Customer/jurisdiction authorities must supply their own classification, retention, privacy, residency, legal-hold and data-rights requirements before customer data is processed.
+To close this register package and G2:
+- Customer/jurisdiction authorities must supply actual classification, retention, privacy, residency, legal-hold and data-rights requirements before their data is processed.
 - Domain owners and system-of-record contracts must be assigned for selected first-release domains/integrations.
 - Spatial authority and purpose-specific quality requirements must be documented for selected workflows.
-- Each selected deployment profile must have an approved responsibility matrix and threat/trust-boundary review.
-- Architecture and Security reviewers must record findings and unresolved high risks.
+- The threat/trust-boundary register must receive Architecture and Security review; likelihood, impact, residual risk and risk owners must be recorded.
+- The selected deployment responsibility model must be reviewed against a concrete customer operating context.
+- Platform compatibility candidates must be reviewed and the G3 evidence plan approved; no support claim may precede validation.
+- Architecture and Security reviewers must record findings and unresolved high risks with owners and treatment.
 - Product Owner must explicitly accept the completed G2 dossier.
 
-**Current disposition:** this v0.1.0 register is a structured working baseline, not a completed governance approval. G2 remains OPEN / NOT PASSED. No deployment profile is selected; no classification or retention period is approved; no technical or operational validation has been performed.
+Supporting G2 records:
+- [Product Owner decisions](g2-product-owner-decisions.md)
+- [Threat and trust-boundary register](g2-threat-trust-boundary-register.md)
+- [Platform compatibility evidence register](g2-platform-compatibility-evidence.md)
+- [External review findings and Unicode hygiene](g2-review-findings-and-unicode-hygiene.md)
+
+**Current disposition:** governance registers are a structured working baseline. Product-level first-release choices are recorded, while customer-specific legal and operational assignments remain deferred. G2 remains OPEN / NOT PASSED; no AVERGEO platform compatibility or runtime validation is claimed.
