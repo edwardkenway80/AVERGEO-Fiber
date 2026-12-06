@@ -48,7 +48,7 @@ The role names below are authority categories, not assigned people or organizati
 
 ## 3. Data classification register
 
-The categories below are a candidate classification vocabulary, not final sensitivity labels. The actual classification level, legal status and handling controls remain unassigned until Product Owner and customer/jurisdiction review.
+The categories below are the Product Owner-accepted product classification vocabulary under G2-PO-DEC-001. They are category names only, not assigned sensitivity levels or legal classifications. Actual records, legal status and handling controls remain customer/jurisdiction decisions.
 
 | Candidate class | Examples in AVERGEO context | Classification level | Minimum handling questions / proposed controls | Decision owner | Status |
 |---|---|---|---|---|---|
@@ -100,6 +100,7 @@ Every approved schedule must record: record class and scope; jurisdiction/custom
 
 | Governance item | Product-level rule established by ADR-007 | Operational authority / configurable decision | Current status |
 |---|---|---|---|
+| First-release spatial scope | 2D fiber-network GIS is the initial operational scope; CRS is explicit, coordinate operations are traceable, representations are versioned and positional quality is purpose-specific | Product Owner scope accepted; customer GIS/survey authority supplies CRS, grids and use-case thresholds | Product scope accepted; customer profiles TBD |
 | CRS registry/catalogue | CRS is explicit metadata; registry resolution is governed and versioned; offline operation must be considered | Product Owner defines supported registry governance; customer GIS authority selects applicable CRS catalogue and local definitions | Catalogue/version policy TBD |
 | Source CRS assignment | Preserve source coordinates; assignment/correction is distinct from coordinate transformation | Source data owner/survey authority supplies evidence; unresolved CRS remains unresolved/quarantined | Authority workflow TBD |
 | Coordinate operations | Explicit, qualified, reproducible operation with provenance; missing grids or ambiguity must be surfaced | GIS authority approves operation policy, area/epoch/accuracy requirements and permitted fallback | Operation catalogue TBD |
@@ -115,7 +116,7 @@ Every approved schedule must record: record class and scope; jurisdiction/custom
 
 ## 6. Integration authority register
 
-Each integration must be completed at field/domain level. Naming a system as an integration endpoint does not make it authoritative for every field.
+The first-release integration boundary is governed file-based GIS/data exchange plus documented versioned API contracts. Prebuilt OSS/BSS/NMS/EMS/SDN/ERP/CRM connectors are deferred. Each selected integration must be completed at field/domain level; naming a system as an endpoint does not make it authoritative for every field.
 
 | Integration / source category | Possible data exchanged | System-of-record decision | Authority and conflict rule | Idempotency / replay / audit | Status |
 |---|---|---|---|---|---|
@@ -133,26 +134,26 @@ Each integration must be completed at field/domain level. Naming a system as an 
 
 ## 7. Deployment responsibility matrix
 
-The profiles are planning categories only. No profile is currently declared supported or selected for the first release. Responsibilities below identify the questions that must be contractually assigned; they do not presume a provider/customer operating model.
+Customer-controlled On-Premises is the primary first-release target; Compact/local is limited to development, demonstration and controlled evaluation; Dedicated/Private Cloud, Shared SaaS and full air-gap are deferred. These are product-scope decisions, not validated support claims. The responsibility matrix records the accepted default split and remaining customer/contract-specific assignments.
 
-| Responsibility | Compact / local | Customer-controlled On-Premises | Dedicated / Private Cloud | Shared Cloud SaaS | Air-gapped overlay |
+| Responsibility | Compact / local (evaluation only) | Customer-controlled On-Premises (primary target) | Dedicated / Private Cloud (deferred) | Shared Cloud SaaS (deferred) | Air-gapped overlay (deferred) |
 |---|---|---|---|---|---|
-| Infrastructure, host and network operation | TBD — Product Owner/customer split | Customer ownership presumed by profile name; exact boundary TBD | TBD — customer/provider contract | Provider/customer shared responsibility TBD | Underlying host owner TBD; offline constraints explicit |
-| Application installation and upgrades | TBD | Customer/operator with approved package and support boundary TBD | TBD | Provider responsibility and customer change notice TBD | Controlled signed/offline package process TBD |
-| Database and PostGIS operations | TBD | Customer or contracted operator TBD | TBD | Provider operations subject to tenant isolation | Local customer/operator TBD; offline upgrade procedure |
-| Tenant provisioning and isolation | Tenant model and whether a single tenant is used TBD; no security invariant waived | Customer tenant/organization administration TBD | Customer-scoped isolation boundary and provider duties TBD | Provider tenant platform controls; customer tenant admin duties TBD | Tenant/device scope and transfer authority TBD |
-| Identity provider and credential lifecycle | Local identity vs external IdP TBD | Customer IdP and AVERGEO integration duties TBD | Customer/provider integration split TBD | Provider authentication service and customer identity administration TBD | Offline identity, credential expiry and revocation model TBD |
+| Infrastructure, host and network operation | Evaluation host owner TBD | Customer accountable for infrastructure, host, network zones and OS | Deferred | Deferred | Deferred |
+| Application installation and upgrades | Evaluation-only procedure TBD | Customer/operator installs approved product packages; supplier provides release artifacts, installation guidance and product updates under contract | Deferred | Deferred | Deferred |
+| Database and PostGIS operations | Evaluation only | Customer or customer-contracted operator owns database/PostGIS operations, patching and backup/restore | Deferred | Deferred | Deferred |
+| Tenant provisioning and isolation | Single evaluation tenant only; safeguards remain | Customer appoints tenant/organization administrators; platform tenant boundary and server-side authorization remain mandatory | Deferred | Deferred | Deferred |
+| Identity provider and credential lifecycle | Evaluation identity only | Customer owns IdP and principal lifecycle; product enforces validated identity and membership context | Deferred | Deferred | Deferred |
 | Authorization policy and privileged access | Customer/tenant security owner TBD | Customer security owner; support exception policy TBD | Joint boundary and scoped support access TBD | Provider privileged support requires explicit scoped, approved, time-bound and audited access | Offline privileged access and later review process TBD |
 | Encryption and key custody | Local key owner and recovery responsibilities TBD | Customer key custody expected to be decided contractually | Customer/provider key custody split TBD | Provider-managed vs customer-managed keys TBD | Offline key generation, rotation, escrow/recovery and revocation TBD |
 | Data classification, residency and privacy | Customer/jurisdiction decision | Customer/jurisdiction decision | Contract and jurisdiction decision | Provider/customer shared obligations; residency region TBD | Customer/jurisdiction decision; transfer media controls |
 | Evidence storage, integrity and malware handling | Adapter, quarantine and scanner responsibility TBD | Customer-selected storage/inspection services TBD | Contracted storage and inspection boundary TBD | Provider storage/inspection obligations TBD | Offline scanning, transfer station and content provenance TBD |
-| Backup, restore and disaster recovery | Operator and customer responsibilities TBD | Customer/contracted operator TBD | Contract-defined customer/provider split | Provider service scope and tenant-level recovery commitments TBD | Offline backup copy, media custody and restore process TBD |
+| Backup, restore and disaster recovery | Evaluation data only | Customer or contracted operator owns backup, restore and recovery execution; product supplier documents product-specific recovery requirements | Deferred | Deferred | Deferred |
 | Monitoring, audit and incident response | Local operator and security owner TBD | Customer SOC/operations and product support boundary TBD | Joint incident and evidence handling TBD | Provider detection/response plus customer notification/cooperation TBD | Local logs, transfer evidence and delayed incident reporting TBD |
 | Import, integration and source authority | Local source owner and steward TBD | Customer integration owner TBD | Contract-defined | Provider integration platform vs customer source authority TBD | Package issuer, courier/transfer custodian and import reviewer TBD |
 | Offline devices and field operations | Optional; enrollment and custody TBD | Customer device owner and sync operator TBD | Customer field device governance TBD | Provider sync service; customer device owner duties TBD | Explicit air-gap transfer, signing, validation and reconciliation chain TBD |
-| Support, data export and exit | Support scope, portability and deletion duties TBD | Customer-controlled support/export/exit clauses TBD | Joint exit and data return/destruction clauses TBD | Tenant export, termination, deletion and backup expiry obligations TBD | Physical media return/destruction and offline evidence chain TBD |
+| Support, data export and exit | No production support commitment | Customer controls customer data export and access; supplier support is contract-scoped, approved, time-limited and audited; exit/deletion terms remain contractual | Deferred | Deferred | Deferred |
 
-A responsibility is not assigned merely because a profile name implies ownership. Each selected profile requires a RACI/contract annex naming accountable and responsible parties for every row, including subprocessors and external identity/storage providers where applicable.
+The accepted On-Premises split is a product default, not a substitute for a customer contract. Before production use, each customer must name the accountable/responsible organizations and principals, define exceptions, and complete a RACI/contract annex including subprocessors and external identity/storage providers.
 
 ## 8. Cross-register invariants
 
