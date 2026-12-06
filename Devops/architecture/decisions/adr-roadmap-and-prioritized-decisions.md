@@ -554,6 +554,19 @@ The plan defines:
 
 **No code, schema, migration, installation, benchmark, runtime/security test, or production configuration is authorized by the plan.** Each such activity requires its own explicit scope and authorization.
 
+### 4.1 G2 — Platform and Data Readiness
+
+The G2 assessment is maintained in [G2 Platform and Data Readiness Assessment](../g2-platform-and-data-readiness-assessment.md), record **G2-READINESS-001 v0.1.0**.
+
+- **Status:** OPEN / NOT PASSED.
+- **Baseline:** PR #4 merge commit `43bbf7e0c8e38222044851c4384354cca939b438`.
+- **Coverage:** 13 readiness domains spanning tenant/security boundaries, data authority, temporal retention, spatial governance, ingestion/reconciliation, evidence storage, offline/air-gap, persistence compatibility, deployment profiles, entitlements, threat boundaries, and operational resilience.
+- **Required output:** named owners, data-governance registers, first-release deployment profile selection, compatibility requirements, architecture/security review findings, and explicit Product Owner acceptance.
+- **Non-authorization:** no database installation, schema/ORM/migration, fixture generation/loading, test execution, benchmark, security test, deployment, or release is authorized.
+- **Next gate:** G3 technical design may be proposed only after G2 has passed or bounded deferrals have been explicitly accepted.
+
+G2 distinguishes accepted architectural semantics from the operational policies and technical evidence still required. The PostgreSQL/PostGIS direction remains the ADR-012 reference baseline; exact supported combinations require fresh upstream compatibility/security review and subsequent AVERGEO validation. No supported-version or deployment-profile claim is established by this assessment.
+
 ## 5. Approval, validation and closure workflow
 
 1. Record the decision scope and explicit Product Owner approval; do not infer approval from a draft, recommendation, commit, or merge.
