@@ -1,6 +1,6 @@
 # AVERGEO Fiber — Domain Validation Scenario Catalogue
 
-**Status:** Product Owner-approved P0 catalogue scope under G1-P0-APPROVAL-001: DM-001–029 and DM-040–048 (38 scenarios total). P1 DM-030–036 and P2 DM-037–039 remain proposed. ID-001–018 and SEC-001–022 are approved P0 coverage obligations, not executable scenarios until decomposed. No scenarios executed.  
+**Status:** Product Owner-approved P0 specification baseline under G1-P0-APPROVAL-001 and G1-P0-SPEC-001 v1.0.0: DM-001–029 and DM-040–048 (38 scenarios), plus decomposed IDV-001–018 and SECV-001–022 coverage cases. G1 passed for documentation/domain acceptance on 2026-12-06. All 78 records remain Not Run; fixture datasets and tests are not instantiated/executed.  
 **Purpose:** Validate canonical domain rules and future ADR choices before schema or application implementation.  
 **Implementation status:** Scenarios are specified, not executed.
 
@@ -15,7 +15,7 @@
 
 ## 2. Asset identity and lifecycle — ADR-001 decision coverage
 
-The following ID scenarios are Product Owner-approved P0 design-validation coverage requirements under G1-P0-APPROVAL-001. They are requirement statements, not complete executable test cases; they remain unexecuted and require scenario-level setup/action/evidence decomposition before test use.
+The following ID rows remain the source requirement catalogue. Their scenario-level decomposition, exact fixture selectors, actors, outcomes and evidence assertions are recorded as IDV-001–IDV-018 in [G1 P0 Scenario Specification](g1-p0-scenario-specification.md). They are approved specification coverage, not executed tests.
 
 | ID | Scenario | Expected result |
 |---|---|---|
@@ -344,14 +344,14 @@ The following ID scenarios are Product Owner-approved P0 design-validation cover
 
 | Scenario range | Domain area | ADRs primarily validated | Priority |
 |---|---|---|---|
-| ID-001–018 | Identity, identifier namespace, merge/split, ownership and lifecycle coverage requirements | ADR-001, ADR-005, ADR-006, ADR-008 | P0 — coverage obligation approved; scenario decomposition pending |
+| ID-001–018 / IDV-001–018 | Identity, identifier namespace, merge/split, ownership and lifecycle | ADR-001, ADR-005, ADR-006, ADR-008 | P0 — decomposed specification approved; Not Run |
 | DM-001–005 | Existing core identity and lifecycle smoke scenarios | ADR-001, ADR-006 | P0 — approved; Not Run |
 | DM-006–011 | Physical graph and spatial separation | ADR-002, ADR-007 | P0 — approved; Not Run |
 | DM-012–016, DM-040–047 | Cable structure, endpoint typing, termination, patching, passive paths, tests and continuity | ADR-003 | P0 — approved; Not Run (reaffirmed) |
 | DM-048 | Fiber identity and identification-attribute stability | ADR-003 | P0 — approved; Not Run |
 | DM-017–023 | Logical mapping and capacity | ADR-004 | P0 — approved; Not Run |
 | DM-024–029 | Cross-domain tenant, organization, audit, and entitlement smoke scenarios | ADR-005, ADR-011 | P0 — approved; Not Run |
-| SEC-001–022 | Detailed tenant membership, scope, protected actions, delegation, machine identity, context propagation, privileged access, and security audit coverage obligations | ADR-005 | P0 — coverage obligation approved; individual scenario decomposition pending |
+| SEC-001–022 / SECV-001–022 | Tenant membership/scope, protected actions, delegation, machine identity, context propagation, privileged access and security audit | ADR-005 | P0 — decomposed specification approved; Not Run |
 | DM-030–034 | Spatial data and imports | ADR-007, ADR-008 | P1 — proposed; approval pending |
 | DM-035–036 | History and evidence | ADR-006, ADR-009 | P1 — proposed; approval pending |
 | DM-037–039 | Offline synchronization | ADR-010 | P2 — proposed; approval pending |
@@ -360,11 +360,11 @@ The following ID scenarios are Product Owner-approved P0 design-validation cover
 
 The core domain design is ready to move toward logical data modelling only when:
 - Every P0 ADR has an explicit decision status and recorded consequences; unresolved P0 decisions are approved or explicitly deferred with scope and rationale. ADR-001–ADR-005 have accepted architectural decisions to their recorded scopes. Their validation scenarios remain proposed and unexecuted except for the explicitly approved ADR-003 subset. Scenario approval and implementation validation remain separate outstanding gates.
-- All P0 scenarios have testable acceptance criteria and synthetic fixtures.
+- All approved P0 scenarios have testable acceptance criteria and exact logical synthetic fixture seed selectors; datasets remain uninstantiated.
 - No-path, broken continuity, conflicting allocation, and cross-tenant access fail safely.
 - The authoritative source of allocation and connectivity is unambiguous.
 - Actor attribution and history semantics are defined.
 - P1 import and spatial governance decisions have owners and a delivery sequence.
 - Any scenario not included in the first release is explicitly deferred with a reason.
 
-**Current status:** ADR-001–ADR-012 have architectural decisions accepted to the scopes recorded in their respective decision records. This does not approve every scenario in this catalogue. The Product Owner's G1-P0-APPROVAL-001 record approves DM-001–029 and DM-040–048 (38 catalogue scenarios total), reaffirming the original ADR-003 approval. ID-001–018 and SEC-001–022 are approved as P0 coverage obligations only and require decomposition before executable use. P1 DM-030–036, P2 DM-037–039, and remaining ADR-specific TH/SP/IM/EV/OS/ENT/PM requirement families retain their proposed/future status unless separately approved. No scenarios have been executed. P0 implementation readiness remains unproven because validation planning, authorization, and evidence are separate outstanding gates; it is no longer blocked by pending approval of ADR-005 design decisions. No database schema, migrations, or application code are specified or authorized by this document.
+**Current status:** ADR-001–ADR-012 remain accepted at their recorded architectural scopes. G1-P0-APPROVAL-001 approves DM-001–029 and DM-040–048 (38 catalogue scenarios). G1-P0-SPEC-001 v1.0.0 decomposes ID-001–018 as IDV-001–018 and SEC-001–022 as SECV-001–022, and pins logical seed selectors, actors, acceptance boundaries and evidence. G1 passed for documentation/domain acceptance on 2026-12-06. All 78 records remain Not Run; no fixture dataset has been instantiated and no tests have been implemented or executed. P1 DM-030–036, P2 DM-037–039, and TH/SP/IM/EV/OS/ENT/PM future families retain proposed/future status. This does not establish G2/G3 technical readiness or authorize implementation, fixture loading, schema, migrations, tests, deployment or release.
