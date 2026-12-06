@@ -249,7 +249,7 @@ The first work package is documentation and acceptance preparation only:
 
 1. **Prepared:** G0 traceability report across ADR-001–ADR-012, the canonical model, the domain scenario catalogue, and the DAT matrix; Product Owner acceptance remains pending.
 2. **Prepared:** first-pass [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md), including decision-group mapping, 223 formal invariant rows, five ADR-002 core topology rows, all 30 DAT source rows, canonical domain ownership, candidate scenario references, coverage gaps, and fixture/evidence requirements.
-3. **Outstanding:** complete dedicated positive/negative/conflict/unknown-data/authorization scenarios and per-scenario fixture/evidence contracts; review candidate row-level links for adequacy. No scenario approval is expanded.
+3. **Outstanding:** complete scenario-specific positive/negative/conflict/unknown-data/authorization acceptance criteria; pin each P0 scenario to exact fixture-pack versions and evidence assertions; review candidate row-level links for adequacy. The pack-level F-01–F-11 contracts are prepared separately. No scenario approval is expanded.
 4. **Prepared:** dedicated [F-01–F-11 fixture/evidence contracts](synthetic-fixture-evidence-contracts.md) with deterministic pack boundaries, required cases, outcomes, evidence, and isolation; Product Owner review remains pending. Do not load them into a database.
 5. Present the P0 scenario approval package for explicit Product Owner review.
 6. Record unresolved product decisions, deployment assumptions, and MVP target-customer questions.
