@@ -35,6 +35,7 @@ The architecture is intended to support a modular product core, configurable net
 | G0 baseline integrity and traceability | [G0 Baseline Integrity & Traceability Report](architecture/g0-baseline-integrity-traceability-report.md) |
 | Synthetic fixture and evidence contracts | [Synthetic Fixture & Evidence Contracts](architecture/synthetic-fixture-evidence-contracts.md) |
 | G1 P0 scenario scope approval | [G1 P0 Scenario Scope Approval](architecture/g1-p0-scenario-scope-approval.md) |
+| G1 P0 scenario specification | [G1 P0 Scenario Specification v1.0.0](architecture/g1-p0-scenario-specification.md) |
 | ADR invariant-to-scenario crosswalk | [ADR Invariant-to-Scenario Traceability Crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
 | Source GIS study and technical extraction | [Data/GIS Review](../data-gis-review/README.md) |
@@ -103,7 +104,7 @@ See [ADR-011](architecture/decisions/adr-011-optional-modules-edition-entitlemen
 ## Next architecture work
 
 1. **Completed:** Product Owner accepted G0 on 2026-12-06; see the [G0 report](architecture/g0-baseline-integrity-traceability-report.md) and row-level [ADR invariant-to-scenario crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) (223 formal invariants, five ADR-002 core topology invariants, and 30 DAT source rows).
-2. **Completed at scope level:** P0 scenario scope approved; see [G1 P0 Scenario Scope Approval](architecture/g1-p0-scenario-scope-approval.md). G1 remains open pending scenario-level decomposition and evidence pinning.
+2. **Completed:** G1 documentation/domain-acceptance gate passed on 2026-12-06. [G1 P0 Scenario Specification v1.0.0](architecture/g1-p0-scenario-specification.md) specifies 38 approved DM scenarios and decomposes IDV-001–018 and SECV-001–022. All 78 remain Not Run; no fixture datasets or tests have been instantiated/executed.
 3. Define the commercial edition/module/deployment compatibility matrix as a product release artifact under ADR-011.
 4. Seek separate authorization before any code, schema, migration, installation, benchmark, security test, or runtime validation.
 
