@@ -1,7 +1,7 @@
 # AVERGEO Fiber — Implementation Readiness & Validation Plan
 
 **Status:** Product Owner-approved execution-governance plan; G0 and G1 documentation/domain-acceptance gates passed on 2026-12-06. G1-P0-SPEC-001 v1.0.0 is the accepted scenario baseline; all 78 scenario records remain Not Run. Synchronized through PR #4.  
-**Baseline commit:** `5a31e1b5b45eb629f162fec5c437ed1fdc702617`  
+**Baseline commit:** `43bbf7e0c8e38222044851c4384354cca939b438` (PR #4 merged 2026-12-06)  
 **Plan date:** 2026-11-29  
 **Scope:** ADR-001–ADR-012, canonical domain model, domain-validation catalogue, DAT traceability matrix, and DevOps governance index.  
 **Purpose:** Establish an evidence-led path from accepted architectural decisions to implementation readiness, controlled implementation, verification, and release.  
@@ -15,11 +15,12 @@ The next work is therefore governed readiness and validation planning, not immed
 
 1. Establish a traceable and internally consistent requirements baseline.
 2. approve scenario-level acceptance criteria and representative synthetic fixtures.
-3. validate the domain contracts and cross-ADR invariants under a separately approved test scope.
-4. complete logical and physical technical design only after domain gaps are resolved or explicitly deferred.
-5. authorize implementation as a distinct decision.
-6. execute verification under an explicit test authorization and retain reproducible evidence.
-7. authorize release only after operational, security, recovery, and product-scope gates are satisfied.
+3. Complete G2 platform/data readiness registers and obtain architecture/security review and Product Owner acceptance.
+4. validate domain contracts and cross-ADR invariants under a separately approved test scope.
+5. complete logical and physical technical design only after domain/readiness gaps are resolved or explicitly deferred.
+6. authorize implementation as a distinct decision.
+7. execute verification under an explicit test authorization and retain reproducible evidence.
+8. authorize release only after operational, security, recovery, and product-scope gates are satisfied.
 
 ## 2. Governance principles
 
@@ -141,7 +142,7 @@ A result is valid only when the tested build, configuration, fixture version, en
 |---|---|---|
 | G0 — Baseline integrity | All 12 ADR statuses and scopes reconciled; canonical model links each material concept to its owning ADR; scenario catalogue status corrected; open issues and dependencies registered | **PASSED — Product Owner accepted 2026-12-06; see G0 report** |
 | G1 — Domain acceptance | P0 scenario scope explicitly approved; all critical invariants have positive and negative acceptance criteria; scenario-level fixture subsets and evidence assertions pinned; cross-ADR conflicts resolved or formally deferred | **PASSED for documentation/domain-acceptance scope on 2026-12-06; see G1-P0-SPEC-001 v1.0.0. Fixture instantiation and execution remain unauthorized** |
-| G2 — Platform and data readiness | Tenant/security model, temporal and spatial semantics, ingestion/evidence contracts, deployment profiles, and data ownership boundaries are implementation-ready | Product Owner with architecture/security review |
+| G2 — Platform and data readiness | Tenant/security model, temporal and spatial semantics, ingestion/evidence contracts, deployment profiles, and data ownership boundaries are implementation-ready | OPEN — G2-READINESS-001 v0.1.0 drafted; 13 domains assessed, closure evidence and review outstanding |
 | G3 — Technical design | Logical model, API/service contracts, module boundaries, persistence constraints, migration plan, backup/restore approach, compatibility matrix, and threat model reviewed | Product Owner separately approves technical design |
 | G4 — Implementation authorization | Explicit scope, deliverables, non-goals, repository/branch strategy, acceptance criteria, and rollback/recovery boundaries approved | Product Owner |
 | G5 — Verification authorization | Test scope, environments, data classification, security/concurrency/migration test permissions, evidence retention, and stop conditions approved | Product Owner |
@@ -250,18 +251,18 @@ The first work package is documentation and acceptance preparation only:
 3. **Completed:** G1-P0-SPEC-001 v1.0.0 specifies all 38 approved DM scenarios and decomposes IDV-001–018 and SECV-001–022, with logical seed selectors, actor context, acceptance boundaries and evidence assertions. All remain Not Run; no fixture datasets are instantiated.
 4. **Accepted:** dedicated [F-01–F-11 fixture/evidence contracts](synthetic-fixture-evidence-contracts.md) v1.0.0 with deterministic pack boundaries, required cases, outcomes, evidence, and isolation. Do not load them into a database without separate authorization.
 5. **Completed:** P0 scenario scope presented and approved; see [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md).
-6. Continue with G2 platform/data readiness planning; separately approve technical design (G3), implementation (G4), verification (G5), and release (G6) scopes.
+6. **In progress:** [G2 Platform and Data Readiness Assessment](g2-platform-and-data-readiness-assessment.md) v0.1.0 opened from PR #4 main baseline. It identifies 13 readiness domains, five deployment profile categories, required ownership/governance registers, compatibility evidence and G2 exit criteria. G2 remains OPEN / NOT PASSED; no platform validation or runtime work is authorized.
 
 No code, SQL, schema, ORM, migration, database installation, extension activation, import job, offline engine, benchmark, runtime/security test, or production configuration is included in this immediate backlog.
 
 ## 15. Approval and status record
 
 - **Plan status:** Product Owner-approved execution-governance plan; G0 and G1 documentation/domain-acceptance gates passed.
-- **Baseline:** PR #3 main baseline reconciled and extended by PR #4; G1-P0-SPEC-001 v1.0.0 is the current approved scenario specification.
+- **Baseline:** PR #4 merge commit `43bbf7e0c8e38222044851c4384354cca939b438`; G1-P0-SPEC-001 v1.0.0 is the current approved scenario specification.
 - **G0 status:** **Passed — Product Owner accepted 2026-12-06**; see G0 report and approval record.
 - **Architectural baseline:** ADR-001–ADR-012, each accepted to its explicitly recorded decision scope.
 - **Scenario approval:** G1-P0-APPROVAL-001 approves DM-001–029 and DM-040–048; G1-P0-SPEC-001 v1.0.0 decomposes IDV-001–018 and SECV-001–022. All 78 remain Not Run. P1/P2 remain proposed.
 - **Implementation authorization:** Not granted.
 - **Test execution authorization:** Not granted.
 - **Release authorization:** Not granted.
-- **Next gate:** G2 — platform and data readiness; requires a separate scope review. G1 passed for documentation/domain-acceptance only; implementation/test authorization remains not granted.
+- **Next gate:** G2 — platform and data readiness; OPEN / NOT PASSED under G2-READINESS-001 v0.1.0. G1 passed for documentation/domain-acceptance only; implementation, fixture generation/loading, test execution and release authorization remain not granted.
