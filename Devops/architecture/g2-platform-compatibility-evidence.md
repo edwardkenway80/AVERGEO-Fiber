@@ -65,7 +65,7 @@ No OGC/ISO conformance claim is made by naming these standards.
 
 ## 6. Official source register
 
-- PostgreSQL release announcement: https://www.postgresql.org/about/news/postgresql-19-released-3173/
+- PostgreSQL release announcement: https://www.postgresql.org/about/news/postgresql-19-released-3449/
 - PostgreSQL versioning policy: https://www.postgresql.org/support/versioning/
 - PostGIS 3.7.0 release: https://postgis.net/2026/10/PostGIS-3.7.0/
 - PostGIS 3.7.0 release notes: https://postgis.net/docs/release_notes.html
