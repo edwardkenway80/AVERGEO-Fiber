@@ -226,7 +226,7 @@ This crosswalk does not authorize implementation, logical/physical schema design
 
 This appendix assigns stable traceability row IDs without changing source decision semantics. Each row preserves the source invariant wording (and, for ADR-005, its recorded architectural consequence), points to the canonical model area, and identifies the closest existing scenario family and fixture pack.
 
-**Interpretation:** a scenario-family link is a candidate traceability link, not proof that every individual invariant is fully exercised by every listed scenario. No new scenario is approved here. Existing explicit approval remains limited to ADR-003 DM-012–DM-016 and DM-040–DM-047. All other DM/ADR-specific requirements retain their previously recorded proposed/future status. Every row remains **Not Run**. Dedicated positive, negative, conflict, unknown-data, authorization, and evidence cases plus complete fixture/evidence contracts remain G1 preparation work.
+**Interpretation:** a scenario-family link is a candidate traceability link, not proof that every individual invariant is fully exercised by every listed scenario. No new scenario is approved here. Existing explicit approval remains limited to ADR-003 DM-012–DM-016 and DM-040–DM-047. All other DM/ADR-specific requirements retain their previously recorded proposed/future status. Every row remains **Not Run**. Pack-level deterministic fixture/evidence contracts F-01–F-11 are now documented; dedicated positive, negative, conflict, unknown-data, authorization, and evidence cases plus exact scenario-to-fixture version pinning remain G1 preparation work.
 
 ADR-002 is maintained as an approved decision brief in the roadmap, not a standalone ADR. Its five unnumbered core invariants receive editorial traceability IDs below; their source wording is preserved. ADR-003 has no separate numbered cross-decision-invariant section: its seven approved decisions and accepted refinements remain mapped in §3, with the approved scenario boundary unchanged. No synthetic ADR-003 invariant list is invented.
 
@@ -475,7 +475,7 @@ The following **223** rows enumerate all formal numbered cross-decision invarian
 - Formal numbered rows: ADR-001 (14), ADR-004 (6), ADR-005 (23), ADR-006 (24), ADR-007 (24), ADR-008 (26), ADR-009 (26), ADR-010 (26), ADR-011 (24), ADR-012 (30) = **223 rows**, plus five editorial ADR-002 core-invariant rows.
 - ADR-002/ADR-003 detailed decision records remain in the roadmap. Their source structure is not silently rewritten by this crosswalk.
 - Scenario-family links are candidate traceability references only. They do not mean every invariant has a dedicated complete scenario, and they do not convert any proposed requirement into an approved test.
-- The row-level invariant inventory is prepared. G0 remains pending Product Owner acceptance and review/completion of deterministic fixture and evidence contracts F-01–F-11. G1 approval remains a separate action.
+- The row-level invariant and DAT inventories are prepared, and pack-level fixture/evidence contracts F-01–F-11 are documented. G0 remains pending Product Owner acceptance and review of scenario adequacy and fixture/evidence mappings. G1 approval remains a separate action.
 
 ## 10. Row-level DAT source requirement traceability
 
