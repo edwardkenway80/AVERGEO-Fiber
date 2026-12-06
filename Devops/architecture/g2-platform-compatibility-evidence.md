@@ -57,7 +57,7 @@ For every selected OS/CPU/package combination, capture:
 ## 5. Standards and interoperability evidence
 
 - OGC GeoPackage Encoding Standard 1.4.0 is the preferred portable geospatial exchange candidate. Its compliance rules do not guarantee preservation of every AVERGEO domain concept; mappings and loss reports are required.
-- OGC Features and Geometries JSON (JSON-FG), announced 2026-05-21, extends GeoJSON for additional feature/geometry semantics. Evaluate only where API exchange needs justify it.
+- OGC Features and Geometries JSON (JSON-FG) — Part 1: Core, v1.0.0 (OGC 21-045r1), released 2026-05-21 — extends GeoJSON with declared CRS, temporal characteristics and conformance metadata. Evaluate only where API exchange needs justify it.
 - OGC API Features should be considered for interoperable feature access, with explicit CRS and filtering semantics; exact parts and versions must be selected in G3.
 - ISO 19111 governs referencing by coordinates; ISO 19157-1 provides a quality framework. Neither establishes one universal CRS or positional-accuracy threshold for all customers.
 
