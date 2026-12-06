@@ -539,7 +539,7 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ## 4. Implementation readiness and validation plan
 
-The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The G0 baseline review is recorded in [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md), with the [ADR Invariant-to-Scenario Traceability Crosswalk](../adr-invariant-scenario-traceability-crosswalk.md) as its detailed decision-group mapping supplement. These documents supplement, and do not replace, the priority order and individual ADRs in this register.
+The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The accepted [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md), [ADR Invariant-to-Scenario Traceability Crosswalk](../adr-invariant-scenario-traceability-crosswalk.md), [Synthetic Fixture & Evidence Contracts](../synthetic-fixture-evidence-contracts.md), and [G1 P0 Scenario Scope Approval](../g1-p0-scenario-scope-approval.md) record the current acceptance baseline. These documents supplement, and do not replace, the priority order and individual ADRs in this register.
 
 The plan defines:
 - workstreams WS-0 through WS-7, preserving the dependency order and treating ADR-005 security/tenant boundaries as cross-cutting prerequisites;
@@ -550,7 +550,7 @@ The plan defines:
 - a candidate MVP boundary and deployment-profile validation strategy;
 - accountable roles, risk controls, deliverables, and the immediate documentation-only backlog.
 
-**Current execution state:** G0 review findings and documentation corrections are prepared in the linked G0 report and this change set; G0 is not passed until the Product Owner accepts the report and remaining traceability actions. No new scenarios are approved, and implementation, test execution, and release remain unauthorized. Existing ADR-003 scenario approval remains limited to DM-012–016 and DM-040–047; DM-048 remains proposed. Other validation requirements retain the approval status recorded in their owning ADR/catalogue.
+**Current execution state (2026-12-06):** G0 — Baseline Integrity is **Passed**, following explicit Product Owner acceptance. P0 scenario scope is approved under G1-P0-APPROVAL-001: DM-001–DM-029 and DM-040–DM-048 (38 catalogue scenarios); ID-001–018 and SEC-001–022 are accepted as coverage obligations only and require scenario-level decomposition. G1 — Domain Acceptance remains **Open** until scenario-level acceptance criteria, exact fixture subsets and evidence assertions are completed. P1/P2 scenarios remain proposed. Implementation, fixture instantiation, test execution, and release remain unauthorized.
 
 **No code, schema, migration, installation, benchmark, runtime/security test, or production configuration is authorized by the plan.** Each such activity requires its own explicit scope and authorization.
 
