@@ -69,7 +69,7 @@ The detailed first-pass mapping is maintained in the [ADR Invariant-to-Scenario 
 - The scenario catalogue contains DM-001–DM-048 and ID-001–ID-018.
 - ADR-specific validation families are recorded in their owning ADRs and summarized in the readiness plan.
 - The DAT matrix maps source chapters/sections to product capabilities, deployment applicability, configurable boundaries, and validation cautions.
-- The readiness plan defines workstreams, fixture packs F-01–F-11, validation layers L0–L5, and gates G0–G6.
+- The readiness plan defines workstreams, fixture packs F-01–F-11, validation layers L0–L5, and gates G0–G6; the dedicated [Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md) now specifies each pack's seed scope, required cases, expected outcomes, evidence, and isolation.
 
 ### 5.2 Remaining traceability gaps
 
@@ -77,7 +77,7 @@ The detailed first-pass mapping is maintained in the [ADR Invariant-to-Scenario 
 2. **DAT-to-owner links:** the DAT matrix maps source requirements to product capabilities and deployment profiles, but does not consistently expose the owning ADR and canonical domain concept as explicit columns for every source row.
 3. **Row-level invariant mapping:** complete source-row inventory is now present in crosswalk §6 (223 formal rows plus five ADR-002 core topology rows). The scenario-family links are provisional; one-to-one scenario adequacy and evidence remain open.
 4. **Scenario catalogue consolidation:** DM scenarios are centralized, while ID/SEC/TH/SP/IM/EV/OS/ENT/PM requirements remain primarily in their owning ADRs. The crosswalk links these families without duplicating or redefining their expected outcomes.
-5. **Scenario quality:** each candidate scenario still needs complete preconditions, deterministic fixture references, actor/permission context, authoritative outcome, negative behavior, evidence contract, and versioned approval record required by the readiness plan.
+5. **Scenario quality:** each candidate scenario still needs complete preconditions, actor/permission context, authoritative outcome, negative behavior, and a versioned approval record. The F-01–F-11 pack-level fixture/evidence contracts are now prepared; exact scenario-to-fixture version pinning and scenario-specific evidence assertions remain to be completed during G1 scenario specification.
 6. **DAT row-level traceability:** all 30 structured DAT matrix rows now have explicit owning ADR, canonical concept, candidate scenario, fixture, and evidence-class references in crosswalk §10.
 7. **ADR-002/ADR-003 record structure:** their detailed decision briefs remain embedded in the roadmap. Consider standalone ADR files only as a documentation-maintenance improvement; extraction must preserve approved text and must not alter decision semantics.
 
@@ -108,7 +108,7 @@ These gaps are traceability/readiness work. They do not invalidate the recorded 
 | Open issues and dependencies registered | **Prepared:** remaining gaps and dependency boundaries recorded in this report and crosswalk. |
 | Product Owner accepts G0 report | **Pending.** |
 
-**G0 is not passed.** Row-level traceability inventories are prepared for 223 formal numbered invariants, five ADR-002 core topology invariants, and all 30 structured DAT matrix rows. Product Owner acceptance, dedicated scenario adequacy review, and deterministic fixture/evidence contracts F-01–F-11 remain outstanding. G1 cannot be considered passed until the P0 scenario scope and fixtures are separately reviewed and approved.
+**G0 is not passed.** Row-level traceability inventories are prepared for 223 formal numbered invariants, five ADR-002 core topology invariants, and all 30 structured DAT matrix rows. Pack-level deterministic fixture/evidence contracts F-01–F-11 are now documented and internally aligned with the readiness plan and crosswalk. Product Owner acceptance and review of scenario adequacy, exact scenario-to-fixture pinning, and evidence assertions remain pending. G1 cannot be considered passed until the P0 scenario scope and fixture versions are separately reviewed and approved.
 
 ## 8. Explicit non-authorization record
 
@@ -125,6 +125,6 @@ All validation IDs remain specifications until their approval and execution are 
 1. Product Owner reviews and accepts or returns this G0 report.
 2. Review the completed row-level ADR invariant → canonical concept → candidate scenario → fixture → evidence inventory; resolve any remaining ownership or coverage gaps.
 3. Review the 30-row DAT source mapping and confirm customer-specific assumptions remain non-universal.
-4. Complete per-scenario deterministic synthetic fixture specifications and evidence contracts F-01–F-11.
+4. Review the prepared [F-01–F-11 Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md), then pin exact fixture versions and evidence assertions to each P0 scenario.
 5. Prepare the G1 P0 scenario approval package; scenario approval remains a separate Product Owner action.
 6. Seek separate authorization before any implementation or test execution.
