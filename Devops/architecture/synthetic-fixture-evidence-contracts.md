@@ -1,6 +1,6 @@
 # AVERGEO Fiber — Synthetic Fixture & Evidence Contracts
 
-**Status:** Documentation specification prepared for Product Owner review; no fixtures have been instantiated or executed.  
+**Status:** Specification v1.0.0; Product Owner-approved as a pack-level contract on 2026-12-06; no fixture datasets have been instantiated or executed.  
 **Applies to:** F-01–F-11 in the Implementation Readiness & Validation Plan.  
 **Authority:** The owning ADR remains authoritative for domain semantics. This document defines repeatable fixture boundaries and evidence expectations; it does not approve validation scenarios or authorize implementation/test execution.
 
@@ -214,7 +214,7 @@ Each run must use isolated fixture namespaces and a fresh manifest. Shared fixtu
 
 ## 5. Acceptance and governance status
 
-The contracts above are **prepared specifications**, not instantiated fixtures, approved scenarios, or test evidence. Before G1:
+The contracts above are **Product Owner-approved pack-level specifications v1.0.0**, not instantiated fixture datasets or test evidence. The P0 scenario-scope approval is recorded separately in [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md). Before G1 can pass:
 1. Product Owner reviews the fixture content, scope, and candidate scenario references.
 2. Architecture/security review confirms cross-pack semantics and tenant boundaries.
 3. Each P0 scenario receives explicit setup/action/expected outcome/negative behavior and exact fixture version.
