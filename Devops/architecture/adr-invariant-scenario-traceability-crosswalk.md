@@ -1,7 +1,7 @@
 # AVERGEO Fiber — ADR Invariant-to-Scenario Traceability Crosswalk
 
-**Status:** G0 working crosswalk v0.1; prepared for Product Owner review.  
-**Baseline:** `main` after PR #3, commit `5a31e1b5b45eb629f162fec5c437ed1fdc702617`.  
+**Status:** G0 accepted; G1 P0 scenario specification v1.0.0 accepted and G1 passed for documentation/domain-acceptance scope on 2026-12-06. All 78 scenario records remain Not Run.  
+**Baseline:** G0 baseline from PR #3, reconciled and extended on PR #4; current specification is G1-P0-SPEC-001 v1.0.0.  
 **Scope:** ADR-001–ADR-012; canonical domain model; DM and ADR-specific validation requirement families; DAT source chapters.  
 **Method:** Static mapping of approved architectural decision groups and recorded scenario specifications. This is not test evidence and does not approve any scenario.
 
@@ -24,13 +24,16 @@ A scenario reference is not evidence of execution. Priority is not approval. No 
 
 | Scenario set | Current status | Permitted interpretation |
 |---|---|---|
-| DM-012–DM-016 | Explicit Product Owner approval under ADR-003 | Approved scenario design only; not executed |
-| DM-040–DM-047 | Explicit Product Owner approval under ADR-003 | Approved scenario design only; not executed |
-| DM-001–DM-011, DM-017–DM-039 | Proposed | Not approved; not executed |
-| DM-048 | Proposed extension | Not approved; not executed |
-| ID-001–018, SEC-001–022, TH-001–024, SP-001–030, IM-001–030, EV-001–030, OS-001–030, ENT-001–030, PM-001–030 | Future validation requirements in owning ADRs | Require scenario specification/approval as applicable; not executed |
+| DM-001–DM-029 and DM-040–DM-048 | Product Owner-approved P0 scope under G1-P0-APPROVAL-001 | Scenario specification approved; all Not Run |
+| ID-001–ID-018 | P0 coverage obligation decomposed as IDV-001–IDV-018 in G1-P0-SPEC-001 | Scenario-level acceptance specification approved; all Not Run |
+| SEC-001–SEC-022 | P0 coverage obligation decomposed as SECV-001–SECV-022 in G1-P0-SPEC-001 | Scenario-level acceptance specification approved; all Not Run |
+| DM-030–DM-036 | P1 proposed | Not approved; Not Run |
+| DM-037–DM-039 | P2 proposed | Not approved; Not Run |
+| TH/SP/IM/EV/OS/ENT/PM requirement families | Future validation requirements in owning ADRs | Retain their existing proposed/future status; not executed |
 
-The only approved scenarios are the ADR-003 ranges above. No scenario approval is extended by this document.
+The approved DM range contains 38 distinct scenarios. The IDV and SECV records decompose previously approved coverage obligations and do not change the DM catalogue scope. Approval is specification-only: it does not instantiate fixtures, authorize implementation, or authorize test execution.
+
+See [G1 P0 Scenario Specification](g1-p0-scenario-specification.md), [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md), and [Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md).
 
 ## 3. ADR decision-group to canonical-domain and scenario mapping
 
@@ -204,20 +207,18 @@ The detailed deterministic contracts for all eleven fixture packs are maintained
 
 Every fixture pack requires a versioned manifest, deterministic synthetic identifiers and seed order, explicit tenant/actor/time context where applicable, expected positive and negative outcomes, a reproducible reset contract, and evidence metadata identifying the fixture/scenario/build/configuration/run. The dedicated contract document defines pack-specific seed contents, cases, authoritative outcomes, evidence artifacts, and cross-pack isolation.
 
-No fixtures have been instantiated or run. All referenced scenarios retain their existing approval state and remain Not Run. In particular, the only explicit scenario approval remains ADR-003 DM-012–DM-016 and DM-040–DM-047.
+No fixtures have been instantiated or run. The 38 approved DM scenarios and 40 decomposed IDV/SECV coverage scenarios are specification-only and remain Not Run. Exact logical seed selectors, actor context, acceptance boundaries and evidence assertions are pinned in G1-P0-SPEC-001.
 
 ## 7. Coverage gaps and next actions
 
-1. Review the prepared F-01–F-11 pack-level contracts and the corrected DAT row-to-fixture allocation; confirm that each mapping is appropriate for its source requirement.
-2. Pin exact fixture-pack versions and scenario-specific seed subsets to each P0 scenario; a pack-level contract alone is not a complete scenario specification.
-3. Add or refine positive, negative, conflict, unknown-data, authorization, and failure-mode scenarios for the identified ADR coverage gaps: ADR-002 As-Built/route groups; ADR-004 protection/monitoring/integration; ADR-005 delegation and async context; ADR-006 retention/erasure; ADR-007 dynamic CRS/quality; ADR-008 atomic reconciliation; ADR-009 storage lifecycle/restore; ADR-010 partial batches/air-gap; ADR-011 downgrade/offline grants; and ADR-012 migrations/recovery.
-4. For every scenario, define setup, actor/tenant/authorization context, action, expected authoritative state, negative behavior, concurrency/time conditions, exact fixture version, evidence, and owning invariant.
-5. Submit proposed scenario additions for Product Owner approval separately. Do not alter the current approved scenario set.
-6. Keep execution state Not Run until an authorized test run produces attributable evidence.
+1. Maintain G1-P0-SPEC-001 v1.0.0 as the canonical scenario-level acceptance and seed-selector index for the approved P0 scope.
+2. Keep the explicitly deferred ADR-002/004/007/008/009/010/011/012 coverage gaps visible in the G1 specification and re-open them when those feature scopes enter MVP/customer commitments.
+3. Before any future run, obtain separate authorization, instantiate immutable synthetic fixture datasets, record manifest digests and pin policy/build/environment versions.
+4. Keep all scenario states Not Run until an authorized run produces attributable machine-readable evidence.
 
 ## 8. Explicit non-authorization
 
-This crosswalk does not authorize implementation, logical/physical schema design, SQL changes, migrations, database installation, test implementation or execution, benchmarks, security tests, deployment, customer data ingestion, or release. It does not approve any scenario beyond DM-012–DM-016 and DM-040–DM-047.
+This crosswalk does not authorize implementation, logical/physical schema design, SQL changes, migrations, database installation, fixture loading, test implementation or execution, benchmarks, security tests, deployment, customer data ingestion, or release. Scenario specification approval is limited to the sets stated in §2.
 
 
 ## 6. Row-level approved invariant traceability
@@ -226,7 +227,7 @@ This crosswalk does not authorize implementation, logical/physical schema design
 
 This appendix assigns stable traceability row IDs without changing source decision semantics. Each row preserves the source invariant wording (and, for ADR-005, its recorded architectural consequence), points to the canonical model area, and identifies the closest existing scenario family and fixture pack.
 
-**Interpretation:** a scenario-family link is a candidate traceability link, not proof that every individual invariant is fully exercised by every listed scenario. No new scenario is approved here. Existing explicit approval remains limited to ADR-003 DM-012–DM-016 and DM-040–DM-047. All other DM/ADR-specific requirements retain their previously recorded proposed/future status. Every row remains **Not Run**. Pack-level deterministic fixture/evidence contracts F-01–F-11 are now documented; dedicated positive, negative, conflict, unknown-data, authorization, and evidence cases plus exact scenario-to-fixture version pinning remain G1 preparation work.
+**Interpretation:** a scenario-family link is a traceability relationship, not proof that every invariant is fully exercised. Approval and execution are governed by §2 and G1-P0-SPEC-001 v1.0.0. DM-001–DM-029 and DM-040–DM-048 are approved specification scope; IDV-001–018 and SECV-001–022 decompose the accepted coverage obligations. All remain **Not Run**. Fixture contracts and logical seed selectors are specifications only; no dataset exists.
 
 ADR-002 is maintained as an approved decision brief in the roadmap, not a standalone ADR. Its five unnumbered core invariants receive editorial traceability IDs below; their source wording is preserved. ADR-003 has no separate numbered cross-decision-invariant section: its seven approved decisions and accepted refinements remain mapped in §3, with the approved scenario boundary unchanged. No synthetic ADR-003 invariant list is invented.
 
