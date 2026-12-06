@@ -29,6 +29,8 @@ G2 passage requires an accepted readiness dossier and explicit Product Owner acc
 
 ## 3. Readiness assessment register
 
+The role-based accountable function, required reviewer, current evidence and remaining closure artifact for each of the 13 domains are detailed in [G2 Domain Accountability and Closure Matrix](g2-domain-accountability-and-closure-matrix.md). This assignment is functional, not a claim that named customer personnel or independent reviewers have been appointed.
+
 Status meanings:
 - **Accepted semantics:** the governing ADR establishes the domain rule.
 - **Partially defined:** the rule exists, but product policy, deployment profile, or operational boundary is incomplete.
@@ -156,6 +158,8 @@ After G2 is completed and explicitly accepted, G3 technical design may be propos
 - [G2 Platform Compatibility Evidence Register](g2-platform-compatibility-evidence.md)
 - [G2 External Review Findings and Unicode Hygiene](g2-review-findings-and-unicode-hygiene.md)
 - [G2 Cross-Document Consistency Review](g2-cross-document-consistency-review.md)
+- [G2 Domain Accountability and Closure Matrix](g2-domain-accountability-and-closure-matrix.md)
+- [G3–G6 Controlled Delivery Framework](g3-g6-controlled-delivery-framework.md)
 
 ## 12. Change and evidence log
 
@@ -168,5 +172,7 @@ After G2 is completed and explicitly accepted, G3 technical design may be propos
 | 2026-12-06 | Platform compatibility evidence refreshed | PostgreSQL 19 + PostGIS 3.7.0 added as G3 candidate; no AVERGEO compatibility validation |
 | 2026-12-06 | PR #6 review and bounded Unicode scan recorded | G2-REVIEW-001; scan covers only the three PR #6 changed files |
 | 2026-12-06 | Internal G2 cross-document consistency review completed | G2-CROSS-REVIEW-001; independent Architecture/Security review remains open |
+| 2026-12-06 | G2 functional accountability and preliminary risk triage recorded | G2-ACCOUNTABILITY-001; likelihood/residual risk and independent review remain open |
+| 2026-12-06 | Controlled G3–G6 delivery framework recorded | DELIVERY-G3-G6-001; downstream gates remain blocked/not authorized |
 
 **Current gate result:** G2 = OPEN / NOT PASSED. No runtime or platform validation has been performed.
