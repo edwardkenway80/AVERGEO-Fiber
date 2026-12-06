@@ -204,5 +204,6 @@ Supporting G2 records:
 - [Threat and trust-boundary register](g2-threat-trust-boundary-register.md)
 - [Platform compatibility evidence register](g2-platform-compatibility-evidence.md)
 - [External review findings and Unicode hygiene](g2-review-findings-and-unicode-hygiene.md)
+- [Cross-document consistency review](g2-cross-document-consistency-review.md)
 
 **Current disposition:** governance registers are a structured working baseline. Product-level first-release choices are recorded, while customer-specific legal and operational assignments remain deferred. G2 remains OPEN / NOT PASSED; no AVERGEO platform compatibility or runtime validation is claimed.
