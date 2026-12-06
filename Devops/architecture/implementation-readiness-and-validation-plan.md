@@ -106,23 +106,23 @@ Overlapping scenarios must have one canonical scenario record and multiple trace
 
 ## 6. Synthetic validation data strategy
 
-Create versioned, deterministic synthetic fixtures. The initial fixture set should be small enough for fast repeatable tests but rich enough to exercise graph, temporal, spatial, tenant, and import edge cases.
+The deterministic fixture and evidence contracts are maintained in the dedicated [Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md) document. That document is authoritative for the F-01–F-11 pack boundaries, seed requirements, positive/negative/conflict cases, expected outcomes, evidence manifests, isolation, reset, and reproducibility.
 
-| Fixture pack | Minimum contents | Primary use |
+| Fixture pack | Contract scope | Primary ADR ownership |
 |---|---|---|
-| F-01 — Identity and organizations | Two tenants; multiple organizations; overlapping external identifiers across source namespaces; duplicate and ambiguous candidates | ADR-001, ADR-005, ADR-006, ADR-008 |
-| F-02 — Physical network | Linear path, branch, loop, disconnected components, dangling segment, geometric crossing without a graph node, shared route | ADR-002, ADR-007 |
-| F-03 — Optical plant | Multiple cable construction profiles; individually identified fibers and ends; splice, termination, connector mating, patch cord, splitter paths, invalid pairings | ADR-003 |
-| F-04 — Logical services and capacity | Circuits with valid/invalid physical mappings; exclusive and shareable resources; reservations; protection groups; concurrent allocation attempts | ADR-004 |
-| F-05 — Spatial reference | Multiple CRS, axis-order cases, 2D/3D features, source and transformed geometry, known positional-quality metadata, invalid geometry | ADR-007, ADR-008, ADR-012 |
-| F-06 — Temporal history | Backdated corrections, late-arriving facts, superseded relationships, transaction-time reconstruction, retention holds | ADR-006 |
-| F-07 — Ingestion packages | Repeated deliveries, versioned mappings, stale/authoritative/conflicting source assertions, malformed and partially valid records | ADR-008, ADR-009 |
-| F-08 — Evidence objects | Valid, missing, corrupted, duplicate, oversized, unauthorized, and unavailable file references with integrity metadata | ADR-009 |
-| F-09 — Offline operations | Multiple devices/users, duplicate retries, out-of-order dependencies, stale base versions, partial batch results, conflicts | ADR-010 |
-| F-10 — Entitlement states | Core/optional capability catalogue, compatible/incompatible grants, expiry, revocation, offline verification, downgrade | ADR-011 |
-| F-11 — Persistence and migration | Representative relational/spatial/graph volumes, migration interruption points, tenant distributions, backup/restore snapshots | ADR-012 |
+| F-01 | Asset identity, external identifier namespaces, organization hierarchy, tenant isolation, aliases, ambiguity, merge/split lineage | ADR-001, ADR-005, ADR-006, ADR-008 |
+| F-02 | Physical topology, routes, segment/cable installation, containment, representation maturity and As-Built acceptance | ADR-002, ADR-007, ADR-001 |
+| F-03 | Cable construction, Fiber identity, typed endpoints, splices, mating, patching, passive paths and tracing | ADR-003, ADR-006, ADR-009 |
+| F-04 | Logical circuits, physical mapping, reservations/allocations, capacity, protection, concurrency and revalidation | ADR-004, ADR-003, ADR-005, ADR-006 |
+| F-05 | CRS, axis order/units, coordinate operations, dimensions, geometry quality and representation lineage | ADR-007, ADR-006, ADR-008, ADR-012 |
+| F-06 | Valid/transaction time, provenance, correction, reconstruction, retention and legal hold | ADR-006, ADR-001, ADR-005, ADR-009 |
+| F-07 | Staged imports, source authority, mapping/versioning, identity matching, validation, idempotency and reconciliation | ADR-008, ADR-001, ADR-005, ADR-006, ADR-009 |
+| F-08 | Evidence identity, content integrity, authorization, storage availability, portability and retention | ADR-009, ADR-005, ADR-006, ADR-010 |
+| F-09 | Offline operation lifecycle, device identity, retries, dependencies, authorization revalidation, conflicts and air-gap transfer | ADR-010, ADR-005, ADR-006, ADR-008, ADR-009 |
+| F-10 | Capability catalogue, entitlement grants, expiry/revocation, offline verification, dependencies and downgrade preservation | ADR-011, ADR-005, ADR-006, ADR-009, ADR-012 |
+| F-11 | Relational/spatial/graph persistence, tenant partitions, migrations, interruption/recovery, backup/restore and workload profiles | ADR-012, ADR-005–ADR-010 |
 
-All fixtures must use synthetic names, identifiers, coordinates, and records. Any future customer-provided dataset requires separate authorization, rights/privacy review, sanitization, and an explicit fixture classification.
+The pack IDs are stable references. Their contents are specifications only: no fixture data has been instantiated, loaded, or executed. Candidate scenario links do not grant scenario approval. All packs use synthetic names, identifiers, coordinates, and records; customer data requires separate authorization and rights/privacy review.
 
 ## 7. Validation layers and evidence
 
@@ -250,7 +250,7 @@ The first work package is documentation and acceptance preparation only:
 1. **Prepared:** G0 traceability report across ADR-001–ADR-012, the canonical model, the domain scenario catalogue, and the DAT matrix; Product Owner acceptance remains pending.
 2. **Prepared:** first-pass [ADR Invariant-to-Scenario Traceability Crosswalk](adr-invariant-scenario-traceability-crosswalk.md), including decision-group mapping, 223 formal invariant rows, five ADR-002 core topology rows, all 30 DAT source rows, canonical domain ownership, candidate scenario references, coverage gaps, and fixture/evidence requirements.
 3. **Outstanding:** complete dedicated positive/negative/conflict/unknown-data/authorization scenarios and per-scenario fixture/evidence contracts; review candidate row-level links for adequacy. No scenario approval is expanded.
-4. Prepare F-01–F-11 synthetic fixture specifications; do not load them into a database yet.
+4. **Prepared:** dedicated [F-01–F-11 fixture/evidence contracts](synthetic-fixture-evidence-contracts.md) with deterministic pack boundaries, required cases, outcomes, evidence, and isolation; Product Owner review remains pending. Do not load them into a database.
 5. Present the P0 scenario approval package for explicit Product Owner review.
 6. Record unresolved product decisions, deployment assumptions, and MVP target-customer questions.
 7. Return with a G0/G1 readiness assessment and a proposed, separately scoped validation authorization request.
@@ -261,7 +261,7 @@ No code, SQL, schema, ORM, migration, database installation, extension activatio
 
 - **Plan status:** Proposed for Product Owner review.
 - **Prepared against:** `main` baseline after PR #3, commit `5a31e1b5b45eb629f162fec5c437ed1fdc702617`.
-- **G0 status:** Review and documentation corrections prepared; first-pass decision-group crosswalk prepared; Product Owner acceptance and complete fixture/evidence contracts remain pending; row-level invariant and DAT source inventories are prepared for review.
+- **G0 status:** Review and documentation corrections prepared; first-pass decision-group crosswalk prepared; Product Owner acceptance and fixture/evidence contracts are prepared in a dedicated document and await Product Owner review; row-level invariant and DAT source inventories are prepared for review.
 - **Architectural baseline:** ADR-001–ADR-012, each accepted to its explicitly recorded decision scope.
 - **Scenario approval:** No expansion of existing scenario approvals is implied.
 - **Implementation authorization:** Not granted.
