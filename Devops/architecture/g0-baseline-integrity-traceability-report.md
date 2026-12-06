@@ -108,7 +108,7 @@ These gaps are traceability/readiness work. They do not invalidate the recorded 
 | Open issues and dependencies registered | **Prepared:** remaining gaps and dependency boundaries recorded in this report and crosswalk. |
 | Product Owner accepts G0 report | **Pending.** |
 
-**G0 is not passed.** Row-level traceability inventories are prepared for 223 formal numbered invariants, five ADR-002 core topology invariants, and all 30 structured DAT matrix rows. Pack-level deterministic fixture/evidence contracts F-01–F-11 are now documented and internally aligned with the readiness plan and crosswalk. Product Owner acceptance and review of scenario adequacy, exact scenario-to-fixture pinning, and evidence assertions remain pending. G1 cannot be considered passed until the P0 scenario scope and fixture versions are separately reviewed and approved.
+**G0 — ACCEPTED / PASSED by Product Owner on 2026-12-06.** The acceptance covers the reconciled ADR-001–ADR-012 baseline; row-level traceability for 223 formal numbered invariants, five ADR-002 core topology invariants, and all 30 structured DAT matrix rows; and the F-01–F-11 pack-level fixture/evidence specification v1.0.0. The Product Owner's acceptance is recorded in G1-P0-APPROVAL-001 and this status record. This is a documentation-baseline gate only. G1 P0 scope is approved separately, but G1 itself remains open pending scenario-level decomposition, fixture dataset releases, and evidence assertions.
 
 ## 8. Explicit non-authorization record
 
@@ -123,8 +123,8 @@ All validation IDs remain specifications until their approval and execution are 
 ## 9. Next actions
 
 1. Product Owner reviews and accepts or returns this G0 report.
-2. Review the completed row-level ADR invariant → canonical concept → candidate scenario → fixture → evidence inventory, including the corrected DAT-to-fixture allocations; resolve any remaining ownership or coverage gaps.
+2. **Accepted:** Product Owner accepted G0 on 2026-12-06 after review of the row-level ADR invariant → canonical concept → candidate scenario → fixture → evidence inventory, corrected DAT-to-fixture allocations, and F-01–F-11 contract v1.0.0.
 3. Review the 30-row DAT source mapping and confirm customer-specific assumptions remain non-universal.
-4. Review the prepared [F-01–F-11 Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md), then pin exact fixture versions and evidence assertions to each P0 scenario.
-5. Prepare the G1 P0 scenario approval package; scenario approval remains a separate Product Owner action.
+4. **Accepted at pack-contract level:** [F-01–F-11 Synthetic Fixture & Evidence Contracts](synthetic-fixture-evidence-contracts.md) v1.0.0. Scenario-specific seed subsets and evidence assertions remain G1 completion work.
+5. **Completed:** P0 scenario scope approved and recorded in [G1 P0 Scenario Scope Approval](g1-p0-scenario-scope-approval.md). G1 gate remains open until its scenario-level exit criteria are satisfied.
 6. Seek separate authorization before any implementation or test execution.
