@@ -33,6 +33,7 @@ The architecture is intended to support a modular product core, configurable net
 | Traceability and deployment matrix | [DAT Traceability & Deployment Matrix](architecture/dat-traceability-deployment-matrix.md) |
 | Implementation readiness and validation | [Implementation Readiness & Validation Plan](architecture/implementation-readiness-and-validation-plan.md) |
 | G0 baseline integrity and traceability | [G0 Baseline Integrity & Traceability Report](architecture/g0-baseline-integrity-traceability-report.md) |
+| Synthetic fixture and evidence contracts | [Synthetic Fixture & Evidence Contracts](architecture/synthetic-fixture-evidence-contracts.md) |
 | ADR invariant-to-scenario crosswalk | [ADR Invariant-to-Scenario Traceability Crosswalk](architecture/adr-invariant-scenario-traceability-crosswalk.md) |
 | Competitive capability baseline | [Competitive Capability Baseline](market-research/competitive-capability-baseline.md) |
 | Source GIS study and technical extraction | [Data/GIS Review](../data-gis-review/README.md) |
