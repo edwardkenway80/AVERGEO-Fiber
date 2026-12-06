@@ -539,7 +539,7 @@ The detailed ADR-004 record is authoritative for the approved decisions and thei
 
 ## 4. Implementation readiness and validation plan
 
-The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The accepted [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md), [ADR Invariant-to-Scenario Traceability Crosswalk](../adr-invariant-scenario-traceability-crosswalk.md), [Synthetic Fixture & Evidence Contracts](../synthetic-fixture-evidence-contracts.md), and [G1 P0 Scenario Scope Approval](../g1-p0-scenario-scope-approval.md), and [G1 P0 Scenario Specification](../g1-p0-scenario-specification.md) record the current acceptance baseline. These documents supplement, and do not replace, the priority order and individual ADRs in this register.
+The controlled execution plan is maintained in [Implementation Readiness & Validation Plan](../implementation-readiness-and-validation-plan.md). The accepted [G0 Baseline Integrity & Traceability Report](../g0-baseline-integrity-traceability-report.md), [ADR Invariant-to-Scenario Traceability Crosswalk](../adr-invariant-scenario-traceability-crosswalk.md), [Synthetic Fixture & Evidence Contracts](../synthetic-fixture-evidence-contracts.md), and [G1 P0 Scenario Scope Approval](../g1-p0-scenario-scope-approval.md) and [G1 P0 Scenario Specification](../g1-p0-scenario-specification.md) record the current acceptance baseline. These documents supplement, and do not replace, the priority order and individual ADRs in this register.
 
 The plan defines:
 - workstreams WS-0 through WS-7, preserving the dependency order and treating ADR-005 security/tenant boundaries as cross-cutting prerequisites;
